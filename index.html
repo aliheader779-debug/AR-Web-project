@@ -30,6 +30,95 @@ document.addEventListener('click', function (e) {
   };
 })();
 </script>
+<style id="ar-approved-hero-css">
+/* This concept only changes the hero. The original navigation stays outside it. */
+.hero.hero-v2.hero-review{
+ display:block; isolation:isolate; position:relative; overflow:hidden;
+ min-height:0!important; padding:121px 0 35px!important;
+ background:radial-gradient(ellipse at 89% -18%,#8daaf2 0,transparent 54%),
+ radial-gradient(ellipse at 2% 0%,#c5e9ff 0,transparent 43%),
+ linear-gradient(180deg,#dbe8fb 0%,#f2f7ff 54%,#fff 100%)!important;
+}
+.hero-review .hero-content{max-width:1100px;padding:0 24px; margin:auto;text-align:center}
+.hero-review .hero-v2-badge{margin:0 0 19px;background:#fff9!important;border:1px solid #fff!important;color:#2d4b87!important;
+ padding:7px 11px;font-size:11px;letter-spacing:.025em;box-shadow:0 3px 14px #264b7614}
+.hero.hero-v2.hero-review h1{font-size:clamp(43px,6.1vw,86px);letter-spacing:-.072em;line-height:1.01;margin:0 0 17px;font-weight:700;color:#14223f}
+.hero.hero-v2.hero-review h1 .text-gradient{display:inline-block;background-image:linear-gradient(96deg,#3a4ba3,#365fb9)!important;padding-bottom:.06em}
+.hero.hero-v2.hero-review .lead{font-size:16px;max-width:510px;line-height:1.5;color:#42557a!important;margin:0 auto 20px!important}
+.hero-review .hero-v2-actions{gap:11px!important;margin:0 auto;align-items:center}
+.hero-review .hero-v2-actions a{border-radius:100px!important;padding:12px 19px!important;min-height:45px;white-space:nowrap;font-size:14px}
+.hero-review .hero-v2-actions .btn-gradient{background:#263e9a!important;box-shadow:0 5px 15px #24459b36;color:#fff!important}
+.hero-review .hero-v2-actions .btn-outline-glass{background:#ffffff8c!important;border:1px solid #a7bce4!important;color:#1f3571!important;box-shadow:none}
+.hero-review .hero-stage{width:min(754px,100%);height:clamp(290px,28vw,344px);position:relative;isolation:isolate;margin:17px auto 2px;text-align:left;}
+.hero-review .hero-stage::before{content:'';z-index:-2;position:absolute;inset:20% 0 4%;border-radius:50%;background:radial-gradient(ellipse at 50% 77%,#bfd7ff 0%,#c8deff8c 45%,transparent 72%);}
+.hero-review .hero-stage::after{content:'';z-index:-1;position:absolute;inset:14% -4% 6%;mask-image:radial-gradient(ellipse,#000 15%,transparent 70%);background-image:radial-gradient(#89a1d0 0.7px,transparent 1px);background-size:15px 15px;opacity:.64;}
+.hero-review .orb{position:absolute;border-radius:50%;left:50%;top:59%;width:93%;height:48%;transform:translate(-50%,-50%) rotate(-8deg);border:1px solid #6b9ce34a;z-index:-1;}
+.hero-review .orb.second{width:77%;height:36%;transform:translate(-50%,-50%) rotate(8deg);border-color:#6b9ce32e}
+.hero-review .spark{position:absolute;color:#547abb;text-align:center;line-height:1;font-size:24px;left:25%;top:14%}
+.hero-review .spark.b{font-size:18px;left:80%;top:14%;opacity:.72}
+.hero-review .spark.c{font-size:15px;left:16%;top:79%;opacity:.68}
+.hero-review .tile{position:absolute;display:flex;flex-direction:column;box-sizing:border-box;border:1px solid #fff;border-radius:23px;padding:10px;background:#fffffff0;box-shadow:0 17px 33px #233a7e26;transform:rotate(var(--tilt));}
+.hero-review .tile.capcut{width:254px;top:10%;left:calc(50% - 127px);--tilt:0deg;z-index:2;border-radius:27px;padding:12px;box-shadow:0 20px 44px #24469d30;outline:1px solid #94b0eb48}
+.hero-review .tile.canva{width:164px;top:32%;left:calc(50% - 302px);--tilt:-8deg;z-index:1}
+.hero-review .tile.gemini{width:165px;top:23%;right:calc(50% - 304px);--tilt:8deg;z-index:1}
+.hero-review .tile-art{display:grid;place-items:center;aspect-ratio:1.52;border-radius:15px;overflow:hidden;background:linear-gradient(147deg,#dbeaff,#f3f7ff 86%);}
+.hero-review .capcut .tile-art{aspect-ratio:1.37;border-radius:19px;background:radial-gradient(ellipse at 50% 52%,#fff 0,transparent 69%),linear-gradient(135deg,#cddfff,#e9f1ff 65%,#d1dffa)}
+.hero-review .canva .tile-art{background:linear-gradient(145deg,#d0edf8,#e7e4ff)}
+.hero-review .gemini .tile-art{background:linear-gradient(142deg,#e7ecff,#d7e8fc)}
+.hero-review .tile-art img{display:block;width:50%;height:auto;object-fit:contain;border-radius:14%;box-shadow:0 4px 13px #293b6523;}
+.hero-review .tile-info{display:flex;align-items:flex-start;justify-content:space-between;gap:4px;padding:10px 2px 1px;color:#192845}
+.hero-review .tile-info strong,.hero-review .tile-info small{display:block;line-height:1.2;white-space:nowrap}
+.hero-review .tile-info strong{font-size:13px;letter-spacing:-.02em}
+.hero-review .tile-info small{color:#4c6184;margin-top:4px;font-size:10px}
+.hero-review .tile-info b{font-size:11px;white-space:nowrap;color:#2d4aa5}
+.hero-review .capcut .tile-info{padding:12px 5px 4px}
+.hero-review .capcut .tile-info strong{font-size:19px}
+.hero-review .capcut .tile-info small{font-size:11px}
+.hero-review .capcut .tile-info b{font-size:14px;padding-top:3px}
+.hero-review .stage-caption{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#4c6184;margin:0 0 12px}
+.hero-review .hero-fineprint{font-size:12px;line-height:1.55;color:#4b5e7e;max-width:580px;margin:0 auto}
+@media(max-width:690px){
+ .hero.hero-v2.hero-review{padding:114px 0 25px!important}
+ .hero-review .hero-content{padding:0 16px}
+ .hero-review .hero-v2-badge{margin-bottom:15px}
+ .hero.hero-v2.hero-review h1{font-size:clamp(35px,10.9vw,65px);margin-bottom:11px}
+ .hero.hero-v2.hero-review .lead{font-size:14px;margin-bottom:17px!important;max-width:345px}
+ .hero-review .hero-v2-actions a{font-size:12px;padding:10px 13px!important;min-height:40px}
+ .hero-review .hero-v2-actions{gap:7px!important}
+ .hero-review .hero-stage{height:clamp(218px,61vw,310px);max-width:465px;margin:12px auto 2px}
+ .hero-review .tile{border-radius:14px;padding:6px}
+ .hero-review .tile.capcut{width:43%;left:28.5%;top:11%;border-radius:17px;padding:7px}
+ .hero-review .tile.canva{width:29%;left:1%;top:36%}
+ .hero-review .tile.gemini{width:28%;right:0%;top:28%}
+ .hero-review .tile-art,.hero-review .capcut .tile-art{border-radius:10px}
+ .hero-review .tile-info{display:block;padding:6px 2px 1px}
+ .hero-review .tile-info strong{font-size:11px}
+ .hero-review .tile-info small{font-size:8px;margin-top:3px}
+ .hero-review .tile-info b{display:block;font-size:9px;margin-top:3px}
+ .hero-review .capcut .tile-info{padding:8px 3px 2px}
+ .hero-review .capcut .tile-info strong{font-size:15px}
+ .hero-review .capcut .tile-info small{font-size:10px}
+ .hero-review .capcut .tile-info b{font-size:11px;padding-top:0}
+ .hero-review .spark{font-size:18px;left:15%}
+ .hero-review .spark.b{font-size:15px}
+ .hero-review .stage-caption{letter-spacing:.1em;margin-bottom:8px}
+ .hero-review .hero-fineprint{font-size:11px;max-width:330px}
+}
+@media(max-width:350px){
+ .hero-review .hero-v2-actions a{font-size:11px;padding-inline:10px!important}
+ .hero-review .tile.canva small{font-size:7px}
+}
+
+.hero.hero-v2.hero-review::before,.hero.hero-v2.hero-review::after,.hero.hero-v2.hero-review .hero-content::after{content:none!important;display:none!important}
+.hero.hero-v2.hero-review h1{text-wrap:balance}
+.hero.hero-v2.hero-review h1 .text-gradient{animation:none}
+@media(max-width:767px){
+ .hero.hero-v2.hero-review .hero-v2-actions .btn{min-width:0!important;width:auto!important}
+}
+@media(max-width:350px){
+ .hero.hero-v2.hero-review .hero-v2-actions .btn{font-size:11px;padding-inline:10px!important}
+}
+</style>
 </head><body>
 
 <nav class="navbar navbar-expand-lg glass-header">
@@ -44,57 +133,16 @@ document.addEventListener('click', function (e) {
   </div>
  </div>
 </nav><main>
-<section class="hero hero-v2">
-<div class="hero-v2-noise" aria-hidden="true"></div>
-<div class="hero-v2-glow hero-v2-glow-left" aria-hidden="true"></div>
-<div class="hero-v2-glow hero-v2-glow-right" aria-hidden="true"></div>
-<div class="hero-v2-orbit" aria-hidden="true"></div>
+<section class="hero hero-v2 hero-review">
 <div class="container hero-content">
- <div class="badge-premium hero-v2-badge" data-aos="fade-up"><span class="hero-badge-dot"></span> Premium Digital Tools Store <span class="hero-badge-arrow">→</span></div>
- <h1 data-aos="fade-up" data-aos-delay="80">Premium Tools.<br><span class="text-gradient">More <span id="heroRotator" class="hero-rotator">Possibilities.</span></span></h1>
- <p class="lead text-silver mx-auto mb-4" data-aos="fade-up" data-aos-delay="160">Video editing, AI, design, productivity, education and entertainment tools — all in one place.</p>
- <div class="d-flex justify-content-center gap-3 flex-wrap hero-v2-actions" data-aos="fade-up" data-aos-delay="230">
+ <div class="badge-premium hero-v2-badge"><span class="hero-badge-dot"></span> Premium Digital Tools Store <span class="hero-badge-arrow">→</span></div>
+ <h1>Premium Tools.<br><span class="text-gradient">More <span>Possibilities.</span></span></h1>
+ <p class="lead text-silver mx-auto mb-4">Video editing, AI, design, productivity, education and entertainment tools — all in one place.</p>
+ <div class="d-flex justify-content-center gap-3 flex-wrap hero-v2-actions">
   <a class="btn btn-gradient px-4 py-3" href="tools.html">Explore Premium Tools</a>
   <a class="btn btn-outline-glass px-4 py-3" href="reviews.html"><i class="fa-regular fa-star me-2"></i>Customer Reviews</a>
  </div>
- <p class="text-silver small text-center mt-4 mb-0" data-aos="fade-up" data-aos-delay="280">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p>
- <div class="hero-v2-visual" data-aos="fade-up" data-aos-delay="320" aria-label="AR SERVICES store preview">
-  <div class="hero-v2-ring"></div>
-  <div class="hero-v2-caption"><span>AR SERVICES</span><i></i><span>PREMIUM DIGITAL TOOLS</span></div>
-  <div class="text-silver small text-center">Store preview — illustration of the store</div>
-  <div class="hero-dashboard">
-   <div class="hero-dashboard-top">
-    <div class="hero-dashboard-brand"><span class="hero-dashboard-mark">AR</span><strong>AR SERVICES</strong></div>
-    <div class="hero-dashboard-search"><i class="fa-solid fa-magnifying-glass"></i><span>Search premium tools...</span></div>
-    <div class="hero-dashboard-user"><i class="fa-solid fa-bell"></i><span>AR</span></div>
-   </div>
-   <div class="hero-dashboard-body">
-    <aside class="hero-dashboard-side">
-     <div class="hero-side-active"><i class="fa-solid fa-house"></i><span>Overview</span></div>
-     <div><i class="fa-solid fa-layer-group"></i><span>All Tools</span></div>
-     <div><i class="fa-solid fa-tags"></i><span>Categories</span></div>
-     <div><i class="fa-solid fa-star"></i><span>Reviews</span></div>
-    </aside>
-    <div class="hero-dashboard-main">
-     <div class="hero-dashboard-heading"><div><small>PREMIUM STORE</small><h3>Popular Tools</h3></div><span>11+ tools</span></div>
-     <div class="hero-product-preview">
-      <div class="hero-product-preview-card"><span class="hero-preview-icon capcut"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000" alt="CapCut logo"></span><div><strong>CapCut Pro</strong><small>Video & Editing</small></div><b>Rs. 399</b></div>
-      <div class="hero-product-preview-card"><span class="hero-preview-icon gemini"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000" alt="Gemini logo"></span><div><strong>Gemini</strong><small>AI Tools</small></div><b>Rs. 250</b></div>
-      <div class="hero-product-preview-card"><span class="hero-preview-icon canva"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000" alt="Canva logo"></span><div><strong>Canva Edu</strong><small>Design & Creative</small></div><b>Rs. 149</b></div>
-     </div>
-    </div>
-    <div class="hero-dashboard-insight">
-      <small>STORE HIGHLIGHTS</small>
-      <strong>Premium tools</strong>
-      <span><i class="fa-solid fa-bolt"></i> Simple ordering</span>
-      <span><i class="fa-brands fa-whatsapp"></i> WhatsApp support</span>
-      <div class="hero-mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    </div>
-   </div>
-  </div>
- </div>
-</div>
-</section>
+<div class="hero-stage" aria-label="Popular tools"><span class="orb" aria-hidden="true"></span><span class="orb second" aria-hidden="true"></span><span class="spark" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✦</span><span class="spark c" aria-hidden="true">✧</span><article class="tile canva"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Canva Edu</strong><small>Design & Creative</small></div><b>Rs. 149</b></div></article><article class="tile gemini"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Gemini</strong><small>AI Tools</small></div><b>Rs. 250</b></div></article><article class="tile capcut"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>CapCut Pro</strong><small>Video & Editing</small></div><b>Rs. 399</b></div></article></div><p class="stage-caption">Popular Tools</p><p class="hero-fineprint">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p></div></section>
 
 <!-- 11.11 SALE BANNER (owner hukum, 2026-11-07) — 12 Nov ke baad khud gayab (app.js date check) -->
 <section class="ar-sale-banner" id="arSaleBanner">
