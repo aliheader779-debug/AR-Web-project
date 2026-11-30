@@ -119,6 +119,20 @@ document.addEventListener('click', function (e) {
  .hero.hero-v2.hero-review .hero-v2-actions .btn{font-size:11px;padding-inline:10px!important}
 }
 </style>
+<style id="ar-mini-bundle-css">
+#ar-mini-bundle .mb-layout{display:grid;grid-template-columns:1fr 1.13fr;grid-template-areas:"copy mock" "action mock";gap:0 28px;align-items:center;max-width:1115px;margin:auto;border:1px solid #d5e2fb;border-radius:25px;background:radial-gradient(ellipse at 95% 12%,#dce9ff,transparent 55%),linear-gradient(125deg,#fff,#f0f6ff);padding:29px 31px;box-shadow:0 13px 35px #2648800b}#ar-mini-bundle .copy{grid-area:copy;align-self:end}#ar-mini-bundle .over{margin:0 0 9px;color:#3d60b0;font-size:11px;font-weight:780;letter-spacing:.15em;text-transform:uppercase}#ar-mini-bundle h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.06em;margin:0}#ar-mini-bundle .offer{font-size:16px;margin:9px 0 0;color:#465e85}#ar-mini-bundle .offer strong{color:#2e56c3}#ar-mini-bundle .action{grid-area:action;align-self:start;justify-self:start;margin:16px 0 0;display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:44px;padding:0 15px;border-radius:9px;background:#2953c6;color:white;font-size:13px;font-weight:770;box-shadow:0 6px 13px #2450b930}#ar-mini-bundle .action svg{width:16px;height:16px}#ar-mini-bundle .mock{grid-area:mock;border:1px solid #c5d8fa;background:#ffffffed;border-radius:17px;padding:13px 13px 14px;box-shadow:0 13px 27px #284c9114}#ar-mini-bundle .top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}#ar-mini-bundle .top strong{font-size:13px}#ar-mini-bundle .sample{background:#edf3ff;color:#385398;padding:3px 7px;border-radius:7px;font-size:10px;font-weight:650;white-space:nowrap}#ar-mini-bundle .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#ar-mini-bundle .choice{position:relative;min-width:0;min-height:99px;padding:10px 5px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid #a9c4fa;border-radius:11px;background:linear-gradient(#f5f9ff,#eaf2ff);text-align:center;font-size:12px;line-height:1.2;font-weight:740}#ar-mini-bundle .choice img{width:39px;height:39px;border-radius:8px;object-fit:contain}#ar-mini-bundle .check{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:#2c59cb;color:white}#ar-mini-bundle .check svg{width:11px;height:11px}#ar-mini-bundle .add{border:1px dashed #93aedf;background:#f8faff;color:#405c92}#ar-mini-bundle .plus{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#eaf1ff;color:#3057b6;font-size:20px;line-height:1}#ar-mini-bundle .note{margin:9px 1px 0;font-size:11px;color:#496388}
+@media(max-width:720px){#ar-mini-bundle .mb-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "mock" "action";gap:13px;padding:17px 15px;border-radius:19px}#ar-mini-bundle .over{margin-bottom:7px}#ar-mini-bundle .offer{font-size:14px;margin-top:6px}#ar-mini-bundle .mock{padding:10px}#ar-mini-bundle .choices{gap:6px}#ar-mini-bundle .choice{font-size:11px;min-height:85px;gap:6px}#ar-mini-bundle .choice img{width:31px;height:31px}#ar-mini-bundle .check{width:14px;height:14px;top:4px;right:4px}#ar-mini-bundle .plus{width:27px;height:27px}#ar-mini-bundle .action{margin:0;justify-self:stretch;}#ar-mini-bundle .note{font-size:10px}#ar-mini-bundle .top{margin-bottom:8px}}
+
+#ar-mini-bundle{padding:25px 22px 35px;color:#16274a;font:16px/1.5 system-ui,sans-serif}
+#ar-mini-bundle .action{text-decoration:none}
+#ar-mini-bundle .action:hover{background:#2146ae;color:#fff}
+#ar-mini-bundle .action:focus-visible,.mb-close:focus-visible{outline:2px solid #2347af;outline-offset:3px}
+#bundle,#ar-mini-picker{scroll-margin-top:150px}
+#ar-mini-picker[hidden]{display:none!important}
+.mb-picker-bar{text-align:center;padding:3px 16px 0}
+.mb-close{padding:8px 14px;min-height:44px;background:white;color:#294898;border:1px solid #b9cdf5;border-radius:9px;font-size:14px}
+@media(max-width:720px){#ar-mini-bundle{padding:17px 13px 25px}}
+</style>
 </head><body>
 
 <nav class="navbar navbar-expand-lg glass-header">
@@ -166,7 +180,26 @@ document.addEventListener('click', function (e) {
 <div id="homeProducts" class="dg-grid"></div>
 <div class="text-center mt-5"><a href="tools.html" class="dg-btn dg-btn-outline">View All Tools</a></div>
 </div></section>
-<section class="byob-wrap" id="bundle"><div class="container text-center">
+
+<section class="container"><div class="dg-stats-strip">
+<div class="dg-stat"><b data-count="11">11</b><span>PREMIUM TOOLS</span></div>
+<div class="dg-stat"><b data-count="7">7</b><span>CATEGORIES</span></div>
+<div class="dg-stat"><b>10&ndash;15 Min</b><span>DELIVERY AFTER PAYMENT</span></div>
+<div class="dg-stat"><b>WhatsApp</b><span>SUPPORT &amp; ORDERING</span></div>
+</div></section>
+<section><div class="container"><h2 class="section-title" data-aos="fade-up">Browse by <span class="text-gradient">Category</span></h2><div class="row g-4">
+<div class="col-6 col-lg-3"><a href="tools.html?category=AI%20Tools" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-robot"></i></div><h5>AI Tools</h5><p class="text-silver mb-0">Smart productivity</p></a></div>
+<div class="col-6 col-lg-3"><a href="tools.html?category=Video%20%26%20Editing" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-video"></i></div><h5>Video & Editing</h5><p class="text-silver mb-0">Create better content</p></a></div>
+<div class="col-6 col-lg-3"><a href="tools.html?category=Design%20%26%20Creative" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-palette"></i></div><h5>Design</h5><p class="text-silver mb-0">Creative tools</p></a></div>
+<div class="col-6 col-lg-3"><a href="tools.html?category=Productivity" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-bolt"></i></div><h5>Productivity</h5><p class="text-silver mb-0">Work smarter</p></a></div>
+</div></div></section>
+<section id="ar-mini-bundle" aria-labelledby="ar-mini-title"><div class="mb-layout"><div class="copy"><p class="over">Bundle offer</p><h2 id="ar-mini-title">Build Your Own Bundle</h2><p class="offer">Pick 2 or more tools. <strong>Save 10%.</strong></p></div>
+<div class="mock" aria-label="Illustrative bundle"><div class="top"><strong>Example bundle</strong><span class="sample">2 tools selected</span></div><div class="choices">
+<div class="choice"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8 2.5 2.5L12 5"/></svg></span><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000" width="1254" height="1254" loading="lazy" alt="">Canva Edu</div>
+<div class="choice"><span class="check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 8 2.5 2.5L12 5"/></svg></span><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000" width="1254" height="1254" loading="lazy" alt="">CapCut Pro</div>
+<div class="choice add"><span class="plus" aria-hidden="true">+</span><span>Add another tool</span></div></div><p class="note">Mix and match the tools you need.</p></div>
+<a id="ar-mini-open" class="action" href="#bundle" aria-controls="ar-mini-picker">Build My Bundle <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m-4-4 4 4-4 4"/></svg></a></div></section>
+<div id="ar-mini-picker"><div class="mb-picker-bar"><button id="ar-mini-close" class="mb-close" type="button">Close bundle builder</button></div><section class="byob-wrap" id="bundle"><div class="container text-center">
 <span class="byob-badge" data-aos="fade-up">SPECIAL BUNDLE OFFER</span>
 <h2 class="section-title" data-aos="fade-up"><span class="text-gradient">Build Your Own Bundle</span></h2>
 <p class="text-silver mx-auto" style="max-width:720px" data-aos="fade-up">Select any 2 or more tools below and unlock an instant 10% bundle discount &mdash; mix and match your favourites.</p>
@@ -182,19 +215,33 @@ document.addEventListener('click', function (e) {
 <a id="byobOrder" href="#" class="btn btn-gradient w-100 py-3 disabled" aria-disabled="true" target="_blank" rel="noopener">Order Bundle <i class="fa-brands fa-whatsapp ms-2"></i></a>
 </div>
 <p class="byob-terms text-start">Bundle orders go through the checkout form &mdash; your order opens on WhatsApp with the bundle discount applied. Each tool is provided for the plan shown on its card. Standard delivery, warranty and payment terms on this website apply to bundle orders. Bundle discount does not combine with the SAVE10 coupon.</p>
-</div></section>
-<section class="container"><div class="dg-stats-strip">
-<div class="dg-stat"><b data-count="11">11</b><span>PREMIUM TOOLS</span></div>
-<div class="dg-stat"><b data-count="7">7</b><span>CATEGORIES</span></div>
-<div class="dg-stat"><b>10&ndash;15 Min</b><span>DELIVERY AFTER PAYMENT</span></div>
-<div class="dg-stat"><b>WhatsApp</b><span>SUPPORT &amp; ORDERING</span></div>
-</div></section>
-<section><div class="container"><h2 class="section-title" data-aos="fade-up">Browse by <span class="text-gradient">Category</span></h2><div class="row g-4">
-<div class="col-6 col-lg-3"><a href="tools.html?category=AI%20Tools" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-robot"></i></div><h5>AI Tools</h5><p class="text-silver mb-0">Smart productivity</p></a></div>
-<div class="col-6 col-lg-3"><a href="tools.html?category=Video%20%26%20Editing" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-video"></i></div><h5>Video & Editing</h5><p class="text-silver mb-0">Create better content</p></a></div>
-<div class="col-6 col-lg-3"><a href="tools.html?category=Design%20%26%20Creative" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-palette"></i></div><h5>Design</h5><p class="text-silver mb-0">Creative tools</p></a></div>
-<div class="col-6 col-lg-3"><a href="tools.html?category=Productivity" class="glass-card category-card"><div class="neon-circle-icon"><i class="fa-solid fa-bolt"></i></div><h5>Productivity</h5><p class="text-silver mb-0">Work smarter</p></a></div>
-</div></div></section>
+</div></section></div>
+<script id="ar-mini-bundle-toggle">
+(function(){
+ const region=document.getElementById('ar-mini-picker'), trigger=document.getElementById('ar-mini-open'), close=document.getElementById('ar-mini-close'), target=document.getElementById('bundle');
+ const atBundle=()=>location.hash==='#bundle';
+ function show(open,focus){
+  region.hidden=!open;
+  trigger.setAttribute('aria-expanded',String(open));
+  if(open&&window.AOS)requestAnimationFrame(()=>window.AOS.refreshHard());
+  if(open&&focus){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});region.scrollIntoView();}
+ }
+ show(atBundle(),false);
+ if(atBundle())requestAnimationFrame(()=>region.scrollIntoView());
+ trigger.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  if(!atBundle())history.pushState(null,'','#bundle');
+  show(true,true);
+ });
+ window.addEventListener('hashchange',()=>show(atBundle(),atBundle()));
+ close.addEventListener('click',()=>{
+  if(atBundle())history.replaceState(null,'',location.pathname+location.search);
+  show(false,false);
+  trigger.focus({preventScroll:true});trigger.scrollIntoView({block:'center'});
+ });
+})();
+</script>
 <section class="section-alt"><div class="container"><h2 class="section-title">Why <span class="text-gradient">AR SERVICES?</span></h2><div class="row g-4">
 <div class="col-md-4"><div class="glass-card text-center"><div class="neon-circle-icon"><i class="fa-solid fa-bolt"></i></div><h4>Simple Ordering</h4><p class="text-silver">Choose a tool, select a plan and continue through WhatsApp.</p></div></div>
 <div class="col-md-4"><div class="glass-card text-center"><div class="neon-circle-icon"><i class="fa-solid fa-shield-halved"></i></div><h4>Clear Plans</h4><p class="text-silver">Product pages clearly show available plans and important details.</p></div></div>
