@@ -705,7 +705,9 @@
     var name = prodName + (planName ? ' — ' + planName : '') +
       (devices ? ' (' + devices + ' Device' + (devices > 1 ? 's' : '') + ')' : '');
     var id = slug + '-' + slugify(planName) + (devices ? '-' + devices + 'device' : '');
-    var unitPrice = pageUnit > 0 ? pageUnit : price;
+    // CapCut's active device is authoritative even before the price observer runs.
+    var deviceUnit = slug === 'capcut' && devBtn ? parsePrice(devBtn.dataset.price) : 0;
+    var unitPrice = deviceUnit || (pageUnit > 0 ? pageUnit : price);
     return { id: id, name: name, price: unitPrice, unit: unitPrice, qty: pageQty };
   }
 

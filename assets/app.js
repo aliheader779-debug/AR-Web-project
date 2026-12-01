@@ -364,8 +364,9 @@ function renderProductPage(){
    const isMonth=pl.name==='1 Month';
    if(capcutDevices)capcutDevices.style.display=isMonth?'block':'none';
    if(capcutFixed)capcutFixed.style.display=isMonth?'none':'flex';
-   selectedDevices=isMonth?1:2;
-   selectedCapcutPrice=isMonth?'Rs. 399':pl.price;
+   const activeDevice=isMonth&&capcutDevices?capcutDevices.querySelector('.device-option.active'):null;
+   selectedDevices=isMonth?(Number(activeDevice?.dataset.devices)||1):2;
+   selectedCapcutPrice=isMonth?(activeDevice?.dataset.price||'Rs. 399'):pl.price;
    if(total)total.textContent=selectedCapcutPrice;
    if(order)order.onclick=()=>buyNowCheckout();
    updateFloatingWhatsApp(`${pl.name} - ${selectedDevices} Device${selectedDevices>1?'s':''} - ${selectedCapcutPrice}`);
