@@ -1,0 +1,38 @@
+/* Brand palette only. Existing layout, checkout and shared stylesheets stay intact. */
+:root {
+  --primary:#005be0; --secondary:#005be0; --accent:#005be0;
+  --bg-dark:#f4f8ff; --silver:#506180; --text-main:#000c50;
+  --text-soft:#374b72;
+  --dg-bg:#f4f8ff; --dg-ink:#000c50; --dg-body:#374b72; --dg-muted:#506180;
+  --dg-line:#d7e7fc; --dg-black-btn:#000c50; --dg-action:#005be0;
+  --dg-action-hover:#0047b8; --dg-navy:#000c50;
+}
+html,body {color:#000c50!important}
+html {background-color:#f4f8ff!important}
+body {background-image:radial-gradient(circle at 8% 8%,rgba(0,91,224,.08),transparent 24%),radial-gradient(circle at 92% 18%,rgba(0,91,224,.07),transparent 22%),linear-gradient(180deg,#f9fbff 0%,#f4f8ff 48%,#f4f8ff 100%)!important}
+.navbar-brand,.navbar-toggler i {color:#000c50!important}
+.nav-link {color:#374b72!important}
+.nav-link:hover,.nav-link.active {color:#005be0!important}
+.ar-announce,.sr-buy {background-color:#005be0}
+.sr-buy:hover {background-color:#0047b8}
+.btn-gradient {background-image:linear-gradient(135deg,#005be0,#005be0 58%,#005be0)!important}
+.text-gradient {background-image:linear-gradient(100deg,#005be0 0%,#005be0 35%,#005be0 68%,#005be0 100%)!important}
+.hero .text-gradient {background-image:linear-gradient(100deg,#005be0 0%,#0047b8 24%,#92abcd 52%,#0047b8 78%,#005be0 100%)!important}
+.btn-outline-glass,.section-title,.page-hero h1 {color:#000c50!important}
+.btn-outline-glass:hover {color:#005be0!important}
+.dg-trust-icon,.dg-feature-icon {background-color:#edf5ff}
+.dg-btn-action {box-shadow:0 8px 18px rgba(0,91,224,.28)}
+.product-buy-now {background-color:#005be0!important}
+.product-buy-now:hover {background-color:#0047b8!important}
+.product-purchase-card .product-plan-option {border-color:#b4c8e3!important;color:#000c50!important}
+.product-purchase-card .product-plan-option:hover {border-color:#92abcd!important}
+.product-purchase-card .product-plan-option.active {background-color:#000c50!important;border-color:#000c50!important;color:#fff!important}
+.product-total-box strong,.ar-cart-item-info span {color:#005be0!important}
+footer {background-color:#000c50!important}
+footer a {color:#b4c8e3}
+/* Original transparent wordmark; only its empty canvas is visually trimmed. */
+.glass-header .navbar-brand.ar-header-logo{display:inline-flex;align-items:center;min-height:40px;--ar-logo-width:166px}
+.ar-header-logo .ar-logo-frame{display:block;position:relative;width:var(--ar-logo-width);aspect-ratio:1750/428;overflow:hidden}
+.ar-header-logo img{position:absolute;left:-9.14%;top:-33.65%;width:117.03%;max-width:none;height:auto;display:block}
+.ar-header-logo:focus-visible{outline:2px solid #005be0;outline-offset:2px;border-radius:4px}
+@media(max-width:575.98px){.glass-header .navbar-brand.ar-header-logo{--ar-logo-width:137px;min-height:34px}}
