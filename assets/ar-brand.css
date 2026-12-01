@@ -36,3 +36,58 @@ footer a {color:#b4c8e3}
 .ar-header-logo img{position:absolute;left:-9.14%;top:-33.65%;width:117.03%;max-width:none;height:auto;display:block}
 .ar-header-logo:focus-visible{outline:2px solid #005be0;outline-offset:2px;border-radius:4px}
 @media(max-width:575.98px){.glass-header .navbar-brand.ar-header-logo{--ar-logo-width:137px;min-height:34px}}
+
+/* Final accent pass: paint only. Product art and status colors are not themed. */
+:root {
+  --ar-action:#005be0; --ar-action-hover:#0047b8; --ar-navy:#000c50;
+  --ar-tint:#edf5ff; --ar-line:#b4c8e3;
+}
+
+/* Header, focus and storefront filters. */
+.glass-header {border-color:rgba(0,12,80,.10)!important;border-top-color:rgba(255,255,255,.95)!important}
+.dropdown-item:hover,.dropdown-item:focus-visible {background-color:var(--ar-tint);color:var(--ar-action)}
+.sr-plan.is-active {background-image:linear-gradient(90deg,var(--ar-action),var(--ar-action),var(--ar-action))}
+.sr-plan:focus-visible,.sr-cart:focus-visible,.sr-buy:focus-visible {outline-color:var(--ar-action)}
+.sr-plan:hover,.sr-cart:hover {border-color:var(--ar-action)}
+.filter-btn.active,.filter-btn:hover {background-image:linear-gradient(135deg,rgba(0,91,224,.10),rgba(0,91,224,.08))!important;color:var(--ar-action-hover)!important;border-color:rgba(0,91,224,.25)!important}
+#toolSearch.search-box:focus,.form-control:focus,.form-select:focus {border-color:var(--ar-action)!important;box-shadow:0 0 0 4px rgba(0,91,224,.08)!important}
+.accordion-button:not(.collapsed) {background-color:rgba(0,91,224,.06)!important;color:var(--ar-action-hover)!important}
+.neon-circle-icon {background-image:linear-gradient(135deg,#f4f8ff,#edf5ff)!important;border-color:rgba(0,91,224,.14)!important;box-shadow:0 10px 24px rgba(0,91,224,.10)!important}
+.glass-card:hover .neon-circle-icon {box-shadow:0 12px 26px rgba(0,91,224,.16)!important}
+
+/* Old gradient and outline accents on hero and secondary pages. */
+.hero-rotator::after,.hero-badge-dot {background-color:var(--ar-action)!important}
+.hero-v2-glow-left {background-color:rgba(0,91,224,.12)!important}
+.hero-v2-glow-right {background-color:rgba(0,91,224,.10)!important}
+.hero,.hero-v2 {background-image:radial-gradient(circle at 18% 34%,rgba(0,91,224,.13),transparent 22%),radial-gradient(circle at 82% 30%,rgba(0,91,224,.11),transparent 22%),radial-gradient(circle at 50% 54%,rgba(0,91,224,.08),transparent 28%),linear-gradient(180deg,#f9fbff 0%,#f4f8ff 62%,#f4f8ff 100%)!important}
+.hero::before,.hero-v2::before {background-image:radial-gradient(rgba(0,91,224,.08) .6px,transparent .6px)!important}
+.hero::after,.hero-v2::after {background-image:radial-gradient(ellipse at 50% 6%,rgba(0,91,224,.18) 0 1%,rgba(0,91,224,.24) 2% 4%,rgba(0,91,224,.07) 6%,transparent 18%),radial-gradient(ellipse at 50% 0,#eef1f8 0 43%,transparent 44%)!important}
+.page-hero {background-image:radial-gradient(circle at 50% 14%,rgba(0,91,224,.09),transparent 32%)!important}
+.product-page {background-image:radial-gradient(circle at 50% 10%,rgba(0,91,224,.07),transparent 38%)!important}
+.btn-gradient {box-shadow:0 10px 24px rgba(0,91,224,.20)}
+.btn-gradient:hover {box-shadow:0 14px 28px rgba(0,91,224,.24)}
+.btn-outline-glass:hover {border-color:rgba(0,91,224,.35)!important;box-shadow:0 10px 24px rgba(0,91,224,.10)}
+footer a:hover {color:#a8d5ff}
+
+/* Plan indicators, bundle selection and cart controls. */
+.device-option:hover {border-color:rgba(0,91,224,.35)}
+.device-option.active {background-color:rgba(0,91,224,.07);border-color:rgba(0,91,224,.45);box-shadow:0 6px 16px rgba(0,91,224,.07)}
+.product-details summary::after,.product-payments summary::after,.pay-copy-btn {color:var(--ar-action)}
+.product-purchase-card.simple .ar-add-cart-btn {background-color:var(--ar-navy)!important}
+.ar-add-cart-btn,.ar-btn-gradient,.ar-qty-btn,.offer-cta {background-image:linear-gradient(135deg,var(--ar-action),var(--ar-action) 58%,var(--ar-action))}
+.ar-add-cart-btn,.ar-btn-gradient,.offer-cta {box-shadow:0 10px 24px rgba(0,91,224,.20)}
+.ar-add-cart-btn:hover,.ar-btn-gradient:hover,.offer-cta:hover {box-shadow:0 14px 28px rgba(0,91,224,.24)}
+.product-purchase-card.simple .ar-qty-btn {background-image:none}
+#arCartRoot .ar-cart-fab {box-shadow:0 10px 26px rgba(0,12,80,.35)}
+.ar-cart-continue,.ar-cart-qty button {color:var(--ar-action)}
+.ar-cart-qty button {border-color:rgba(0,91,224,.35)}
+.ar-cart-qty button:hover {background-color:rgba(0,91,224,.08)}
+#arCartRoot .ar-co-input:focus {border-color:var(--ar-action);box-shadow:0 0 0 4px rgba(0,91,224,.10)}
+.ar-checkout-summary {background-color:#f4f8ff}
+.byob-badge {background-color:#d5e8ff;border-color:var(--ar-line);color:var(--ar-action)}
+.byob-card:hover {border-color:#92abcd;box-shadow:0 10px 24px rgba(0,91,224,.16)}
+.byob-card.byob-on {background-color:var(--ar-tint);border-color:var(--ar-action);box-shadow:0 10px 26px rgba(0,91,224,.22)}
+.byob-card.byob-on .byob-check {background-color:var(--ar-action);border-color:var(--ar-action)}
+.byob-price,.byob-toggle {color:var(--ar-action)}
+.byob-toggle {border-color:var(--ar-line);box-shadow:0 6px 16px rgba(0,91,224,.10)}
+.byob-toggle:hover {background-color:var(--ar-tint);border-color:var(--ar-action)}
