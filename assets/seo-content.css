@@ -1,0 +1,11 @@
+.seo-intro,.seo-article{padding:clamp(114px,15vw,158px) 0 52px}
+.seo-intro .container,.seo-article .container{max-width:810px}
+.seo-eyebrow{font-size:.82rem;font-weight:700;color:#0047b8}
+.seo-intro h1,.seo-article h1{font-size:clamp(2.05rem,6.2vw,3.7rem);line-height:1.1;letter-spacing:-.045em;margin:13px 0 16px;font-weight:700}
+.seo-article h2{font-size:clamp(1.25rem,3vw,1.75rem);font-weight:700;margin:2rem 0 .5rem}
+.seo-article p,.seo-intro p{color:#374b72;line-height:1.65}
+.seo-plans,.seo-catalog{display:grid;gap:8px;list-style:none;margin:16px 0;padding:0}
+.seo-plans li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;border:1px solid #d7e7fc;border-radius:12px;padding:11px 14px;background:#fff}
+.seo-plans span{color:#0047b8;font-weight:700}
+.seo-catalog{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+.seo-catalog li{background:#fff;border:1px solid #d7e7fc;border-radius:8px;padding:8px 12px}
