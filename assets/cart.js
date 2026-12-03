@@ -110,27 +110,35 @@
     } catch (e) { /* private mode */ }
   }
   /* COUPON-LOGIC-START */
-  var COUPONS = { SAVE10: 10, SALE11: 11 };
+  var COUPONS = { SAVE10: 10, SALE11: 11, SALE1212: 12 };
+  // 12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
+  var SALE1212_START = Date.parse('2026-12-11T19:00:00Z');
+  var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
+  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months'];
   /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code SALE11 = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules SAVE10 wale hi lagte hain. */
   var COUPON_EXPIRY = { SALE11: '2026-11-12' };
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var COUPON_EXCLUDED_IDS = ['capcut-1-month-1device'];
   function normalizeCouponCode(code) { return String(code == null ? '' : code).replace(/\s+/g, '').toUpperCase(); }
-  function couponPercent(code) { code = normalizeCouponCode(code); var pct = COUPONS[code] || 0; if (pct && COUPON_EXPIRY[code] && todayISO() > COUPON_EXPIRY[code]) return 0; return pct; }
+  function couponPercent(code) { code = normalizeCouponCode(code); var pct = COUPONS[code] || 0; if (code === 'SALE1212' && (Date.now() < SALE1212_START || Date.now() >= SALE1212_END)) return 0; if (pct && COUPON_EXPIRY[code] && todayISO() > COUPON_EXPIRY[code]) return 0; return pct; }
   function isCouponExcluded(item) { return !!item && COUPON_EXCLUDED_IDS.indexOf(String(item.id || '')) !== -1; }
-  function couponBaseFor(list) {
+  function couponBaseFor(list, code, bundleOn) {
+    if (normalizeCouponCode(code) === 'SALE1212') {
+      var item = list && list.length === 1 && list[0];
+      return !bundleOn && item && SALE1212_PLANS.indexOf(item.id) !== -1 ? (Number(item.price) || 0) : 0;
+    }
     return (list || []).reduce(function (s, x) { return isCouponExcluded(x) ? s : s + (Number(x.price) || 0); }, 0);
   }
-  function couponDiscountFor(list, code) {
+  function couponDiscountFor(list, code, bundleOn) {
     var pct = couponPercent(code);
-    var base = couponBaseFor(list);
+    var base = couponBaseFor(list, code, bundleOn);
     if (!pct) return { amount: 0, percent: 0, base: base };
     return { amount: Math.round(base * pct / 100), percent: pct, base: base };
   }
   function bestDiscountFor(list, code, bundleOn) {
     var gross = (list || []).reduce(function (sm, x) { return sm + (Number(x.price) || 0); }, 0);
     var qd = qtyDiscountFor(list);
-    var cd = couponDiscountFor(list, code);
+    var cd = couponDiscountFor(list, code, bundleOn);
     var bd = (bundleOn && (list || []).length >= 2) ? { amount: Math.round(gross * 10 / 100), percent: 10 } : { amount: 0, percent: 0 };
     var r = { type: '', amount: 0, percent: 0, gross: gross, qtyAmount: qd.amount, couponAmount: cd.amount, bundleAmount: bd.amount, couponBase: cd.base };
     if (bd.amount > 0 && bd.amount >= cd.amount && bd.amount >= qd.amount) {
@@ -279,7 +287,7 @@
     });
     els.form.addEventListener('submit', onCheckoutSubmit);
     if (els.couponApply) els.couponApply.addEventListener('click', function () {
-      if (tryApplyCoupon(els.couponInput.value, function () { return items; }, els.couponMsg)) {
+      if (tryApplyCoupon(els.couponInput.value, function () { return items; }, els.couponMsg, bundleMode)) {
         renderSummary(); renderCart(); syncCouponUI();
       }
       /* On failure the error message set by tryApplyCoupon stays as-is. */
@@ -310,11 +318,15 @@
   }
   /* Validate + apply a code against a context list (cart items at checkout,
      the current selection line on a product page). Returns true if applied. */
-  function tryApplyCoupon(raw, getList, msgEl) {
+  function tryApplyCoupon(raw, getList, msgEl, bundleOn) {
     var code = normalizeCouponCode(raw);
     if (!code) { setCouponMsg(msgEl, 'Please enter a coupon code.', 'error'); return false; }
+    if (code === 'SALE1212' && !couponPercent(code)) {
+      setCouponMsg(msgEl, 'SALE1212 is valid on 12 December only (Pakistan time).', 'error');
+      return false;
+    }
     if (!couponPercent(code)) { setCouponMsg(msgEl, 'Invalid coupon code. Please check and try again.', 'error'); return false; }
-    if (couponBaseFor(getList()) <= 0) { setCouponMsg(msgEl, 'This code does not apply to this plan.', 'error'); return false; }
+    if (couponBaseFor(getList(), code, bundleOn) <= 0) { setCouponMsg(msgEl, 'This code does not apply to this plan.', 'error'); return false; }
     couponCode = code;
     saveCoupon();
     setCouponMsg(msgEl, 'Coupon ' + code + ' applied — ' + couponPercent(code) + '% off.', 'ok');
@@ -326,7 +338,7 @@
     if (couponCode) {
       els.couponInput.value = couponCode;
       if (els.couponRemove) els.couponRemove.hidden = false;
-      if (couponBaseFor(items) <= 0 && items.length) {
+      if (couponBaseFor(items, couponCode, bundleMode) <= 0 && items.length) {
         setCouponMsg(els.couponMsg, 'Coupon ' + couponCode + ' is applied, but it does not apply to this plan.', 'warn');
       } else {
         setCouponMsg(els.couponMsg, 'Coupon ' + couponCode + ' applied — ' + couponPercent(couponCode) + '% off.', 'ok');
@@ -595,7 +607,7 @@
     if (couponCode) {
       if (input && input.value !== couponCode) input.value = couponCode;
       if (rem) rem.hidden = false;
-      if (couponBaseFor(pageContextList(root)) <= 0) {
+      if (couponBaseFor(pageContextList(root), couponCode) <= 0) {
         setCouponMsg(msg, 'Coupon ' + couponCode + ' is applied, but it does not apply to this plan.', 'warn');
       } else {
         setCouponMsg(msg, 'Coupon ' + couponCode + ' applied — ' + couponPercent(couponCode) + '% off.', 'ok');
@@ -819,6 +831,17 @@
     renderCart();
     var root = $('#productPage');
     if (root) fireViewContent(root);
+    function expireSeasonalCoupon() {
+      if (couponCode !== 'SALE1212' || couponPercent(couponCode)) return;
+      clearCoupon();
+      renderCart();
+      renderSummary();
+      if (root) refreshProductTotal(root);
+    }
+    var untilSaleEnd = SALE1212_END - Date.now();
+    if (untilSaleEnd > 0 && untilSaleEnd <= 2147483647) setTimeout(expireSeasonalCoupon, untilSaleEnd);
+    document.addEventListener('visibilitychange', expireSeasonalCoupon);
+    window.addEventListener('pageshow', expireSeasonalCoupon);
     /* app.js renders product page + grids in its own DOMContentLoaded handler
        (registered before ours). Poll briefly as a safety net. */
     var tries = 0;
