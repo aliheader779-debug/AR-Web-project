@@ -114,7 +114,7 @@
   // 3–12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
   var SALE1212_START = Date.parse('2026-12-02T19:00:00Z');
   var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
-  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months', 'office365-12-months', 'nordvpn-3-months', 'lovable-pro-lite-12-months', 'framer-basic-12-months', 'quillbot-1-month'];
+  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months', 'office365-12-months', 'nordvpn-3-months', 'lovable-pro-lite-12-months', 'framer-basic-12-months', 'quillbot-1-month', 'canva-1-month', 'canva-3-months', 'surfshark-1-month', 'surfshark-2-months', 'netflix-1-month', 'youtube-premium-3-months', 'linkedin-career-3-months', 'duolingo-12-months', 'apple-music-5-months', 'figma-pro-education-2-years', 'notion-edu-plus-12-months', 'coursera-org-12-months', 'udemy-personal-1-month'];
   /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code SALE11 = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules SAVE10 wale hi lagte hain. */
   var COUPON_EXPIRY = { SALE11: '2026-11-12' };
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -469,7 +469,10 @@
     var qty = clampQty(sel.qty);
     var unit = Number(sel.unit || sel.price);
     if (!(unit > 0)) return false;
-    saleCheckout = { list: [{ id: sel.id, name: sel.name, unit: unit, qty: qty, price: unit * qty }], code: 'SALE1212', bundle: false };
+    /* Manual coupon only (owner, 3 Dec 2026): Buy Now opens this single-plan
+       checkout at the NORMAL price with no code prefilled. The 12% discount
+       applies only after the customer types SALE1212 and presses Apply. */
+    saleCheckout = { list: [{ id: sel.id, name: sel.name, unit: unit, qty: qty, price: unit * qty }], code: '', bundle: false };
     showCheckout();
     return true;
   }
@@ -760,7 +763,7 @@
     var eligible = sel && SALE1212_PLANS.indexOf(sel.id) !== -1;
     note.hidden = !eligible && slug !== 'capcut';
     var msg = eligible
-      ? '12.12 offer: SALE1212 applies with Buy Now. Only the best discount is used.'
+      ? '12.12 offer: enter SALE1212 at checkout and press Apply.'
       : '12.12 offer: select 2 Devices for 12% off. The 1-device plan is not included.';
     if (note.textContent !== msg) note.textContent = msg;
   }
