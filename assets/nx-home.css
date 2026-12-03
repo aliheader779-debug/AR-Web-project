@@ -63,7 +63,7 @@ footer.nx-foot{background:#eaf3ff!important;color:#000c50;padding:45px 0 22px;bo
 .nx-foot-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:26px}
 .nx-foot-about img{width:min(190px,100%);height:auto;display:block;margin-left:-10px}
 .nx-foot-about p{color:var(--nx-muted);margin:3px 0;font-size:.88rem}
-.nx-foot nav h3{font-size:.94rem;font-weight:700;margin:0 0 8px}
+.nx-foot nav h3{font-size:.94rem;font-weight:700;margin:0 0 8px;color:#000c50!important}
 .nx-foot a,.nx-foot a:hover{color:#0047b8}
 .nx-foot nav a{display:block;font-size:.88rem;margin:6px 0}
 .nx-foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:25px;padding-top:15px;border-top:1px solid #cadaef;font-size:.78rem}
