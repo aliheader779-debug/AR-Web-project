@@ -111,8 +111,8 @@
   }
   /* COUPON-LOGIC-START */
   var COUPONS = { SAVE10: 10, SALE11: 11, SALE1212: 12 };
-  // 12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
-  var SALE1212_START = Date.parse('2026-12-11T19:00:00Z');
+  // 3–12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
+  var SALE1212_START = Date.parse('2026-12-02T19:00:00Z');
   var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
   var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months'];
   /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code SALE11 = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules SAVE10 wale hi lagte hain. */
@@ -322,7 +322,7 @@
     var code = normalizeCouponCode(raw);
     if (!code) { setCouponMsg(msgEl, 'Please enter a coupon code.', 'error'); return false; }
     if (code === 'SALE1212' && !couponPercent(code)) {
-      setCouponMsg(msgEl, 'SALE1212 is valid on 12 December only (Pakistan time).', 'error');
+      setCouponMsg(msgEl, 'SALE1212 is valid 3–12 December (Pakistan time).', 'error');
       return false;
     }
     if (!couponPercent(code)) { setCouponMsg(msgEl, 'Invalid coupon code. Please check and try again.', 'error'); return false; }

@@ -5,7 +5,7 @@
   const copy=offer.querySelector('.s12-copy');
   const status=offer.querySelector('.s12-status');
   const key='ar-1212-2026-offer-seen';
-  const starts=Date.parse('2026-12-11T19:00:00Z');
+  const starts=Date.parse('2026-12-02T19:00:00Z');
   const ends=Date.parse('2026-12-12T19:00:00Z');
   const active=()=>Date.now()>=starts && Date.now()<ends;
   const bar=opener.closest('.s12-bar');
