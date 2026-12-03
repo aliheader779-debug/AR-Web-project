@@ -128,7 +128,10 @@
     ORDER.forEach(function (slug) { if (bySlug[slug]) ordered.push(bySlug[slug]); });
     PRODUCTS.forEach(function (p) { if (ORDER.indexOf(p.slug) === -1) ordered.push(p); });
 
-    var tools = ordered.map(function (p) {
+    var tools = ordered.filter(function (p) {
+      var plan = bundlePlan(p);
+      return plan && !plan.outOfStock;
+    }).map(function (p) {
       var plan = bundlePlan(p);
       return {
         slug: p.slug,

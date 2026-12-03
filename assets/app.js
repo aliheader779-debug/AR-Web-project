@@ -4,7 +4,7 @@ const PRODUCTS = [
  {slug:'capcut',deviceAccess:'2 devices access',logo:'https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000',name:'CapCut Pro',category:'Video & Editing',icon:'fa-video',price:'Rs. 399',description:'A powerful video editing tool for creating professional-looking videos quickly and easily.',plans:[
   {name:'1 Month',price:'Rs. 399',details:'Choose device access'}
  ],features:['Advanced video editing','Premium effects and filters','Pro transitions','Creative templates','Cloud storage','Text, audio and visual editing'],detailedDescription:'CapCut Pro gives creators access to advanced video editing features for making social media videos, reels, YouTube content, promotional videos, and more. It is designed for beginners and regular content creators who want more editing options without a complicated workflow.',benefits:['Create polished videos faster','Make content for social media and YouTube','Use advanced editing tools and effects','Improve the overall look of your videos'],bestFor:'Content creators, students, social media users, and video editors',stock:'Available'},
- {slug:'gemini',accessLabel:'Access Method',accessDetails:'Invite or redeem link, depending on plan',logo:'https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000',name:'Gemini',category:'AI Tools',icon:'fa-robot',price:'Rs. 250',description:'Google AI Pro access through an invite or a redeem link, depending on the selected plan.',plans:[{name:'1 Month',price:'Rs. 250',details:'Invite Plan'},{name:'2 Months',price:'Rs. 400',details:'Invite Plan'},{name:'6 Months',price:'Rs. 650',details:'Redeem Link • Full Account'}],features:['Gemini app with advanced AI access','Gemini in Gmail, Docs, Vids, and more','Google AI Studio','Google Flow','Google Antigravity with higher limits','Google Colab','Google storage as included with the invite plan','AI credits for supported products'],detailedDescription:'Google AI Pro brings expanded access to Google AI products and features, including the Gemini app, Gemini in Gmail and Docs, Google AI Studio, Flow, Antigravity, and Google Colab. Two access types are available. The 1 Month and 2 Months plans are invite plans \u2014 AR SERVICES sends an invite to your own Google account. The 6 Months plan is a full account delivered through an easy redeem link, with no credit card required. It includes Gemini 3.1 Pro, 3.5 Flash and 3.6 Flash, Gemini Omni 1.1 Flash, Google Antigravity, Nano Banana 2, 400 GB storage across Google Drive, Photos and Gmail, and 250 Google Flow points. You can invite up to 5 member accounts, and the redeem link must be used within 6 hours of delivery.',benefits:['Expanded access to Gemini and Google AI features','Use Gemini across supported Google apps','Access creative and development tools such as Flow, AI Studio, Antigravity, and Colab','Receive the storage and AI credits provided by the invite plan'],bestFor:'Students, researchers, creators, developers, and users who work across Google services',stock:'In Stock (5)'},
+ {slug:'gemini',accessLabel:'Access Method',accessDetails:'Invite or redeem link, depending on plan',logo:'https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000',name:'Gemini',category:'AI Tools',icon:'fa-robot',price:'Rs. 250',description:'Google AI Pro access through an invite or a redeem link, depending on the selected plan.',plans:[{name:'1 Month',price:'Rs. 250',outOfStock:true,details:'Invite Plan'},{name:'2 Months',price:'Rs. 400',outOfStock:true,details:'Invite Plan'},{name:'6 Months',price:'Rs. 650',outOfStock:true,details:'Redeem Link • Full Account'}],features:['Gemini app with advanced AI access','Gemini in Gmail, Docs, Vids, and more','Google AI Studio','Google Flow','Google Antigravity with higher limits','Google Colab','Google storage as included with the invite plan','AI credits for supported products'],detailedDescription:'Google AI Pro brings expanded access to Google AI products and features, including the Gemini app, Gemini in Gmail and Docs, Google AI Studio, Flow, Antigravity, and Google Colab. Two access types are available. The 1 Month and 2 Months plans are invite plans \u2014 AR SERVICES sends an invite to your own Google account. The 6 Months plan is a full account delivered through an easy redeem link, with no credit card required. It includes Gemini 3.1 Pro, 3.5 Flash and 3.6 Flash, Gemini Omni 1.1 Flash, Google Antigravity, Nano Banana 2, 400 GB storage across Google Drive, Photos and Gmail, and 250 Google Flow points. You can invite up to 5 member accounts, and the redeem link must be used within 6 hours of delivery.',benefits:['Expanded access to Gemini and Google AI features','Use Gemini across supported Google apps','Access creative and development tools such as Flow, AI Studio, Antigravity, and Colab','Receive the storage and AI credits provided by the invite plan'],bestFor:'Students, researchers, creators, developers, and users who work across Google services',stock:'Out of Stock'},
  {slug:'canva',accessLabel:'Access Method',accessDetails:'Team Invite',logo:'https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000',name:'Canva Edu',category:'Design & Creative',icon:'fa-palette',price:'Rs. 149',description:'Canva Education combines Canva\'s visual design tools with education-focused features for teaching, learning, and classroom content.',plans:[{name:'1 Month',price:'Rs. 149',details:'Canva Education team invite'},{name:'3 Months',price:'Rs. 250',details:'Canva Education team invite'}],features:['Most Canva premium features included','Premium photos, graphics, and videos','Background Remover','Magic Write','Magic Resize','Education templates','LMS integrations','Assignments and classwork tools','AI-powered teaching tools'],detailedDescription:'Canva Education provides premium creative features together with tools designed for educators and students, including education templates, LMS integrations, shared work and assignments, and AI-powered teaching tools.',benefits:['Use premium creative features included with Canva Education','Create lessons and learning materials with education templates','Share work and manage assignments in education-focused workflows','Use Canva AI tools for supported teaching and classroom tasks'],bestFor:'K-12 educators, students, schools, and education-focused creators',stock:'Available'},
  {slug:'surfshark',accessLabel:'Access Method',accessDetails:'Full Account Access • Login verification code • 1 Device',logo:'assets/images/logo-surfshark.webp',name:'Surfshark VPN',category:'VPN & Security',icon:'fa-shield-halved',price:'Rs. 300',description:'Surfshark VPN full account access with login verification support for a single device.',plans:[
   {name:'1 Month',price:'Rs. 300',details:'Full account access • 1 device'},
@@ -151,6 +151,7 @@ function srPlanDays(name){const m=/(\d+)\s*month/i.exec(name||'');return m?parse
 function srUsd(priceText){const n=parseInt(String(priceText||'').replace(/[^0-9]/g,''),10)||0;return n?('(~$'+(n/SR_USD_RATE).toFixed(2)+')'):''}
 function productCardSR(p){
  const plans=p.plans||[];
+ const soldOut=plans.length>0&&plans.every(pl=>pl.outOfStock);
  const first=plans[0]||{name:'',price:p.price};
  const days=srPlanDays(first.name);
  const pills=plans.map((pl,i)=>`<button type="button" class="sr-plan${i===0?' is-active':''}" data-plan="${i}" data-name="${escapeHtml(pl.name)}" data-price="${escapeHtml(pl.price)}">${escapeHtml(pl.name)}</button>`).join('');
@@ -158,12 +159,12 @@ function productCardSR(p){
    <article class="sr-card" data-slug="${p.slug}" tabindex="0" role="link" aria-label="${escapeHtml(p.name)} — View Details">
     <div class="sr-media"><img src="assets/images/${p.slug}.png" alt="${escapeHtml(p.name)}" loading="lazy">${days?`<span class="sr-pill sr-days">✓ ${days}D</span>`:''}</div>
     <div class="sr-body">
-     <span class="sr-stock">● In Stock</span>
+     <span class="sr-stock"${soldOut?' style="color:#9b2338"':''}>● ${soldOut?'Out of Stock':'In Stock'}</span>
      <div class="sr-name-row"><h3 class="sr-name">${escapeHtml(p.name)}</h3>${SR_POPULAR[p.slug]?'<span class="sr-popular">🔥 POPULAR</span>':''}</div>
-     <div class="sr-plans">${pills}</div>
+     <div class="sr-plans">${soldOut?'All plans temporarily unavailable':pills}</div>
      <div class="sr-foot">
       <div class="sr-price"><strong class="sr-price-now">${escapeHtml(first.price)}</strong> <span class="sr-price-usd">${srUsd(first.price)}</span></div>
-      <div class="sr-actions"><button type="button" class="sr-cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></button><button type="button" class="sr-buy">BUY NOW →</button></div>
+      <div class="sr-actions"${soldOut?' hidden style="display:none"':''}><button type="button" class="sr-cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></button><button type="button" class="sr-buy">BUY NOW →</button></div>
      </div>
     </div>
    </article>
@@ -241,6 +242,7 @@ function renderProductPage(){
  if(!p){root.innerHTML='<div class="container py-5"><div class="alert alert-danger">Product not found.</div></div>';return}
  const featuredPlan=p.plans[0]||{name:'',price:p.price,details:''};
  const simpleCard=SIMPLE_PURCHASE_CARD[slug]===true;
+ const soldOut=p.plans.length>0&&p.plans.every(pl=>pl.outOfStock);
  root.innerHTML=`
  <section class="product-page">
   <div class="container">
@@ -252,7 +254,7 @@ function renderProductPage(){
     </div></div>
     <div class="col-lg-7"><div class="${simpleCard?'product-purchase-card simple':'product-purchase-card'}">
       <div class="small-label">Choose Your Plan</div><h2 class="h3 fw-bold mt-2 mb-3">${escapeHtml(p.name)}</h2>
-      ${simpleCard?`<a class="product-stars" href="#productReviews" aria-label="Customer reviews"><span class="product-stars-num">4.5</span> ★★★★★</a><details class="product-payments"><summary><span>💳 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>`:''}
+      ${simpleCard&&!soldOut?`<a class="product-stars" href="#productReviews" aria-label="Customer reviews"><span class="product-stars-num">4.5</span> ★★★★★</a><details class="product-payments"><summary><span>💳 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>`:''}
       <div class="product-plan-selector">${p.plans.map((pl,i)=>pl.outOfStock?`<button type="button" class="product-plan-option" data-plan-index="${i}" disabled style="opacity:.55;cursor:not-allowed"><strong>${escapeHtml(pl.name)}</strong><span style="color:#ff6b6b;font-weight:700">Out of Stock</span></button>`:`<button type="button" class="product-plan-option ${i===0?'active':''}" data-plan-index="${i}"><strong>${escapeHtml(pl.name)}</strong></button>`).join('')}</div>
       ${simpleCard?'':`<div class="product-selected-detail mt-3"><span>${escapeHtml(featuredPlan.details||'Plan selected')}</span></div>`}
       ${p.slug==='capcut'?`
@@ -266,8 +268,8 @@ function renderProductPage(){
       <div id="capcutFixedDevice" class="product-device-access"><span class="device-access-label">Device Access</span><strong>2 Devices</strong></div>`:(simpleCard?'':`
       <div class="product-device-access"><span class="device-access-label">${escapeHtml(p.accessLabel||'Access Method')}</span><strong>${escapeHtml(p.accessDetails||'See plan details')}</strong></div>`)}
       ${simpleCard?'':productInfoRows(p)}
-      ${simpleCard?`<div class="product-total-box mt-4"><span>TOTAL PRICE</span><div class="product-total-price-wrap"><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div></div>`:`<div class="product-total-box mt-4"><span>Total Amount</span><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div>`}
-      ${simpleCard?`<div class="product-buy-row"><button id="productOrderBtn" type="button" class="btn product-buy-now">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></button></div>`:`<button id="productOrderBtn" type="button" class="btn btn-gradient w-100 py-3 mt-3">Order Now via WhatsApp <i class="fa-brands fa-whatsapp ms-2"></i></button>`}
+      ${soldOut?`<p class="ar-qty-save" role="status">Out of Stock. All Gemini plans are temporarily unavailable.</p>`:simpleCard?`<div class="product-total-box mt-4"><span>TOTAL PRICE</span><div class="product-total-price-wrap"><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div></div>`:`<div class="product-total-box mt-4"><span>Total Amount</span><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div>`}
+      ${soldOut?'':simpleCard?`<div class="product-buy-row"><button id="productOrderBtn" type="button" class="btn product-buy-now">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></button></div>`:`<button id="productOrderBtn" type="button" class="btn btn-gradient w-100 py-3 mt-3">Order Now via WhatsApp <i class="fa-brands fa-whatsapp ms-2"></i></button>`}
     </div>${simpleCard?`<details class="product-details"><summary>Details</summary><div class="product-details-body">${p.slug==='capcut'?'':`<div class="product-device-access"><span class="device-access-label">${escapeHtml(p.accessLabel||'Access Method')}</span><strong>${escapeHtml(p.accessDetails||'See plan details')}</strong></div>`}${productInfoRows(p,true)}</div></details>`:``}<div class="product-trust-strip mt-3"><span>✓ Clear Pricing</span><span>✓ WhatsApp Support</span><span>✓ Simple Ordering</span></div></div>
    </div>
   </div>
@@ -316,7 +318,7 @@ function renderProductPage(){
  const stickyOrder=document.createElement('div');
  stickyOrder.className='product-sticky-order';
  stickyOrder.innerHTML='<div class="product-sticky-inner"><div class="product-sticky-info"><span class="product-sticky-name"></span><strong class="product-sticky-price"></strong></div><button type="button" class="product-sticky-btn">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></button></div>';
- document.body.appendChild(stickyOrder);
+ if(!soldOut)document.body.appendChild(stickyOrder);
  const stickyName=stickyOrder.querySelector('.product-sticky-name'),stickyPrice=stickyOrder.querySelector('.product-sticky-price'),stickyBtn=stickyOrder.querySelector('.product-sticky-btn');
  function updateStickyOrder(planText,price){
   if(stickyName)stickyName.textContent=p.name+(planText?' • '+planText:'');
@@ -331,6 +333,7 @@ function renderProductPage(){
  syncStickyVisibility();
 
  const floatingWa=root.querySelector('.floating-wa')||document.querySelector('.floating-wa');
+ if(soldOut&&floatingWa)floatingWa.remove();
  function updateFloatingWhatsApp(planText){
   if(!floatingWa)return;
   const productText=p.name+(planText?' — '+planText:'');
@@ -399,7 +402,7 @@ function renderProductPage(){
    });
   });
  }
- planButtons.forEach((btn,i)=>btn.addEventListener('click',()=>selectPlan(i)));selectPlan(Math.max(0,p.plans.findIndex(pl=>!pl.outOfStock)));
+ planButtons.forEach((btn,i)=>btn.addEventListener('click',()=>selectPlan(i)));if(soldOut)renderUniqueSections(null);else selectPlan(Math.max(0,p.plans.findIndex(pl=>!pl.outOfStock)));
  root.addEventListener('click',function(e){const b=e.target.closest?e.target.closest('[data-copy]'):null;if(!b)return;const t=b.getAttribute('data-copy')||'';const done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){}document.body.removeChild(ta);}});
  const rr=document.getElementById('relatedProducts');if(rr)rr.innerHTML=PRODUCTS.filter(x=>x.slug!==p.slug).slice(0,3).map(x=>`<div class="col-md-4"><div class="glass-card product-related-card"><div class="product-icon-wrap"><div class="product-icon" style="${logoStyle(x)}"><img src="${x.logo}" alt="${x.name} logo" loading="lazy"></div></div><h3 class="h6 fw-bold">${escapeHtml(x.name)}</h3><p class="text-silver small">${escapeHtml(x.description)}</p><a class="btn btn-outline-glass w-100" href="product-${x.slug}.html">View Product</a></div></div>`).join('');
  const pr=document.getElementById('productReviews');if(pr&&typeof renderCustomerReviews==='function')renderCustomerReviews('productReviews',3);
@@ -412,7 +415,7 @@ function renderAnnouncementBar(){
   '🎉 <strong>SAVE10</strong> — 10% OFF + Build Your Own Bundle 10% OFF',
   '💰 2 accounts = 5% OFF • 3 accounts = 10% OFF • 4+ accounts = 15% OFF',
   '⚡ Fast delivery in 10–15 minutes after payment • WhatsApp support, Mon–Sat 9am–9pm',
-  '🔥 CapCut Pro from Rs 399 • Gemini from Rs 250 • Canva Edu from Rs 149'
+  '🔥 CapCut Pro from Rs 399 • Canva Edu from Rs 149'
  ];
  var bar=document.createElement('div');
  bar.className='ar-announce';

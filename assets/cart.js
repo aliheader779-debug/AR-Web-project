@@ -114,7 +114,7 @@
   // 3–12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
   var SALE1212_START = Date.parse('2026-12-02T19:00:00Z');
   var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
-  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months'];
+  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months', 'office365-12-months', 'nordvpn-3-months', 'lovable-pro-lite-12-months', 'framer-basic-12-months', 'quillbot-1-month'];
   /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code SALE11 = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules SAVE10 wale hi lagte hain. */
   var COUPON_EXPIRY = { SALE11: '2026-11-12' };
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -475,6 +475,7 @@
   }
   function showCheckout() {
     var ctx = checkoutContext();
+    if (ctx.list.some(unavailableGemini)) { toast('Gemini is out of stock. Remove it from your cart to continue.'); return; }
     if (!ctx.list.length) { toast('Cart khaali hai — pehle koi plan add karein'); return; }
     closeDrawer();
     var best = renderSummary();
@@ -503,6 +504,7 @@
     if (!name) { fail('Meherbani karke apna naam likhein.'); return; }
     if (!/^\+?\d{10,13}$/.test(phone)) { fail('Sahi WhatsApp number likhein (masalan 03XXXXXXXXX).'); return; }
     var ctx = checkoutContext();
+    if (ctx.list.some(unavailableGemini)) { fail('Gemini is out of stock. Remove it from your cart to continue.'); return; }
     if (!ctx.list.length) { fail('Cart khaali hai.'); return; }
     els.error.hidden = true;
     var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
@@ -552,6 +554,7 @@
   var ARCart = {
     add: function (item) {
       if (!item || !item.id || !item.name) return false;
+      if (unavailableGemini(item)) { toast('Gemini is out of stock.'); return false; }
       if (bundleMode) clearBundleMode(); /* bundle ke baad cart badla to bundle discount khatam */
       var qty = clampQty(item.qty);
       var unit = Number(item.unit) > 0 ? Number(item.unit) : (Number(item.price) || 0);
@@ -741,7 +744,7 @@
   /* ---------------- product page: selection + button + ViewContent ---------------- */
   function updateSaleProductNote(root) {
     var slug = root.getAttribute('data-slug');
-    if (['capcut', 'adobe-express', 'ilovepdf'].indexOf(slug) === -1) return;
+    if (!SALE1212_PLANS.some(function (id) { return id.indexOf(slug + '-') === 0; })) return;
     var note = $('#arSalePlanNote', root);
     if (!couponPercent('SALE1212')) { if (note) note.hidden = true; return; }
     var wrap = $('.product-total-box', root);
@@ -761,9 +764,15 @@
       : '12.12 offer: select 2 Devices for 12% off. The 1-device plan is not included.';
     if (note.textContent !== msg) note.textContent = msg;
   }
+  function unavailableGemini(item) {
+    if (!item || !/^gemini-/.test(String(item.id))) return false;
+    var p = productBySlug('gemini');
+    return !!(p && p.plans && p.plans.length && p.plans.every(function (plan) { return plan.outOfStock; }));
+  }
   function currentProductSelection(root) {
     var slug = root.getAttribute('data-slug') || '';
     var p = productBySlug(slug);
+    if (slug === 'gemini' && unavailableGemini({ id: 'gemini-selection' })) return { outOfStock: true };
     var h1 = $('h1', root);
     var prodName = p ? p.name : (h1 ? h1.textContent.trim() : slug);
     var activeBtn = $('.product-plan-option.active', root);
