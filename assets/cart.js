@@ -166,6 +166,18 @@
   function saveBundleMode() { try { if (bundleMode) localStorage.setItem(BUNDLE_KEY, '1'); else localStorage.removeItem(BUNDLE_KEY); } catch (e) {} }
   function clearBundleMode() { bundleMode = false; saveBundleMode(); }
   loadBundleMode();
+  // "Buy Now" on a sale plan checks out that selection, not any old cart entries.
+  var saleCheckout = null;
+  function checkoutContext() {
+    return saleCheckout || { list: items, code: couponCode, bundle: bundleMode };
+  }
+  function setCheckoutCoupon(code) {
+    if (saleCheckout) saleCheckout.code = code;
+    else { couponCode = code; saveCoupon(); }
+  }
+  function sumLines(list) {
+    return list.reduce(function (sum, line) { return sum + line.price; }, 0);
+  }
   function finalTotal() {
     return cartTotal() - appliedDiscount(items).amount;
   }
@@ -287,14 +299,21 @@
     });
     els.form.addEventListener('submit', onCheckoutSubmit);
     if (els.couponApply) els.couponApply.addEventListener('click', function () {
-      if (tryApplyCoupon(els.couponInput.value, function () { return items; }, els.couponMsg, bundleMode)) {
+      if (tryApplyCoupon(els.couponInput.value, function () { return checkoutContext().list; }, els.couponMsg, checkoutContext().bundle, setCheckoutCoupon)) {
         renderSummary(); renderCart(); syncCouponUI();
       }
       /* On failure the error message set by tryApplyCoupon stays as-is. */
     });
     if (els.couponRemove) els.couponRemove.addEventListener('click', function () {
-      clearCoupon();
+      if (saleCheckout) {
+        saleCheckout.code = '';
+        els.couponInput.value = '';
+        setCouponMsg(els.couponMsg, '', '');
+      } else clearCoupon();
       renderSummary(); renderCart(); syncCouponUI();
+    });
+    if (els.couponInput) els.couponInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); els.couponApply.click(); }
     });
   }
 
@@ -318,7 +337,7 @@
   }
   /* Validate + apply a code against a context list (cart items at checkout,
      the current selection line on a product page). Returns true if applied. */
-  function tryApplyCoupon(raw, getList, msgEl, bundleOn) {
+  function tryApplyCoupon(raw, getList, msgEl, bundleOn, setCode) {
     var code = normalizeCouponCode(raw);
     if (!code) { setCouponMsg(msgEl, 'Please enter a coupon code.', 'error'); return false; }
     if (code === 'SALE1212' && !couponPercent(code)) {
@@ -326,22 +345,33 @@
       return false;
     }
     if (!couponPercent(code)) { setCouponMsg(msgEl, 'Invalid coupon code. Please check and try again.', 'error'); return false; }
-    if (couponBaseFor(getList(), code, bundleOn) <= 0) { setCouponMsg(msgEl, 'This code does not apply to this plan.', 'error'); return false; }
-    couponCode = code;
-    saveCoupon();
+    var list = getList();
+    if (code === 'SALE1212' && couponBaseFor(list, code, bundleOn) <= 0) {
+      var why = bundleOn || list.length > 1
+        ? 'SALE1212 is for one eligible plan. Open that plan and choose Buy Now; your other cart items will stay saved.'
+        : list.some(function (x) { return x.id === 'capcut-1-month-1device'; })
+        ? 'SALE1212 applies to CapCut 1 Month (2 Devices) only. Select 2 Devices and choose Buy Now.'
+        : 'SALE1212 is for selected plans only. See the eligible plans on the home page.';
+      setCouponMsg(msgEl, why, 'error');
+      return false;
+    }
+    if (couponBaseFor(list, code, bundleOn) <= 0) { setCouponMsg(msgEl, 'This code does not apply to this plan.', 'error'); return false; }
+    if (setCode) setCode(code);
+    else { couponCode = code; saveCoupon(); }
     setCouponMsg(msgEl, 'Coupon ' + code + ' applied — ' + couponPercent(code) + '% off.', 'ok');
     return true;
   }
   /* Keep the checkout coupon field in step with the shared coupon state. */
   function syncCouponUI() {
     if (!els.couponInput) return;
-    if (couponCode) {
-      els.couponInput.value = couponCode;
+    var ctx = checkoutContext(), code = ctx.code;
+    if (code) {
+      els.couponInput.value = code;
       if (els.couponRemove) els.couponRemove.hidden = false;
-      if (couponBaseFor(items, couponCode, bundleMode) <= 0 && items.length) {
-        setCouponMsg(els.couponMsg, 'Coupon ' + couponCode + ' is applied, but it does not apply to this plan.', 'warn');
+      if (couponBaseFor(ctx.list, code, ctx.bundle) <= 0 && ctx.list.length) {
+        setCouponMsg(els.couponMsg, 'Coupon ' + code + ' is applied, but it does not apply to this plan.', 'warn');
       } else {
-        setCouponMsg(els.couponMsg, 'Coupon ' + couponCode + ' applied — ' + couponPercent(couponCode) + '% off.', 'ok');
+        setCouponMsg(els.couponMsg, 'Coupon ' + code + ' applied — ' + couponPercent(code) + '% off.', 'ok');
       }
     } else {
       if (els.couponRemove) els.couponRemove.hidden = true;
@@ -408,41 +438,58 @@
     els.overlay.classList.remove('open');
   }
   function renderSummary() {
-    var best = appliedDiscount(items);
-    var html = items.map(function (x) {
+    var ctx = checkoutContext();
+    var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
+    var html = ctx.list.map(function (x) {
       var q = clampQty(x.qty);
       return '<div class="ar-co-line"><span>' + escapeHtml(x.name) + (q > 1 ? ' × ' + q : '') + '</span><strong>' + fmt(x.price) + '</strong></div>';
     }).join('');
     if (best.amount > 0) {
-      html += '<div class="ar-co-line"><span>Subtotal</span><strong>' + fmt(cartTotal()) + '</strong></div>';
+      html += '<div class="ar-co-line"><span>Subtotal</span><strong>' + fmt(sumLines(ctx.list)) + '</strong></div>';
       var discLabel = best.type === 'coupon'
-        ? 'Coupon ' + couponCode + ' (' + best.percent + '%)'
+        ? 'Coupon ' + ctx.code + ' (' + best.percent + '%)'
         : best.type === 'bundle'
         ? 'Bundle discount (10%)'
         : 'Quantity discount' + (best.percent ? ' (' + best.percent + '%)' : '');
       html += '<div class="ar-co-line ar-co-discount"><span>' + discLabel + '</span><strong>−' + fmt(best.amount) + '</strong></div>';
     }
-    html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(finalTotal()) + '</strong></div>';
+    html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(sumLines(ctx.list) - best.amount) + '</strong></div>';
     els.summary.innerHTML = html;
     var couponBox = $('.ar-co-coupon', els.modal); /* 2026-10-24 (owner): coupon sirf single product ke liye — bundle order par coupon option nahi dikhta (bundle discount pehle se milta hai). */
-    if (couponBox) couponBox.hidden = bundleMode;
+    if (couponBox) couponBox.hidden = ctx.bundle;
     return best;
   }
 
   function openCheckout() {
-    if (!items.length) { toast('Cart khaali hai — pehle koi plan add karein'); return; }
+    saleCheckout = null;
+    showCheckout();
+  }
+  function openSaleCheckout(sel) {
+    if (!couponPercent('SALE1212') || !sel || sel.outOfStock || SALE1212_PLANS.indexOf(sel.id) === -1) return false;
+    var qty = clampQty(sel.qty);
+    var unit = Number(sel.unit || sel.price);
+    if (!(unit > 0)) return false;
+    saleCheckout = { list: [{ id: sel.id, name: sel.name, unit: unit, qty: qty, price: unit * qty }], code: 'SALE1212', bundle: false };
+    showCheckout();
+    return true;
+  }
+  function showCheckout() {
+    var ctx = checkoutContext();
+    if (!ctx.list.length) { toast('Cart khaali hai — pehle koi plan add karein'); return; }
     closeDrawer();
-    renderSummary();
+    var best = renderSummary();
+    if (!ctx.code) { els.couponInput.value = ''; setCouponMsg(els.couponMsg, '', ''); }
     syncCouponUI();
     els.error.hidden = true;
     els.modal.classList.add('open'); els.modal.setAttribute('aria-hidden', 'false');
     /* Pixel: InitiateCheckout on modal open (spec) */
     fbqTrack('InitiateCheckout', {
-      value: finalTotal(), currency: 'PKR', num_items: items.reduce(function (sm, x) { return sm + clampQty(x.qty); }, 0),
-      content_ids: items.map(function (x) { return x.id; }), content_type: 'product'
+      value: sumLines(ctx.list) - best.amount, currency: 'PKR', num_items: ctx.list.reduce(function (sm, x) { return sm + clampQty(x.qty); }, 0),
+      content_ids: ctx.list.map(function (x) { return x.id; }), content_type: 'product'
     });
   }
   function closeCheckout() {
+    saleCheckout = null;
     if (!els.modal) return;
     els.modal.classList.remove('open'); els.modal.setAttribute('aria-hidden', 'true');
   }
@@ -455,18 +502,20 @@
     function fail(msg) { els.error.textContent = msg; els.error.hidden = false; }
     if (!name) { fail('Meherbani karke apna naam likhein.'); return; }
     if (!/^\+?\d{10,13}$/.test(phone)) { fail('Sahi WhatsApp number likhein (masalan 03XXXXXXXXX).'); return; }
-    if (!items.length) { fail('Cart khaali hai.'); return; }
+    var ctx = checkoutContext();
+    if (!ctx.list.length) { fail('Cart khaali hai.'); return; }
     els.error.hidden = true;
+    var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
+    var subtotal = sumLines(ctx.list), orderTotal = subtotal - best.amount;
 
     /* Phase B: send the lead to the sheet endpoint (fire-and-forget).
        Must NEVER block/delay/break the WhatsApp flow below. */
     try {
-      var leadBest = appliedDiscount(items);
       var leadPayload = JSON.stringify({ action: 'websitelead', data: {
         name: name, number: phoneRaw, city: city,
-        items: items.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' x' + q : '') + ' Rs ' + x.price; }).join('; '),
-        total: finalTotal(),
-        coupon: leadBest.type === 'coupon' ? couponCode : ''
+        items: ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' x' + q : '') + ' Rs ' + x.price; }).join('; '),
+        total: orderTotal,
+        coupon: best.type === 'coupon' ? ctx.code : ''
       } });
       var leadUrl = 'https://script.google.com/macros/s/AKfycby-brB_YTJvxp-dwjbVkI21OT1onpe7eck-3JpB-UJaw3BuVp-YaUHvMsRUO_K4om4/exec';
       try {
@@ -476,18 +525,17 @@
       }
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
-    var lines = items.map(function (x) { var q = clampQty(x.qty); return '• ' + x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
-    var best = appliedDiscount(items);
-    var totalsText = '\n\n*Total: Rs ' + finalTotal() + '*';
+    var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return '• ' + x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
+    var totalsText = '\n\n*Total: Rs ' + orderTotal + '*';
     if (best.amount > 0) {
       var totalsDiscLine = best.type === 'coupon'
-        ? 'Coupon ' + couponCode + ' (' + best.percent + '%): −Rs ' + best.amount
+        ? 'Coupon ' + ctx.code + ' (' + best.percent + '%): −Rs ' + best.amount
         : best.type === 'bundle'
         ? 'Bundle discount (10%): −Rs ' + best.amount
         : 'Quantity discount' + (best.percent ? ' (' + best.percent + '%)' : '') + ': −Rs ' + best.amount;
-      totalsText = '\n\n*Order Summary:*\nSubtotal: Rs ' + cartTotal() +
+      totalsText = '\n\n*Order Summary:*\nSubtotal: Rs ' + subtotal +
         '\n' + totalsDiscLine +
-        '\n*Total: Rs ' + finalTotal() + '*';
+        '\n*Total: Rs ' + orderTotal + '*';
     }
     var msg = 'Hello AR SERVICES, I am *' + name + '*. I would like to place an order:\n\n*Items:*\n' +
       lines.join('\n') +
@@ -495,8 +543,7 @@
       '\n\n*Customer Details:*\nName: *' + name + '*\nWhatsApp: ' + phoneRaw; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. */
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-    ARCart.clear();
-    clearCoupon();
+    if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
   }
@@ -552,6 +599,7 @@
     openDrawer: openDrawer,
     setBundleDiscount: function (v) { bundleMode = !!v; saveBundleMode(); },
     openCheckout: openCheckout,
+    openSaleCheckout: openSaleCheckout,
     currentProductSelection: currentProductSelection
   };
   window.ARCart = ARCart;
@@ -598,6 +646,7 @@
     if (dec) dec.disabled = pageQty <= 1;
     if (inc) inc.disabled = pageQty >= QTY_MAX;
     updatePageCouponUI(root);
+    updateSaleProductNote(root);
   }
   /* ---------------- product page coupon box (SR2 template renders it) ---- */
   function updatePageCouponUI(root) {
@@ -690,6 +739,28 @@
   }
 
   /* ---------------- product page: selection + button + ViewContent ---------------- */
+  function updateSaleProductNote(root) {
+    var slug = root.getAttribute('data-slug');
+    if (['capcut', 'adobe-express', 'ilovepdf'].indexOf(slug) === -1) return;
+    var note = $('#arSalePlanNote', root);
+    if (!couponPercent('SALE1212')) { if (note) note.hidden = true; return; }
+    var wrap = $('.product-total-box', root);
+    if (!wrap || !wrap.parentNode) return;
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'arSalePlanNote';
+      note.className = 'ar-qty-save';
+      note.setAttribute('role', 'status');
+      wrap.parentNode.insertBefore(note, wrap.nextSibling);
+    }
+    var sel = currentProductSelection(root);
+    var eligible = sel && SALE1212_PLANS.indexOf(sel.id) !== -1;
+    note.hidden = !eligible && slug !== 'capcut';
+    var msg = eligible
+      ? '12.12 offer: SALE1212 applies with Buy Now. Only the best discount is used.'
+      : '12.12 offer: select 2 Devices for 12% off. The 1-device plan is not included.';
+    if (note.textContent !== msg) note.textContent = msg;
+  }
   function currentProductSelection(root) {
     var slug = root.getAttribute('data-slug') || '';
     var p = productBySlug(slug);
@@ -791,6 +862,7 @@
       buyBtn.addEventListener('click', function () {
         var item = srCardItem(card, p);
         if (!item) return;
+        if (openSaleCheckout(item)) return;
         ARCart.add(item);
         ARCart.openCheckout();
       });
@@ -830,12 +902,16 @@
     buildUI();
     renderCart();
     var root = $('#productPage');
+    var saleLink = root && root.getAttribute('data-slug') === 'capcut' &&
+      couponPercent('SALE1212') && new URLSearchParams(window.location.search).get('offer') === 'SALE1212';
     if (root) fireViewContent(root);
     function expireSeasonalCoupon() {
-      if (couponCode !== 'SALE1212' || couponPercent(couponCode)) return;
-      clearCoupon();
-      renderCart();
-      renderSummary();
+      if (couponPercent('SALE1212')) return;
+      var cartExpired = couponCode === 'SALE1212';
+      var checkoutExpired = saleCheckout && saleCheckout.code === 'SALE1212';
+      if (cartExpired) clearCoupon();
+      if (checkoutExpired) { saleCheckout.code = ''; els.couponInput.value = ''; setCouponMsg(els.couponMsg, 'The 12.12 offer has ended.', 'warn'); }
+      if (cartExpired || checkoutExpired) { renderCart(); renderSummary(); syncCouponUI(); }
       if (root) refreshProductTotal(root);
     }
     var untilSaleEnd = SALE1212_END - Date.now();
@@ -846,6 +922,13 @@
        (registered before ours). Poll briefly as a safety net. */
     var tries = 0;
     (function inject() {
+      if (saleLink) {
+        var device = $('.device-option[data-devices="2"]', root);
+        if (device) {
+          saleLink = false;
+          if (!device.disabled) device.click();
+        }
+      }
       var doneProduct = root ? (injectProductButton(root) && watchProductTotal(root)) : true;
       var doneCards = injectCardButtons();
       if (root) bindCouponBox(root);

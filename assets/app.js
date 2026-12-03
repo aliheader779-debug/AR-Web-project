@@ -231,6 +231,7 @@ function buyNowCheckout(){
  if(!cart||!cart.currentProductSelection||!cart.add||!cart.openCheckout)return;
  var sel=cart.currentProductSelection(root);
  if(!sel)return;
+ if(cart.openSaleCheckout&&cart.openSaleCheckout(sel))return;
  cart.add(sel);
  cart.openCheckout();
 }
