@@ -1,0 +1,40 @@
+/* Decorative motion only; default content remains visible without JS. */
+@media (prefers-reduced-motion:no-preference) {
+ [data-ar-motion].ar-motion-in {
+  animation:ar-motion-reveal 420ms cubic-bezier(.2,.65,.3,1) var(--ar-motion-delay,0ms) both;
+ }
+ .hero-review .hero-stage[data-ar-motion].ar-motion-in {
+  animation-name:ar-motion-hero; animation-duration:500ms;
+ }
+ #ar-how .nx-steps>li[data-ar-motion-step],
+ main .ar-motion-guide-step[data-ar-motion-step] {position:relative}
+ #ar-how .nx-steps>li[data-ar-motion-step]::after,
+ main .ar-motion-guide-step[data-ar-motion-step]::after {
+  position:absolute;content:"";pointer-events:none;background:#005be0;
+  border-radius:10px;transform:scaleY(0);transform-origin:top;
+  transition:transform 390ms cubic-bezier(.2,.65,.3,1) var(--ar-motion-delay,0ms);
+ }
+ #ar-how .nx-steps>li[data-ar-motion-step]::after {
+  inset-block:0;inset-inline-end:-3px;width:2px;
+ }
+ main .ar-motion-guide-step[data-ar-motion-step]::after {
+  inset-block:12px;inset-inline-start:0;width:2px;
+ }
+ #ar-how .nx-steps>li.ar-motion-step-on::after,
+ main .ar-motion-guide-step.ar-motion-step-on::after {transform:scaleY(1)}
+ #ar-how .nx-steps>li[data-ar-motion-step]>span,
+ main .ar-motion-guide-step[data-ar-motion-step] .neon-circle-icon {
+  transition:background-color 260ms ease var(--ar-motion-delay,0ms);
+ }
+ #ar-how .nx-steps>li.ar-motion-step-on>span {
+  background-color:#dcecff;border-radius:7px;
+ }
+ main .ar-motion-guide-step.ar-motion-step-on .neon-circle-icon {background-color:#dcecff}
+ [data-ar-motion].ar-motion-in:focus-within {opacity:1!important;translate:none!important}
+ @keyframes ar-motion-reveal {from {opacity:.56;translate:0 10px} to {opacity:1;translate:0 0}}
+ @keyframes ar-motion-hero {from {opacity:.70;translate:0 8px} to {opacity:1;translate:0 0}}
+ @media(max-width:760px) {
+  [data-ar-motion].ar-motion-in {animation-duration:340ms}
+  @keyframes ar-motion-reveal {from {opacity:.66;translate:0 6px} to {opacity:1;translate:0 0}}
+ }
+}
