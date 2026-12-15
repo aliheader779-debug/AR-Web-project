@@ -107,3 +107,31 @@ Object.assign(PRODUCT_INFO,{
 Object.assign(PRODUCT_ACCESS_LINE,{coursera:'Access details to be confirmed',udemy:'Access details to be confirmed',linkedin:'Access details to be confirmed'});
 Object.assign(LOGO_FIT,{coursera:{size:'48px'},udemy:{size:'48px'},linkedin:{size:'48px'}});
 Object.assign(SIMPLE_PURCHASE_CARD,{coursera:true,udemy:true,linkedin:true});
+
+/* Muse AI tokens — added 2026-12-15 owner order. Price Rs.150 per 1B tokens. */
+PRODUCTS.push(
+ {slug:'muse',accessLabel:'Access Method',accessDetails:'Tokens added to your own Muse account via invite code',logo:'https://arservicesdigital.store/assets/images/muse.svg',bundleLogo:'https://arservicesdigital.store/assets/images/muse.svg',name:'Muse AI',category:'AI Tools',icon:'fa-wand-magic-sparkles',price:'Rs. 150',description:'Muse AI tokens for your own Muse account — 1 Billion tokens for Rs. 150, one-time purchase with no monthly subscription. Tokens are added to your account through your invite code after order confirmation on WhatsApp.',plans:[
+  {name:'1 Billion Tokens',price:'Rs. 150',details:'On your own Muse account'},
+  {name:'5 Billion Tokens',price:'Rs. 725',details:'Rs. 145 per Billion'},
+  {name:'10 Billion Tokens',price:'Rs. 1,400',details:'Rs. 140 per Billion'},
+  {name:'15 Billion Tokens',price:'Rs. 1,950',details:'Rs. 130 per Billion'},
+  {name:'20 Billion Tokens',price:'Rs. 2,400',details:'Rs. 120 per Billion'},
+  {name:'25 Billion Tokens',price:'Rs. 2,750',details:'Rs. 110 per Billion'},
+  {name:'30 Billion Tokens',price:'Rs. 3,000',details:'Rs. 100 per Billion — maximum per account'}
+ ],features:['1 Billion Muse AI tokens for Rs. 150','One-time purchase — no monthly subscription','Tokens added to your own Muse account','Delivery through your Muse invite code','Buy more with bulk rates down to Rs. 100 per Billion','Maximum 30 Billion tokens per Muse account','Order and delivery on WhatsApp'],detailedDescription:'Muse AI is a personal AI assistant for everyday tasks, questions, writing, research, and creative work. This listing tops up your own Muse account with tokens: 1 Billion tokens cost Rs. 150 as a one-time purchase, with no monthly subscription. You need your own Muse AI account first — after payment confirmation on WhatsApp, share your account invite code and the tokens are added to your account, usually within minutes. One Muse account can receive a maximum of 30 Billion tokens, so please check your current token balance before ordering a larger pack. Bulk packs lower the per-Billion rate step by step, down to Rs. 100 per Billion on the full 30 Billion pack.',benefits:['Top up your own Muse account instead of sharing someone else\u2019s','Pay once — no monthly subscription to manage','Lower per-Billion rates on larger packs','Fast delivery on WhatsApp after payment confirmation'],bestFor:'Muse AI users who want more tokens on their own account at an affordable price in Pakistan',stock:'Available'}
+);
+Object.assign(PRODUCT_SECTIONS,{
+ muse:{steps:["Create your own Muse AI account first","Select the token pack you want","Continue the order through WhatsApp with payment screenshot and your Muse invite code","Tokens are added to your account, usually within minutes"]}
+});
+Object.assign(PRODUCT_SECTIONS,{
+ muse:{description:"Muse AI tokens for your own Muse account — 1 Billion tokens for Rs. 150, one-time purchase, delivered through your invite code on WhatsApp.",benefits:["Tokens on your own Muse account","One-time purchase, no monthly subscription","Bulk rates down to Rs. 100 per Billion","Fast WhatsApp delivery"],features:["1 Billion tokens for Rs. 150","Added via your invite code","Maximum 30 Billion per account","Bulk packs available"]}
+});
+Object.assign(PRODUCT_SECTIONS,{
+ muse:{included:["Selected Muse AI token pack","Tokens added to your own Muse account","Order support on WhatsApp"],steps:["Create your own Muse AI account first","Select the token pack","Send payment screenshot and invite code on WhatsApp","Tokens added to your account"],faq:[["What is the price?","1 Billion tokens cost Rs. 150. Larger packs have lower per-Billion rates, down to Rs. 100 per Billion on the 30 Billion pack."],["Do I need my own Muse account?","Yes. Create your own Muse AI account first, then share its invite code when ordering so the tokens can be added to your account."],["What is the maximum per account?","One Muse account can receive a maximum of 30 Billion tokens. Please check your current balance before ordering so you do not order more than your remaining limit."],["How is delivery done?","Delivery is on WhatsApp. Send your payment screenshot and invite code, and the tokens are added usually within minutes."]]}
+});
+Object.assign(PRODUCT_INFO,{
+ muse:{delivery:'Tokens added to your Muse account on WhatsApp after payment confirmation',warranty:'Warranty terms confirmed on WhatsApp before payment'}
+});
+Object.assign(PRODUCT_ACCESS_LINE,{muse:'Tokens on your own Muse account via invite code'});
+Object.assign(LOGO_FIT,{muse:{size:'48px'}});
+Object.assign(SIMPLE_PURCHASE_CARD,{muse:true});
