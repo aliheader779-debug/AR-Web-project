@@ -678,12 +678,12 @@
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
     var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
-    var totalsText = best.amount > 0 ? '\nTotal: Rs ' + orderTotal + ' (discount −Rs ' + best.amount + ')' : '';
-    var msg = '\uD83D\uDECD\uFE0F *AR SERVICES*\nAssalam-o-Alaikum! I would like to place an order.\nOrder ID: ' + orderId +
-      '\nCustomer: ' + name +
-      '\nProduct: ' + lines.join(', ') + totalsText +
-      '\nWhatsApp: ' + phoneRaw +
-      '\nPlease confirm my order.';
+    var totalsText = best.amount > 0 ? '\n\n*Total:* Rs ' + orderTotal + ' (discount −Rs ' + best.amount + ')' : '';
+    var msg = '*AR SERVICES*\n\nAssalam-o-Alaikum!\n\nI would like to place an order.\n\n*Order ID:* ' + orderId +
+      '\n\n*Customer:* ' + name +
+      '\n\n*Product:* ' + lines.join(', ') + totalsText +
+      '\n\n*WhatsApp:* ' + phoneRaw +
+      '\n\nPlease confirm my order.';
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
     preOrderId = ''; savePreOrderId(); paintOrderIdChip(); startPreReserve(); /* agli order ke liye ID pehle se tayyar */
