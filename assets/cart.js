@@ -231,7 +231,13 @@
         '<div class="ar-checkout-box">' +
           '<div class="ar-cart-head"><strong>WhatsApp Order</strong>' +
             '<button type="button" class="ar-cart-close" data-ar-close-checkout aria-label="Close WhatsApp order">&times;</button></div>' +
-          '<p class="ar-co-disclosure">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p>' +
+          '<div class="ar-co-steps" style="display:flex;align-items:center;gap:6px;margin:2px 0 12px;font-size:.8rem;font-weight:600;color:#334155">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">1</span>Details</span>' +
+            '<span style="flex:1;border-top:2px dotted #cbd5e1"></span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">2</span>WhatsApp</span>' +
+            '<span style="flex:1;border-top:2px dotted #cbd5e1"></span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">3</span>Delivery</span>' +
+          '</div>' +
           '<div id="arCheckoutSummary" class="ar-checkout-summary"></div>' +
           '<form id="arCheckoutForm" novalidate>' +
             '<label class="ar-co-label" for="arCoName">Full Name *</label>' +
@@ -441,7 +447,8 @@
   function renderSummary() {
     var ctx = checkoutContext();
     var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
-    var html = ctx.list.map(function (x) {
+    var html = '<div class="ar-co-line" style="border-bottom:1px solid rgba(15,23,42,.08);margin-bottom:6px;padding-bottom:7px"><span id="arCoOrderIdChip" style="font-weight:700;color:#1e2a78">Order ID: ban raha hai\u2026</span></div>';
+    html += ctx.list.map(function (x) {
       var q = clampQty(x.qty);
       return '<div class="ar-co-line"><span>' + escapeHtml(x.name) + (q > 1 ? ' × ' + q : '') + '</span><strong>' + fmt(x.price) + '</strong></div>';
     }).join('');
@@ -456,6 +463,7 @@
     }
     html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(sumLines(ctx.list) - best.amount) + '</strong></div>';
     els.summary.innerHTML = html;
+    paintOrderIdChip();
     var couponBox = $('.ar-co-coupon', els.modal); /* 2026-10-24 (owner): coupon sirf single product ke liye — bundle order par coupon option nahi dikhta (bundle discount pehle se milta hai). */
     if (couponBox) couponBox.hidden = ctx.bundle;
     return best;
@@ -477,6 +485,52 @@
     showCheckout();
     return true;
   }
+  /* Pre-generate Order ID (owner 16 Dec 2026): form khulte hi ID
+     peeche reserve, submit par wait nahi. */
+  var preOrderId = '', preOrderWaiters = [], preOrderBusy = false;
+  function reserveOrderIdShared(cb) {
+    var attemptsLeft = 2;
+    function attempt() {
+      var done = false;
+      var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
+      var timer = setTimeout(function () { finish(''); }, 15000);
+      var script = document.createElement('script');
+      function finish(id) {
+        if (done) return; done = true; clearTimeout(timer);
+        try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (!id && --attemptsLeft > 0) { attempt(); return; }
+        cb(id);
+      }
+      window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
+      script.src = LEAD_URL + '?action=reserveorder&callback=' + cbName + '&_=' + Date.now();
+      script.onerror = function () { finish(''); };
+      document.head.appendChild(script);
+    }
+    attempt();
+  }
+  function startPreReserve() {
+    if (preOrderId || preOrderBusy) { paintOrderIdChip(); return; }
+    preOrderBusy = true; paintOrderIdChip();
+    reserveOrderIdShared(function (id) {
+      preOrderBusy = false;
+      if (id) preOrderId = id;
+      paintOrderIdChip();
+      var w = preOrderWaiters; preOrderWaiters = [];
+      w.forEach(function (fn) { fn(preOrderId); });
+    });
+  }
+  function paintOrderIdChip() {
+    var chip = document.getElementById('arCoOrderIdChip');
+    if (!chip) return;
+    chip.textContent = preOrderId ? ('Order ID: ' + preOrderId)
+      : 'Order ID: ban raha hai\u2026';
+  }
+  function getOrderId(cb) {
+    if (preOrderId) { cb(preOrderId); return; }
+    if (preOrderBusy) { preOrderWaiters.push(function (id) { id ? cb(id) : reserveOrderIdShared(cb); }); return; }
+    reserveOrderIdShared(cb);
+  }
   function showCheckout() {
     var ctx = checkoutContext();
     if (ctx.list.some(unavailableGemini)) { toast('Gemini is out of stock. Remove it from your cart to continue.'); return; }
@@ -491,7 +545,7 @@
        mobile test): modal khulte hi Apps Script connection warm kar do
        (plain GET, koi ID consume NAHI hoti) taake submit par reserve
        JSONP jaldi jawab de. */
-    try { fetch(LEAD_URL, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (warmErr) { /* ignore */ }
+    startPreReserve(); /* ID peeche tayyar — submit par wait nahi */
     /* Pixel: InitiateCheckout on modal open (spec) */
     fbqTrack('InitiateCheckout', {
       value: sumLines(ctx.list) - best.amount, currency: 'PKR', num_items: ctx.list.reduce(function (sm, x) { return sm + clampQty(x.qty); }, 0),
@@ -527,39 +581,13 @@
     var leadUrl = LEAD_URL;
     var submitBtn = $('.ar-co-submit', els.modal);
     var submitBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Order ID ban raha hai... thoda intezar karein'; }
-    reserveOrderId(leadUrl, function (orderId) {
+    if (!preOrderId && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Order ID ban raha hai... thoda intezar karein'; }
+    getOrderId(function (orderId) {
       onCheckoutSubmit._busy = false;
       if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitBtnHtml; }
       if (!orderId) { fail('Order ID nahi ban saka \u2014 internet slow lag raha hai, meherbani karke dobara try karein.'); return; }
       proceedOrder(orderId);
     });
-    function reserveOrderId(url, cb) {
-      /* Slow mobile (owner test 16 Dec 2026): pehle 6s timeout par
-         Apps Script ka jawab late aata tha aur order ruk jata tha.
-         Ab 15s timeout + ek retry (kul 2 koshishein). Retry par agar
-         pehli request server tak pohanchi ho to ek number gap aa sakta
-         hai — Shopify par bhi aisa hota hai, duplicate ID nahi banti. */
-      var attemptsLeft = 2;
-      function attempt() {
-        var done = false;
-        var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
-        var timer = setTimeout(function () { finish(''); }, 15000);
-        var script = document.createElement('script');
-        function finish(id) {
-          if (done) return; done = true; clearTimeout(timer);
-          try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
-          if (script.parentNode) script.parentNode.removeChild(script);
-          if (!id && --attemptsLeft > 0) { attempt(); return; }
-          cb(id);
-        }
-        window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
-        script.src = url + '?action=reserveorder&callback=' + cbName + '&_=' + Date.now();
-        script.onerror = function () { finish(''); };
-        document.head.appendChild(script);
-      }
-      attempt();
-    }
     function proceedOrder(orderId) {
     function cookieVal(n) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
@@ -604,6 +632,7 @@
       '\nOrder ID: *' + orderId + '*'; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. */
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+    preOrderId = ''; paintOrderIdChip();
     if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
