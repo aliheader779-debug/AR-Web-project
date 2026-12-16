@@ -499,11 +499,11 @@
     } catch (e) { /* ignore */ }
   }
   function reserveOrderIdShared(cb) {
-    var attemptsLeft = 6;
+    var attemptsLeft = 4;
     function attempt() {
       var done = false;
       var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
-      var timer = setTimeout(function () { finish(''); }, 8000);
+      var timer = setTimeout(function () { finish(''); }, 20000);
       var script = document.createElement('script');
       function finish(id) {
         if (done) return; done = true; clearTimeout(timer);
@@ -593,7 +593,7 @@
     var giveUp = setTimeout(function () {
       if (waited) return; waited = true;
       cb(preOrderId || '');
-    }, 45000);
+    }, 90000);
     preOrderWaiters.push(function (id) {
       if (waited) return;
       if (id) { waited = true; clearTimeout(giveUp); cb(id); }
@@ -652,10 +652,10 @@
        mein khulta hai. Sirf bohat slow network par ID tayyar na ho to usi
        sequential ID ka intezar hota hai — random ID kabhi nahi banta. */
     if (preOrderId) proceedOrder(preOrderId);
-    else getOrderId(function (id) {
+    else { fail('Order ID ban raha hai — thoda intezar karein, WhatsApp khul jayega.'); getOrderId(function (id) {
       if (id) proceedOrder(id);
-      else { onCheckoutSubmit._busy = false; fail('Order ID nahi ban saka — meherbani karke dobara try karein.'); }
-    });
+      else { onCheckoutSubmit._busy = false; fail('Order ID nahi ban saka — internet slow lag raha hai, meherbani karke dobara try karein.'); }
+    }); }
     function proceedOrder(orderId) {
     function cookieVal(n) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
@@ -1061,7 +1061,7 @@
       document.head.appendChild(l);
     });
     flushOutbox(); /* pichla adhoora order peeche save ho jaye */
-    if (preOrderId || items.length || $('#productPage')) startPreReserve();
+    startPreReserve(); /* har page par pehle se tayyar */
     document.addEventListener('pointerdown', startPreReserve, { once: true });
     var root = $('#productPage');
     var saleLink = root && root.getAttribute('data-slug') === 'capcut' &&
