@@ -16,6 +16,7 @@
   'use strict';
 
   var WA_NUMBER = '923179172511';
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbzH5yC2KSAS7CyC794Gn6Tz74XytbomZcmJPPrNhXxmsS1NPUKlKDBmbnD_xeNtb4ks/exec';
   var STORAGE_KEY = 'ar_cart_v1';
 
   /* ---------------- helpers ---------------- */
@@ -486,6 +487,11 @@
     syncCouponUI();
     els.error.hidden = true;
     els.modal.classList.add('open'); els.modal.setAttribute('aria-hidden', 'false');
+    /* Order ID reserve slow mobile par fail ho raha tha (16 Dec 2026 owner
+       mobile test): modal khulte hi Apps Script connection warm kar do
+       (plain GET, koi ID consume NAHI hoti) taake submit par reserve
+       JSONP jaldi jawab de. */
+    try { fetch(LEAD_URL, { method: 'GET', mode: 'no-cors', keepalive: true }); } catch (warmErr) { /* ignore */ }
     /* Pixel: InitiateCheckout on modal open (spec) */
     fbqTrack('InitiateCheckout', {
       value: sumLines(ctx.list) - best.amount, currency: 'PKR', num_items: ctx.list.reduce(function (sm, x) { return sm + clampQty(x.qty); }, 0),
@@ -518,27 +524,41 @@
        ko tartib se unique ID mile. ID na mile to order rukta hai. */
     if (onCheckoutSubmit._busy) return;
     onCheckoutSubmit._busy = true;
-    var leadUrl = 'https://script.google.com/macros/s/AKfycbzH5yC2KSAS7CyC794Gn6Tz74XytbomZcmJPPrNhXxmsS1NPUKlKDBmbnD_xeNtb4ks/exec';
+    var leadUrl = LEAD_URL;
+    var submitBtn = $('.ar-co-submit', els.modal);
+    var submitBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Order ID ban raha hai... thoda intezar karein'; }
     reserveOrderId(leadUrl, function (orderId) {
       onCheckoutSubmit._busy = false;
-      if (!orderId) { fail('Order ID nahi ban saka \u2014 meherbani karke dobara try karein.'); return; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitBtnHtml; }
+      if (!orderId) { fail('Order ID nahi ban saka \u2014 internet slow lag raha hai, meherbani karke dobara try karein.'); return; }
       proceedOrder(orderId);
     });
     function reserveOrderId(url, cb) {
-      var done = false;
-      var cbName = 'arOrderCb' + Date.now();
-      var timer = setTimeout(function () { finish(''); }, 6000);
-      function finish(id) {
-        if (done) return; done = true; clearTimeout(timer);
-        try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
-        if (script.parentNode) script.parentNode.removeChild(script);
-        cb(id);
+      /* Slow mobile (owner test 16 Dec 2026): pehle 6s timeout par
+         Apps Script ka jawab late aata tha aur order ruk jata tha.
+         Ab 15s timeout + ek retry (kul 2 koshishein). Retry par agar
+         pehli request server tak pohanchi ho to ek number gap aa sakta
+         hai — Shopify par bhi aisa hota hai, duplicate ID nahi banti. */
+      var attemptsLeft = 2;
+      function attempt() {
+        var done = false;
+        var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
+        var timer = setTimeout(function () { finish(''); }, 15000);
+        var script = document.createElement('script');
+        function finish(id) {
+          if (done) return; done = true; clearTimeout(timer);
+          try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+          if (!id && --attemptsLeft > 0) { attempt(); return; }
+          cb(id);
+        }
+        window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
+        script.src = url + '?action=reserveorder&callback=' + cbName + '&_=' + Date.now();
+        script.onerror = function () { finish(''); };
+        document.head.appendChild(script);
       }
-      window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
-      var script = document.createElement('script');
-      script.src = url + '?action=reserveorder&callback=' + cbName;
-      script.onerror = function () { finish(''); };
-      document.head.appendChild(script);
+      attempt();
     }
     function proceedOrder(orderId) {
     function cookieVal(n) {
