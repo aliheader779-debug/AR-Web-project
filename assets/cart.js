@@ -1110,3 +1110,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Pages redeploy 16 Dec 2026 */
