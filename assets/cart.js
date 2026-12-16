@@ -513,6 +513,39 @@
     var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
     var subtotal = sumLines(ctx.list), orderTotal = subtotal - best.amount;
 
+    /* Order ID (owner 16 Dec 2026, Shopify style sequential AR1000, AR1001...):
+       ID Sheet program counter se reserve hoti hai (JSONP) taake har customer
+       ko tartib se unique ID mile. ID na mile to order rukta hai. */
+    if (onCheckoutSubmit._busy) return;
+    onCheckoutSubmit._busy = true;
+    var leadUrl = 'https://script.google.com/macros/s/AKfycbzH5yC2KSAS7CyC794Gn6Tz74XytbomZcmJPPrNhXxmsS1NPUKlKDBmbnD_xeNtb4ks/exec';
+    reserveOrderId(leadUrl, function (orderId) {
+      onCheckoutSubmit._busy = false;
+      if (!orderId) { fail('Order ID nahi ban saka \u2014 meherbani karke dobara try karein.'); return; }
+      proceedOrder(orderId);
+    });
+    function reserveOrderId(url, cb) {
+      var done = false;
+      var cbName = 'arOrderCb' + Date.now();
+      var timer = setTimeout(function () { finish(''); }, 6000);
+      function finish(id) {
+        if (done) return; done = true; clearTimeout(timer);
+        try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        cb(id);
+      }
+      window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
+      var script = document.createElement('script');
+      script.src = url + '?action=reserveorder&callback=' + cbName;
+      script.onerror = function () { finish(''); };
+      document.head.appendChild(script);
+    }
+    function proceedOrder(orderId) {
+    function cookieVal(n) {
+      var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+
     /* Phase B: send the lead to the sheet endpoint (fire-and-forget).
        Must NEVER block/delay/break the WhatsApp flow below. */
     try {
@@ -520,9 +553,11 @@
         name: name, number: phoneRaw, city: city,
         items: ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' x' + q : '') + ' Rs ' + x.price; }).join('; '),
         total: orderTotal,
-        coupon: best.type === 'coupon' ? ctx.code : ''
+        coupon: best.type === 'coupon' ? ctx.code : '',
+        orderId: orderId,
+        fbp: cookieVal('_fbp'), fbc: cookieVal('_fbc'),
+        eventSourceUrl: location.href
       } });
-      var leadUrl = 'https://script.google.com/macros/s/AKfycby-brB_YTJvxp-dwjbVkI21OT1onpe7eck-3JpB-UJaw3BuVp-YaUHvMsRUO_K4om4/exec';
       try {
         if (!(navigator.sendBeacon && navigator.sendBeacon(leadUrl, new Blob([leadPayload], { type: 'text/plain' })))) throw 0;
       } catch (beaconErr) {
@@ -545,12 +580,14 @@
     var msg = 'Hello AR SERVICES, I am *' + name + '*. I would like to place an order:\n\n*Items:*\n' +
       lines.join('\n') +
       totalsText +
-      '\n\n*Customer Details:*\nName: *' + name + '*\nWhatsApp: ' + phoneRaw; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. */
+      '\n\n*Customer Details:*\nName: *' + name + '*\nWhatsApp: ' + phoneRaw +
+      '\nOrder ID: *' + orderId + '*'; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. */
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
     if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
+    }
   }
 
   /* ---------------- public API ---------------- */
