@@ -489,13 +489,13 @@
      peeche reserve, submit par wait nahi. */
   var preOrderId = '', preOrderWaiters = [], preOrderBusy = false;
   try {
-    var savedOrderId = sessionStorage.getItem('ar_pre_order_id') || '';
-    if (/^AR\d+$/.test(savedOrderId)) preOrderId = savedOrderId;
+    var savedPre = JSON.parse(localStorage.getItem('ar_pre_order_id') || '{}');
+    if (/^AR\d+$/.test(savedPre.id || '') && Date.now() - (savedPre.ts || 0) < 86400000) preOrderId = savedPre.id;
   } catch (e) { /* private mode */ }
   function savePreOrderId() {
     try {
-      if (preOrderId) sessionStorage.setItem('ar_pre_order_id', preOrderId);
-      else sessionStorage.removeItem('ar_pre_order_id');
+      if (preOrderId) localStorage.setItem('ar_pre_order_id', JSON.stringify({ id: preOrderId, ts: Date.now() }));
+      else localStorage.removeItem('ar_pre_order_id');
     } catch (e) { /* ignore */ }
   }
   function reserveOrderIdShared(cb) {
@@ -503,13 +503,13 @@
     function attempt() {
       var done = false;
       var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
-      var timer = setTimeout(function () { finish(''); }, 20000);
+      var timer = setTimeout(function () { finish(''); }, 8000);
       var script = document.createElement('script');
       function finish(id) {
         if (done) return; done = true; clearTimeout(timer);
         try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
         if (script.parentNode) script.parentNode.removeChild(script);
-        if (!id && --attemptsLeft > 0) { setTimeout(attempt, 1500); return; }
+        if (!id && --attemptsLeft > 0) { setTimeout(attempt, 1000); return; }
         cb(id);
       }
       window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
@@ -545,12 +545,9 @@
   /* ChatGPT deep-analysis apply (owner 16 Dec 2026): WhatsApp opening
      aur order saving ALAG kar diye. Click par WhatsApp FORAN khulta hai,
      Sheet save peeche outbox se retry hota hai — SAME Order ID ke saath,
-     retry par naya ID kabhi nahi banta. Server ID pehle se tayyar ho to
-     wahi (sequential AR1005...); na ho to usi lamhe local unique ID mint
-     hota hai taake customer ko ek second bhi wait na karna pare. */
-  function mintLocalOrderId() {
-    return 'AR' + String(Date.now()).slice(-7) + Math.floor(10 + Math.random() * 90);
-  }
+     retry par naya ID kabhi nahi banta. Order ID hamesha server sequential
+     (AR1005, AR1006...) hoti hai jo page load par pehle se reserve ho jati
+     hai, is liye click par WhatsApp foran khulta hai. Random ID kabhi nahi. */
   var OUTBOX_KEY = 'ar_order_outbox_v1', outboxBusy = false;
   function outboxLoad() {
     try { var a = JSON.parse(localStorage.getItem(OUTBOX_KEY) || '[]'); return Array.isArray(a) ? a : []; }
@@ -651,9 +648,14 @@
     if (onCheckoutSubmit._busy) return;
     onCheckoutSubmit._busy = true;
     setTimeout(function () { onCheckoutSubmit._busy = false; }, 3000);
-    /* FORAN: server ID tayyar hai to wahi, warna local ID usi lamhe —
-       network ka wait bilkul nahi, WhatsApp isi click mein khulega. */
-    proceedOrder(preOrderId || mintLocalOrderId());
+    /* FORAN: sequential ID pehle se tayyar hoti hai, WhatsApp isi click
+       mein khulta hai. Sirf bohat slow network par ID tayyar na ho to usi
+       sequential ID ka intezar hota hai — random ID kabhi nahi banta. */
+    if (preOrderId) proceedOrder(preOrderId);
+    else getOrderId(function (id) {
+      if (id) proceedOrder(id);
+      else { onCheckoutSubmit._busy = false; fail('Order ID nahi ban saka — meherbani karke dobara try karein.'); }
+    });
     function proceedOrder(orderId) {
     function cookieVal(n) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
@@ -675,26 +677,16 @@
       queueLead(leadPayload, orderId); /* peeche save + retry, same ID */
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
-    var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return '• ' + x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
-    var totalsText = '\n\n*Total: Rs ' + orderTotal + '*';
-    if (best.amount > 0) {
-      var totalsDiscLine = best.type === 'coupon'
-        ? 'Coupon ' + ctx.code + ' (' + best.percent + '%): −Rs ' + best.amount
-        : best.type === 'bundle'
-        ? 'Bundle discount (10%): −Rs ' + best.amount
-        : 'Quantity discount' + (best.percent ? ' (' + best.percent + '%)' : '') + ': −Rs ' + best.amount;
-      totalsText = '\n\n*Order Summary:*\nSubtotal: Rs ' + subtotal +
-        '\n' + totalsDiscLine +
-        '\n*Total: Rs ' + orderTotal + '*';
-    }
-    var msg = '\uD83D\uDECD\uFE0F *AR SERVICES \u2014 New Order*\nOrder ID: *' + orderId + '*\n\n*Items:*\n' +
-      lines.join('\n') +
-      totalsText +
-      '\n\n*Customer Details:*\nName: *' + name + '*\nWhatsApp: ' + phoneRaw +
-      '\n\nPayment: JazzCash / EasyPaisa \u2014 screenshot bhej dein, delivery 10-15 minutes mein ho jayegi.';
+    var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
+    var totalsText = best.amount > 0 ? '\nTotal: Rs ' + orderTotal + ' (discount −Rs ' + best.amount + ')' : '';
+    var msg = '\uD83D\uDECD\uFE0F *AR SERVICES*\nAssalam-o-Alaikum! I would like to place an order.\nOrder ID: ' + orderId +
+      '\nCustomer: ' + name +
+      '\nProduct: ' + lines.join(', ') + totalsText +
+      '\nWhatsApp: ' + phoneRaw +
+      '\nPlease confirm my order.';
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-    preOrderId = ''; savePreOrderId(); paintOrderIdChip();
+    preOrderId = ''; savePreOrderId(); paintOrderIdChip(); startPreReserve(); /* agli order ke liye ID pehle se tayyar */
     if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
