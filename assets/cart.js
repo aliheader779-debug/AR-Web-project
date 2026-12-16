@@ -231,7 +231,7 @@
         '<div class="ar-checkout-box">' +
           '<div class="ar-cart-head"><strong>WhatsApp Order</strong>' +
             '<button type="button" class="ar-cart-close" data-ar-close-checkout aria-label="Close WhatsApp order">&times;</button></div>' +
-          '<div class="ar-co-steps" style="display:flex;align-items:center;gap:6px;margin:2px 0 12px;font-size:.8rem;font-weight:600;color:#334155">' +
+          '<div class="ar-co-steps" style="display:flex;align-items:center;gap:6px;margin:14px 2px 16px;padding:12px 2px;font-size:.8rem;font-weight:600;color:#334155">' +
             '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">1</span>Details</span>' +
             '<span style="flex:1;border-top:2px dotted #cbd5e1"></span>' +
             '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">2</span>WhatsApp</span>' +
@@ -447,7 +447,7 @@
   function renderSummary() {
     var ctx = checkoutContext();
     var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
-    var html = '<div class="ar-co-line" style="border-bottom:1px solid rgba(15,23,42,.08);margin-bottom:6px;padding-bottom:7px"><span id="arCoOrderIdChip" style="font-weight:700;color:#1e2a78">Order ID: ban raha hai\u2026</span></div>';
+    var html = '<div class="ar-co-line" id="arCoOrderIdRow" hidden style="border-bottom:1px solid rgba(15,23,42,.08);margin-bottom:6px;padding-bottom:7px"><span id="arCoOrderIdChip" style="font-weight:700;color:#1e2a78"></span></div>';
     html += ctx.list.map(function (x) {
       var q = clampQty(x.qty);
       return '<div class="ar-co-line"><span>' + escapeHtml(x.name) + (q > 1 ? ' × ' + q : '') + '</span><strong>' + fmt(x.price) + '</strong></div>';
@@ -488,18 +488,28 @@
   /* Pre-generate Order ID (owner 16 Dec 2026): form khulte hi ID
      peeche reserve, submit par wait nahi. */
   var preOrderId = '', preOrderWaiters = [], preOrderBusy = false;
+  try {
+    var savedOrderId = sessionStorage.getItem('ar_pre_order_id') || '';
+    if (/^AR\d+$/.test(savedOrderId)) preOrderId = savedOrderId;
+  } catch (e) { /* private mode */ }
+  function savePreOrderId() {
+    try {
+      if (preOrderId) sessionStorage.setItem('ar_pre_order_id', preOrderId);
+      else sessionStorage.removeItem('ar_pre_order_id');
+    } catch (e) { /* ignore */ }
+  }
   function reserveOrderIdShared(cb) {
-    var attemptsLeft = 2;
+    var attemptsLeft = 6;
     function attempt() {
       var done = false;
       var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
-      var timer = setTimeout(function () { finish(''); }, 15000);
+      var timer = setTimeout(function () { finish(''); }, 20000);
       var script = document.createElement('script');
       function finish(id) {
         if (done) return; done = true; clearTimeout(timer);
         try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
         if (script.parentNode) script.parentNode.removeChild(script);
-        if (!id && --attemptsLeft > 0) { attempt(); return; }
+        if (!id && --attemptsLeft > 0) { setTimeout(attempt, 1500); return; }
         cb(id);
       }
       window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
@@ -514,22 +524,37 @@
     preOrderBusy = true; paintOrderIdChip();
     reserveOrderIdShared(function (id) {
       preOrderBusy = false;
-      if (id) preOrderId = id;
+      if (id) { preOrderId = id; savePreOrderId(); }
       paintOrderIdChip();
-      var w = preOrderWaiters; preOrderWaiters = [];
-      w.forEach(function (fn) { fn(preOrderId); });
+      if (preOrderId) {
+        var w = preOrderWaiters; preOrderWaiters = [];
+        w.forEach(function (fn) { fn(preOrderId); });
+      }
+      /* Fail ho to peeche dobara koshish jaari rakho taake form khulne
+         tak ID tayyar ho jaye — customer ko error na dikhe. */
+      if (!preOrderId) setTimeout(startPreReserve, 5000);
     });
   }
   function paintOrderIdChip() {
     var chip = document.getElementById('arCoOrderIdChip');
-    if (!chip) return;
-    chip.textContent = preOrderId ? ('Order ID: ' + preOrderId)
-      : 'Order ID: ban raha hai\u2026';
+    var row = document.getElementById('arCoOrderIdRow');
+    if (!chip || !row) return;
+    if (preOrderId) { chip.textContent = 'Order ID: ' + preOrderId; row.hidden = false; }
+    else { chip.textContent = ''; row.hidden = true; }
   }
   function getOrderId(cb) {
     if (preOrderId) { cb(preOrderId); return; }
-    if (preOrderBusy) { preOrderWaiters.push(function (id) { id ? cb(id) : reserveOrderIdShared(cb); }); return; }
-    reserveOrderIdShared(cb);
+    startPreReserve();
+    var waited = false;
+    var giveUp = setTimeout(function () {
+      if (waited) return; waited = true;
+      cb(preOrderId || '');
+    }, 45000);
+    preOrderWaiters.push(function (id) {
+      if (waited) return;
+      if (id) { waited = true; clearTimeout(giveUp); cb(id); }
+      /* id na aaye to background retry chalti rahegi, giveUp par jawab */
+    });
   }
   function showCheckout() {
     var ctx = checkoutContext();
@@ -581,7 +606,7 @@
     var leadUrl = LEAD_URL;
     var submitBtn = $('.ar-co-submit', els.modal);
     var submitBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-    if (!preOrderId && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Order ID ban raha hai... thoda intezar karein'; }
+    if (!preOrderId && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Order ho raha hai... thoda intezar karein'; }
     getOrderId(function (orderId) {
       onCheckoutSubmit._busy = false;
       if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitBtnHtml; }
@@ -632,7 +657,7 @@
       '\nOrder ID: *' + orderId + '*'; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. */
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-    preOrderId = ''; paintOrderIdChip();
+    preOrderId = ''; savePreOrderId(); paintOrderIdChip();
     if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
@@ -999,6 +1024,17 @@
   function init() {
     buildUI();
     renderCart();
+    /* Order ID page load par peeche tayyar (owner 16 Dec 2026): product
+       page ya cart mein item ho to form khulne se pehle ID reserve,
+       session mein reuse — har page par naya number zaya nahi hota. */
+    ['https://script.google.com', 'https://script.googleusercontent.com'].forEach(function (h) {
+      var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h;
+      document.head.appendChild(l);
+    });
+    if (preOrderId || items.length || $('#productPage')) {
+      if (window.requestIdleCallback) requestIdleCallback(startPreReserve, { timeout: 1500 });
+      else setTimeout(startPreReserve, 600);
+    }
     var root = $('#productPage');
     var saleLink = root && root.getAttribute('data-slug') === 'capcut' &&
       couponPercent('SALE1212') && new URLSearchParams(window.location.search).get('offer') === 'SALE1212';
