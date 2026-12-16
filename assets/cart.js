@@ -542,6 +542,53 @@
     if (preOrderId) { chip.textContent = 'Order ID: ' + preOrderId; row.hidden = false; }
     else { chip.textContent = ''; row.hidden = true; }
   }
+  /* ChatGPT deep-analysis apply (owner 16 Dec 2026): WhatsApp opening
+     aur order saving ALAG kar diye. Click par WhatsApp FORAN khulta hai,
+     Sheet save peeche outbox se retry hota hai — SAME Order ID ke saath,
+     retry par naya ID kabhi nahi banta. Server ID pehle se tayyar ho to
+     wahi (sequential AR1005...); na ho to usi lamhe local unique ID mint
+     hota hai taake customer ko ek second bhi wait na karna pare. */
+  function mintLocalOrderId() {
+    return 'AR' + String(Date.now()).slice(-7) + Math.floor(10 + Math.random() * 90);
+  }
+  var OUTBOX_KEY = 'ar_order_outbox_v1', outboxBusy = false;
+  function outboxLoad() {
+    try { var a = JSON.parse(localStorage.getItem(OUTBOX_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function outboxSave(a) { try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(a)); } catch (e) {} }
+  function flushOutbox() {
+    if (outboxBusy) return;
+    var box = outboxLoad(); if (!box.length) return;
+    outboxBusy = true;
+    var item = box[0];
+    function done(ok) {
+      outboxBusy = false;
+      var cur = outboxLoad();
+      if (ok) { cur = cur.filter(function (x) { return x.id !== item.id; }); outboxSave(cur); }
+      if (cur.length) setTimeout(flushOutbox, ok ? 300 : 15000);
+    }
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(LEAD_URL, new Blob([item.payload], { type: 'text/plain' }))) { done(true); return; }
+      throw 0;
+    } catch (e) {
+      try {
+        fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: item.payload, keepalive: true })
+          .then(function () { done(true); }, function () { done(false); });
+      } catch (e2) { done(false); }
+    }
+  }
+  function queueLead(payload, orderId) {
+    var box = outboxLoad();
+    if (!box.some(function (x) { return x.id === orderId; })) {
+      box.push({ id: orderId, payload: payload, ts: Date.now() });
+      outboxSave(box);
+    }
+    flushOutbox();
+  }
+  window.addEventListener('online', flushOutbox);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) flushOutbox(); });
+  setInterval(flushOutbox, 30000);
   function getOrderId(cb) {
     if (preOrderId) { cb(preOrderId); return; }
     startPreReserve();
@@ -603,16 +650,10 @@
        ko tartib se unique ID mile. ID na mile to order rukta hai. */
     if (onCheckoutSubmit._busy) return;
     onCheckoutSubmit._busy = true;
-    var leadUrl = LEAD_URL;
-    var submitBtn = $('.ar-co-submit', els.modal);
-    var submitBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-    if (!preOrderId && submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Order ho raha hai... thoda intezar karein'; }
-    getOrderId(function (orderId) {
-      onCheckoutSubmit._busy = false;
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitBtnHtml; }
-      if (!orderId) { fail('Order ID nahi ban saka \u2014 internet slow lag raha hai, meherbani karke dobara try karein.'); return; }
-      proceedOrder(orderId);
-    });
+    setTimeout(function () { onCheckoutSubmit._busy = false; }, 3000);
+    /* FORAN: server ID tayyar hai to wahi, warna local ID usi lamhe —
+       network ka wait bilkul nahi, WhatsApp isi click mein khulega. */
+    proceedOrder(preOrderId || mintLocalOrderId());
     function proceedOrder(orderId) {
     function cookieVal(n) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
@@ -631,11 +672,7 @@
         fbp: cookieVal('_fbp'), fbc: cookieVal('_fbc'),
         eventSourceUrl: location.href
       } });
-      try {
-        if (!(navigator.sendBeacon && navigator.sendBeacon(leadUrl, new Blob([leadPayload], { type: 'text/plain' })))) throw 0;
-      } catch (beaconErr) {
-        try { fetch(leadUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: leadPayload, keepalive: true }); } catch (fetchErr) { /* ignore */ }
-      }
+      queueLead(leadPayload, orderId); /* peeche save + retry, same ID */
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
     var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return '• ' + x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
@@ -650,11 +687,11 @@
         '\n' + totalsDiscLine +
         '\n*Total: Rs ' + orderTotal + '*';
     }
-    var msg = 'Hello AR SERVICES, I am *' + name + '*. I would like to place an order:\n\n*Items:*\n' +
+    var msg = '\uD83D\uDECD\uFE0F *AR SERVICES \u2014 New Order*\nOrder ID: *' + orderId + '*\n\n*Items:*\n' +
       lines.join('\n') +
       totalsText +
       '\n\n*Customer Details:*\nName: *' + name + '*\nWhatsApp: ' + phoneRaw +
-      '\nOrder ID: *' + orderId + '*'; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. */
+      '\n\nPayment: JazzCash / EasyPaisa \u2014 screenshot bhej dein, delivery 10-15 minutes mein ho jayegi.';
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
     preOrderId = ''; savePreOrderId(); paintOrderIdChip();
@@ -1031,10 +1068,9 @@
       var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h;
       document.head.appendChild(l);
     });
-    if (preOrderId || items.length || $('#productPage')) {
-      if (window.requestIdleCallback) requestIdleCallback(startPreReserve, { timeout: 1500 });
-      else setTimeout(startPreReserve, 600);
-    }
+    flushOutbox(); /* pichla adhoora order peeche save ho jaye */
+    if (preOrderId || items.length || $('#productPage')) startPreReserve();
+    document.addEventListener('pointerdown', startPreReserve, { once: true });
     var root = $('#productPage');
     var saleLink = root && root.getAttribute('data-slug') === 'capcut' &&
       couponPercent('SALE1212') && new URLSearchParams(window.location.search).get('offer') === 'SALE1212';
