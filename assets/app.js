@@ -133,7 +133,7 @@ function productCard(p){
 function productCardDG(p){
  return `<div class="col-12 col-md-6 col-lg-4 product-item" data-category="${p.category}" data-name="${p.name.toLowerCase()}">
    <article class="dg-card">
-    <div class="dg-card-img-wrap"><img src="assets/images/${p.slug}.svg" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src='${p.logo}'"></div>
+    <div class="dg-card-img-wrap"><img src="assets/images/${p.slug}.svg?v=20261218poster1" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src=('${p.slug}'==='muse'?'${p.logo}':'assets/images/${p.slug}.png')"></div>
     <div class="dg-card-body">
      <div class="dg-card-meta"><span class="dg-cat-label">${escapeHtml(p.category.toUpperCase())}</span>${p.stock?`<span class="dg-stock-pill dg-stock-in">${escapeHtml(p.stock)}</span>`: ''}</div>
      <h3 class="dg-card-title">${escapeHtml(p.name)}</h3>
@@ -157,7 +157,7 @@ function productCardSR(p){
  const pills=plans.map((pl,i)=>`<button type="button" class="sr-plan${i===0?' is-active':''}" data-plan="${i}" data-name="${escapeHtml(pl.name)}" data-price="${escapeHtml(pl.price)}">${escapeHtml(pl.name)}</button>`).join('');
  return `<div class="col-12 col-md-6 col-lg-4 product-item" data-category="${p.category}" data-name="${p.name.toLowerCase()}">
    <article class="sr-card" data-slug="${p.slug}" tabindex="0" role="link" aria-label="${escapeHtml(p.name)} — View Details">
-    <div class="sr-media"><img src="assets/images/${p.slug}.svg" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src='${p.logo}'">${days?`<span class="sr-pill sr-days">✓ ${days}D</span>`:''}</div>
+    <div class="sr-media"><img src="assets/images/${p.slug}.svg?v=20261218poster1" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src=('${p.slug}'==='muse'?'${p.logo}':'assets/images/${p.slug}.png')">${days?`<span class="sr-pill sr-days">✓ ${days}D</span>`:''}</div>
     <div class="sr-body">
      <span class="sr-stock"${soldOut?' style="color:#9b2338"':''}>● ${soldOut?'Out of Stock':'In Stock'}</span>
      <div class="sr-name-row"><h3 class="sr-name">${escapeHtml(p.name)}</h3>${SR_POPULAR[p.slug]?'<span class="sr-popular">🔥 POPULAR</span>':''}</div>
@@ -249,7 +249,7 @@ function renderProductPage(){
    <div class="product-breadcrumb mb-4"><a href="index.html">Home</a><span>/</span><a href="tools.html">Tools</a><span>/</span><span>${escapeHtml(p.name)}</span></div>
    <div class="row g-4 g-lg-5 align-items-start">
     <div class="col-lg-5"><div class="glass-card product-main-visual text-center">
-      <div class="product-main-img"><img src="assets/images/${p.slug}.svg" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src='${p.logo}'"></div>
+      <div class="product-main-img"><img src="assets/images/${p.slug}.svg?v=20261218poster1" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src=('${p.slug}'==='muse'?'${p.logo}':'assets/images/${p.slug}.png')"></div>
       <div class="small-label mt-3">${p.category}</div><h1 class="h2 fw-bold mt-2">${escapeHtml(p.name)}</h1><p class="text-silver mb-0">${escapeHtml(p.description)}</p>
     </div></div>
     <div class="col-lg-7"><div class="${simpleCard?'product-purchase-card simple':'product-purchase-card'}">
