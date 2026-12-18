@@ -212,53 +212,20 @@ document.addEventListener('click', function (e) {
 </div></section>
 <script>
 (function(){
- var PARTS=['assets/video/order-guide-1.txt','assets/video/order-guide-2.txt','assets/video/order-guide-3.txt','assets/video/order-guide-4.txt'];
- var MIME='video/mp4; codecs="avc1.4d401e, mp4a.40.2"';
+ var PARTS=['assets/video/order-guide-1.txt?v=voice2','assets/video/order-guide-2.txt?v=voice2','assets/video/order-guide-3.txt?v=voice2','assets/video/order-guide-4.txt?v=voice2'];
  function b64ToBytes(t){var bin=atob(t),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
  document.getElementById('arOrderGuidePlay').addEventListener('click',function(){
   var box=document.getElementById('arOrderGuide');
   box.innerHTML='<video controls autoplay playsinline preload="auto" title="How to Place an Order - AR SERVICES" style="width:100%;height:100%;display:block;background:#111827"></video>'
    +'<div id="arOrderGuideLoad" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 16px Poppins,Arial;background:rgba(17,24,39,.35);pointer-events:none">Loading\u2026</div>';
   var v=box.querySelector('video'),load=document.getElementById('arOrderGuideLoad');
-  v.addEventListener('playing',function(){if(load)load.remove();});
+  v.muted=false;v.volume=1;
+  v.addEventListener('playing',function(){v.muted=false;v.volume=1;if(load)load.remove();});
   function fail(){ if(load){load.style.pointerEvents='auto';load.innerHTML='Video load nahi hui. <a href="" style="color:#fff;text-decoration:underline;margin-left:6px">Dobara try karein</a>';} }
-  function blobFallback(){
-   var all='';
-   PARTS.reduce(function(chain,part){return chain.then(function(){return fetch(part).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){all+=t;});});},Promise.resolve())
-   .then(function(){v.src=URL.createObjectURL(new Blob([b64ToBytes(all)],{type:'video/mp4'}));return v.play();})
-   .catch(fail);
-  }
-  if(!(window.MediaSource&&MediaSource.isTypeSupported(MIME))){blobFallback();return;}
-  var ms=new MediaSource();v.src=URL.createObjectURL(ms);
-  ms.addEventListener('sourceopen',function(){
-   try{ms.duration=80.4;}catch(e){}
-   var sb;try{sb=ms.addSourceBuffer(MIME);}catch(e){blobFallback();return;}
-   var queue=[],appending=false,started=false;
-   function pump(){
-    if(appending||!queue.length)return;appending=true;
-    sb.addEventListener('updateend',function(){appending=false;pump();},{once:true});
-    try{sb.appendBuffer(queue.shift());}catch(e){appending=false;}
-   }
-   function pushText(t){queue.push(b64ToBytes(t));pump();
-    if(!started){started=true;var pr=v.play();if(pr)pr.catch(function(){});}}
-   (async function(){
-    try{
-     for(var i=0;i<PARTS.length;i++){
-      var res=await fetch(PARTS[i]);if(!res.ok)throw new Error(res.status);
-      if(res.body&&res.body.getReader){
-       var reader=res.body.getReader(),dec=new TextDecoder(),buf='';
-       while(true){var chunk=await reader.read();if(chunk.done)break;
-        buf+=dec.decode(chunk.value,{stream:true});
-        var usable=buf.length-(buf.length%4);
-        if(usable>0){pushText(buf.slice(0,usable));buf=buf.slice(usable);}}
-       if(buf)pushText(buf);
-      }else{pushText(await res.text());}
-     }
-     while(queue.length||appending)await new Promise(function(r){setTimeout(r,100);});
-     try{ms.endOfStream();}catch(e){}
-    }catch(e){ if(!started)blobFallback(); else fail(); }
-   })();
-  },{once:true});
+  var all='';
+  PARTS.reduce(function(chain,part){return chain.then(function(){return fetch(part).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){all+=t;});});},Promise.resolve())
+  .then(function(){v.src=URL.createObjectURL(new Blob([b64ToBytes(all)],{type:'video/mp4'}));v.muted=false;v.volume=1;return v.play();})
+  .catch(fail);
  });
 })();
 </script>
