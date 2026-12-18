@@ -197,7 +197,7 @@ document.addEventListener('click', function (e) {
 <div class="hero-stage" aria-label="Popular tools"><span class="orb" aria-hidden="true"></span><span class="orb second" aria-hidden="true"></span><span class="spark" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✦</span><span class="spark c" aria-hidden="true">✧</span><article class="tile canva"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Canva Edu</strong><small>Design & Creative</small></div><b>Rs. 149</b></div></article><article class="tile gemini"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Gemini</strong><small>AI Tools</small></div><b>Rs. 250</b></div></article><article class="tile capcut"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>CapCut Pro</strong><small>Video & Editing</small></div><b>Rs. 399</b></div></article></div><p class="stage-caption">Popular Tools</p><p class="hero-fineprint">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p></div></section>
 
 
-<!-- Order guide video (18 Dec 2026): click par load hoti hai, autoplay nahi. Video Google Drive par public hai (AR SERVICES - How to Place an Order.mp4); click par Drive player khulta hai. -->
+<!-- Order guide video (18 Dec 2026): compressed 480p video website ke andar hi hai (assets/video/order-guide-1..4.txt), Google Drive nahi. Click par load hoti hai, autoplay nahi, poster pehle dikhta hai taake slow internet par black screen na aaye. -->
 <section id="order-guide" style="padding:34px 0 8px"><div class="container">
 <h2 class="section-title" style="text-align:center">How to Place an Order?</h2>
 <p class="text-silver text-center mx-auto mb-4" style="max-width:720px">New here? Watch this short guide &mdash; choose a tool, check the terms, fill the form and get delivery on WhatsApp.</p>
@@ -211,10 +211,56 @@ document.addEventListener('click', function (e) {
 </div>
 </div></section>
 <script>
-document.getElementById('arOrderGuidePlay').addEventListener('click',function(){
- var box=document.getElementById('arOrderGuide');
- box.innerHTML='<iframe src="https://drive.google.com/file/d/1vr-JPqw8g1CY8UpkHoAhqGdCeFuV6pN6/preview?autoplay=1" title="How to Place an Order - AR SERVICES" allow="autoplay; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;display:block"></iframe>';
-});
+(function(){
+ var PARTS=['assets/video/order-guide-1.txt','assets/video/order-guide-2.txt','assets/video/order-guide-3.txt','assets/video/order-guide-4.txt'];
+ var MIME='video/mp4; codecs="avc1.4d401e, mp4a.40.2"';
+ function b64ToBytes(t){var bin=atob(t),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+ document.getElementById('arOrderGuidePlay').addEventListener('click',function(){
+  var box=document.getElementById('arOrderGuide');
+  box.innerHTML='<video controls autoplay playsinline preload="auto" title="How to Place an Order - AR SERVICES" style="width:100%;height:100%;display:block;background:#111827"></video>'
+   +'<div id="arOrderGuideLoad" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 16px Poppins,Arial;background:rgba(17,24,39,.35);pointer-events:none">Loading\u2026</div>';
+  var v=box.querySelector('video'),load=document.getElementById('arOrderGuideLoad');
+  v.addEventListener('playing',function(){if(load)load.remove();});
+  function fail(){ if(load){load.style.pointerEvents='auto';load.innerHTML='Video load nahi hui. <a href="" style="color:#fff;text-decoration:underline;margin-left:6px">Dobara try karein</a>';} }
+  function blobFallback(){
+   var all='';
+   PARTS.reduce(function(chain,part){return chain.then(function(){return fetch(part).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){all+=t;});});},Promise.resolve())
+   .then(function(){v.src=URL.createObjectURL(new Blob([b64ToBytes(all)],{type:'video/mp4'}));return v.play();})
+   .catch(fail);
+  }
+  if(!(window.MediaSource&&MediaSource.isTypeSupported(MIME))){blobFallback();return;}
+  var ms=new MediaSource();v.src=URL.createObjectURL(ms);
+  ms.addEventListener('sourceopen',function(){
+   try{ms.duration=80.4;}catch(e){}
+   var sb;try{sb=ms.addSourceBuffer(MIME);}catch(e){blobFallback();return;}
+   var queue=[],appending=false,started=false;
+   function pump(){
+    if(appending||!queue.length)return;appending=true;
+    sb.addEventListener('updateend',function(){appending=false;pump();},{once:true});
+    try{sb.appendBuffer(queue.shift());}catch(e){appending=false;}
+   }
+   function pushText(t){queue.push(b64ToBytes(t));pump();
+    if(!started){started=true;var pr=v.play();if(pr)pr.catch(function(){});}}
+   (async function(){
+    try{
+     for(var i=0;i<PARTS.length;i++){
+      var res=await fetch(PARTS[i]);if(!res.ok)throw new Error(res.status);
+      if(res.body&&res.body.getReader){
+       var reader=res.body.getReader(),dec=new TextDecoder(),buf='';
+       while(true){var chunk=await reader.read();if(chunk.done)break;
+        buf+=dec.decode(chunk.value,{stream:true});
+        var usable=buf.length-(buf.length%4);
+        if(usable>0){pushText(buf.slice(0,usable));buf=buf.slice(usable);}}
+       if(buf)pushText(buf);
+      }else{pushText(await res.text());}
+     }
+     while(queue.length||appending)await new Promise(function(r){setTimeout(r,100);});
+     try{ms.endOfStream();}catch(e){}
+    }catch(e){ if(!started)blobFallback(); else fail(); }
+   })();
+  },{once:true});
+ });
+})();
 </script>
 
 <section><div class="container">
