@@ -92,7 +92,7 @@
   overflow: hidden; box-shadow: var(--dg-shadow); display: flex; flex-direction: column;
 }
 .dg-card-img-wrap { position: relative; background: #0b1e3a; }
-.dg-card-img-wrap img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.dg-card-img-wrap img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
 .dg-badge {
   position: absolute; top: 14px; left: 14px; color: #fff; font-size: .72rem;
   font-weight: 800; letter-spacing: .05em; padding: 6px 12px; border-radius: 999px;
@@ -353,7 +353,7 @@ a.category-card {
 .sr-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,23,42,.10)}
 .sr-card:focus-visible{outline:2px solid #2f3a8c;outline-offset:2px}
 .sr-media{position:relative;background:#eef2ff}
-.sr-media img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.sr-media img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
 .sr-pill{position:absolute;background:#fff;color:#0f172a;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;line-height:1;box-shadow:0 2px 8px rgba(15,23,42,.18)}
 .sr-days{top:12px;right:12px}
 .sr-stock{display:inline-flex;align-self:flex-start;background:#ecfdf5;color:#047857;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:700;line-height:1}

@@ -975,7 +975,7 @@ body:has(.product-sticky-order.is-visible) .ar-cart-fab{bottom:96px}
 
 /* Product page main image — owner ki product image (assets/images), purane Drive logo ki jagah (2026-10-24) */
 .product-main-img{width:100%;margin:0 0 18px}
-.product-main-img img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:20px;box-shadow:0 10px 24px rgba(15,23,42,.08)}
+.product-main-img img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:20px;box-shadow:0 10px 24px rgba(15,23,42,.08)}
 
 /* Product purchase Details — collapsible info (Gemini pilot 2026-10-24) */
 .product-details{margin-top:14px;background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
