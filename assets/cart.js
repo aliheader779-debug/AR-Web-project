@@ -488,10 +488,10 @@
   /* Pre-generate Order ID (owner 16 Dec 2026): form khulte hi ID
      peeche reserve, submit par wait nahi. */
   var preOrderId = '', preOrderWaiters = [], preOrderBusy = false;
-  try {
-    var savedPre = JSON.parse(localStorage.getItem('ar_pre_order_id') || '{}');
-    if (/^AR\d+$/.test(savedPre.id || '') && Date.now() - (savedPre.ts || 0) < 86400000) preOrderId = savedPre.id;
-  } catch (e) { /* private mode */ }
+  /* Order ID system filhal DISCONNECT (owner 25 Dec 2026): koi ID reserve
+     nahi hogi, checkout par intezar nahi hoga, WhatsApp foran khulega.
+     Shopify jaisa naya system kal apply hoga. Purana saved ID bhi saaf. */
+  try { localStorage.removeItem('ar_pre_order_id'); } catch (e) { /* private mode */ }
   function savePreOrderId() {
     try {
       if (preOrderId) localStorage.setItem('ar_pre_order_id', JSON.stringify({ id: preOrderId, ts: Date.now() }));
@@ -520,6 +520,7 @@
     attempt();
   }
   function startPreReserve() {
+    paintOrderIdChip(); return; /* DISCONNECT: ID reserve band */
     if (preOrderId || preOrderBusy) { paintOrderIdChip(); return; }
     preOrderBusy = true; paintOrderIdChip();
     reserveOrderIdShared(function (id) {
@@ -651,11 +652,7 @@
     /* FORAN: sequential ID pehle se tayyar hoti hai, WhatsApp isi click
        mein khulta hai. Sirf bohat slow network par ID tayyar na ho to usi
        sequential ID ka intezar hota hai — random ID kabhi nahi banta. */
-    if (preOrderId) proceedOrder(preOrderId);
-    else { fail('Order ID ban raha hai — thoda intezar karein, WhatsApp khul jayega.'); getOrderId(function (id) {
-      if (id) proceedOrder(id);
-      else { onCheckoutSubmit._busy = false; fail('Order ID nahi ban saka — internet slow lag raha hai, meherbani karke dobara try karein.'); }
-    }); }
+    proceedOrder(''); /* DISCONNECT: Order ID ka intezar khatam, WhatsApp foran */
     function proceedOrder(orderId) {
     function cookieVal(n) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
@@ -674,19 +671,21 @@
         fbp: cookieVal('_fbp'), fbc: cookieVal('_fbc'),
         eventSourceUrl: location.href
       } });
-      queueLead(leadPayload, orderId); /* peeche save + retry, same ID */
+      queueLead(leadPayload, 'noid-' + Date.now()); /* peeche save + retry, same ID */
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
     var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
     var totalsText = best.amount > 0 ? '\n\n*Total:* Rs ' + orderTotal + ' (discount −Rs ' + best.amount + ')' : '';
-    var msg = '*AR SERVICES*\n\nAssalam-o-Alaikum!\n\nI would like to place an order.\n\n*Order ID:* ' + orderId +
+    var msg = '*AR SERVICES*\n\nAssalam-o-Alaikum!\n\nI would like to place an order.' +
       '\n\n*Customer:* ' + name +
       '\n\n*Product:* ' + lines.join(', ') + totalsText +
       '\n\n*WhatsApp:* ' + phoneRaw +
       '\n\nPlease confirm my order.';
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
-    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-    preOrderId = ''; savePreOrderId(); paintOrderIdChip(); startPreReserve(); /* agli order ke liye ID pehle se tayyar */
+    var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    var waWin = window.open(waUrl, '_blank');
+    if (!waWin) window.location.href = waUrl;
+    onCheckoutSubmit._busy = false; paintOrderIdChip();
     if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
