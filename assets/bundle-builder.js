@@ -98,9 +98,7 @@
     return name;
   }
   function cardHtml(t, extra) {
-    var a11y = t.name + ' — ' + t.planLabel + ', Rs. ' + (Number(t.price) || 0).toLocaleString('en-PK');
     return '<button type="button" class="byob-card" data-byob="' + escapeHtml(t.slug) + '"' +
-      ' aria-label="' + escapeHtml(a11y) + '"' +
       ' aria-pressed="false"' + (extra ? ' tabindex="-1"' : '') + '>' +
       '<span class="byob-check"><i class="fa-solid fa-check"></i></span>' +
       '<span class="byob-logo"><i class="fa-solid ' + escapeHtml(t.icon) + '" aria-hidden="true"></i>' +
@@ -132,7 +130,7 @@
 
     var tools = ordered.filter(function (p) {
       var plan = bundlePlan(p);
-      return plan && !plan.outOfStock && !/out\s*of\s*stock/i.test(String(p.stock || ''));
+      return plan && !plan.outOfStock;
     }).map(function (p) {
       var plan = bundlePlan(p);
       return {
