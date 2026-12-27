@@ -195,7 +195,8 @@ function initSrCards(){
 }
 function renderProductGrid(targetId,limit=99,cardFn=productCard){
  const el=document.getElementById(targetId); if(!el)return;
- el.innerHTML=PRODUCTS.slice(0,limit).map(cardFn).join('');
+ const visible=PRODUCTS.filter(p=>!/out\s*of\s*stock/i.test(String(p.stock||'')));
+ el.innerHTML=visible.slice(0,limit).map(cardFn).join('');
 }
 
 
@@ -254,7 +255,7 @@ function renderProductPage(){
     </div></div>
     <div class="col-lg-7"><div class="${simpleCard?'product-purchase-card simple':'product-purchase-card'}">
       <div class="small-label">Choose Your Plan</div><h2 class="h3 fw-bold mt-2 mb-3">${escapeHtml(p.name)}</h2>
-      ${simpleCard&&!soldOut?`<a class="product-stars" href="#productReviews" aria-label="Customer reviews"><span class="product-stars-num">4.5</span> ★★★★★</a><details class="product-payments"><summary><span>💳 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>`:''}
+      ${simpleCard&&!soldOut?`<a class="product-stars" href="#productReviews" aria-label="Customer reviews"><span class="product-stars-num">4.5</span> ★★★★★</a><details class="product-payments"><summary><span>💳 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Send the payment screenshot on WhatsApp after transfer.</p></div></details>`:''}
       <div class="product-plan-selector">${p.plans.map((pl,i)=>pl.outOfStock?`<button type="button" class="product-plan-option" data-plan-index="${i}" disabled style="opacity:.55;cursor:not-allowed"><strong>${escapeHtml(pl.name)}</strong><span style="color:#ff6b6b;font-weight:700">Out of Stock</span></button>`:`<button type="button" class="product-plan-option ${i===0?'active':''}" data-plan-index="${i}"><strong>${escapeHtml(pl.name)}</strong></button>`).join('')}</div>
       ${simpleCard?'':`<div class="product-selected-detail mt-3"><span>${escapeHtml(featuredPlan.details||'Plan selected')}</span></div>`}
       ${p.slug==='capcut'?`
@@ -410,12 +411,11 @@ function renderProductPage(){
 /* 2026-10-24: Announcement bar (owner hukum) — header se upar; 4 asli announcements, hero slideshow ki tarah har 3 second baad auto-change (hover par rukti hai). SAVE10 copy chip HATA diya gaya (owner, 2026-10-24 23:36 — coupon zyada tar hide rakhna hai, taake margin na ghate). Sirf text + band karne ka button. Sirf asli offers/facts, koi fake deal nahi. */
 function renderAnnouncementBar(){
  if(document.querySelector('.ar-announce'))return;
- /* 2026-11-13: 11.11 khatam — SAVE10 + prices wale messages wapas (owner hukum, pending item 20). */
  var MESSAGES=[
-  '🎉 <strong>SAVE10</strong> — 10% OFF + Build Your Own Bundle 10% OFF',
-  '💰 2 accounts = 5% OFF • 3 accounts = 10% OFF • 4+ accounts = 15% OFF',
-  '⚡ Fast delivery in 10–15 minutes after payment • WhatsApp support, Mon–Sat 9am–9pm',
-  '🔥 CapCut Pro from Rs 399 • Canva Edu from Rs 149'
+  '150+ Member WhatsApp Community — Live issue updates &amp; after-sale support',
+  'Mix any 2+ tools &amp; save 10% in the Bundle Builder',
+  'Multi-account savings: 2 accounts = 5% OFF • 3 = 10% OFF • 4+ = 15% OFF',
+  'Daily WhatsApp support: 10:00 AM – 10:00 PM PKT (Mon–Sun)'
  ];
  var bar=document.createElement('div');
  bar.className='ar-announce';

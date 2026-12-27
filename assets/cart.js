@@ -111,7 +111,7 @@
     } catch (e) { /* private mode */ }
   }
   /* COUPON-LOGIC-START */
-  var COUPONS = { SAVE10: 10, SALE11: 11, SALE1212: 12 };
+  var COUPONS = {}; /* SAVE10, SALE11, and SALE1212 removed per owner decision; Bundle 10% & Multi-account 5/10/15% remain active. */
   // 3–12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
   var SALE1212_START = Date.parse('2026-12-02T19:00:00Z');
   var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
@@ -244,9 +244,9 @@
             '<input id="arCoName" class="ar-co-input" type="text" placeholder="Enter your name" autocomplete="name">' +
             '<label class="ar-co-label" for="arCoPhone">WhatsApp Number *</label>' +
             '<input id="arCoPhone" class="ar-co-input" type="tel" placeholder="03XXXXXXXXX" autocomplete="tel">' +
-            '<details class="product-payments ar-co-payments"><summary><span>\uD83D\uDCB3 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>' +
-            '<div class="ar-co-coupon">' +
-              '<label class="ar-co-label" for="arCoCouponInput">Coupon Code (agar hai to)</label>' +
+            '<details class="product-payments ar-co-payments"><summary><span>\uD83D\uDCB3 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Send the payment screenshot on WhatsApp after transfer.</p></div></details>' +
+            '<div class="ar-co-coupon" hidden>' +
+              '<label class="ar-co-label" for="arCoCouponInput">Coupon Code</label>' +
               '<div class="ar-co-coupon-row">' +
                 '<input id="arCoCouponInput" class="ar-co-input" type="text" autocomplete="off" spellcheck="false">' +
                 '<button type="button" id="arCoCouponApply" class="ar-btn-gradient ar-co-coupon-apply">Apply</button>' +
@@ -254,9 +254,13 @@
               '<p id="arCoCouponMsg" class="ar-co-coupon-msg" hidden></p>' +
               '<button type="button" id="arCoCouponRemove" class="ar-co-coupon-remove" hidden>Remove coupon</button>' +
             '</div>' +
+            '<label class="ar-co-agree" for="arCoAgree">' +
+              '<input id="arCoAgree" type="checkbox">' +
+              '<span>I understand this is a <strong>third-party reseller plan</strong> (not direct official billing), and I agree to cooperate patiently with support if an issue occurs. <a href="buyers-guide.html" target="_blank" rel="noopener">Read Buyer\'s Guide</a></span>' +
+            '</label>' +
             '<p id="arCoError" class="ar-co-error" hidden></p>' +
-            '<button type="submit" class="ar-btn-gradient ar-w100 ar-co-submit">Place Order on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>' +
-            '<p class="ar-co-note">Payment JazzCash / EasyPaisa par WhatsApp par confirm hoga. Koi online payment nahi hai.</p>' +
+            '<button type="submit" id="arCoSubmitBtn" class="ar-btn-gradient ar-w100 ar-co-submit" disabled>Place Order on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>' +
+            '<p class="ar-co-note">Payment is confirmed on WhatsApp via JazzCash / EasyPaisa. No online card payment.</p>' +
           '</form>' +
         '</div>' +
       '</div>' +
@@ -274,6 +278,13 @@
     els.discLabel = $('#arCartDiscLabel');
     els.couponInput = $('#arCoCouponInput'); els.couponApply = $('#arCoCouponApply');
     els.couponMsg = $('#arCoCouponMsg'); els.couponRemove = $('#arCoCouponRemove');
+    els.agree = $('#arCoAgree'); els.submitBtn = $('#arCoSubmitBtn');
+    if (els.agree && els.submitBtn) {
+      els.agree.addEventListener('change', function () {
+        els.submitBtn.disabled = !els.agree.checked;
+        if (els.agree.checked && els.error) els.error.hidden = true;
+      });
+    }
 
     els.fab.addEventListener('click', openDrawer);
     els.overlay.addEventListener('click', closeDrawer);
@@ -464,8 +475,9 @@
     html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(sumLines(ctx.list) - best.amount) + '</strong></div>';
     els.summary.innerHTML = html;
     paintOrderIdChip();
-    var couponBox = $('.ar-co-coupon', els.modal); /* 2026-10-24 (owner): coupon sirf single product ke liye — bundle order par coupon option nahi dikhta (bundle discount pehle se milta hai). */
-    if (couponBox) couponBox.hidden = ctx.bundle;
+    var couponBox = $('.ar-co-coupon', els.modal);
+    if (couponBox) couponBox.hidden = true;
+    if (els.agree && els.submitBtn) { els.agree.checked = false; els.submitBtn.disabled = true; }
     return best;
   }
 
@@ -604,7 +616,7 @@
   function showCheckout() {
     var ctx = checkoutContext();
     if (ctx.list.some(unavailableGemini)) { toast('Gemini is out of stock. Remove it from your cart to continue.'); return; }
-    if (!ctx.list.length) { toast('Cart khaali hai — pehle koi plan add karein'); return; }
+    if (!ctx.list.length) { toast('Your cart is empty — please add a plan first.'); return; }
     closeDrawer();
     var best = renderSummary();
     if (!ctx.code) { els.couponInput.value = ''; setCouponMsg(els.couponMsg, '', ''); }
@@ -634,11 +646,12 @@
     var city = ''; /* City field hata diya gaya 2026-10-24 (owner: form sirf Name + Number + Coupon) — lead mein City khaali jayegi. */
     var phone = phoneRaw.replace(/[\s-]/g, '');
     function fail(msg) { els.error.textContent = msg; els.error.hidden = false; }
-    if (!name) { fail('Meherbani karke apna naam likhein.'); return; }
-    if (!/^\+?\d{10,13}$/.test(phone)) { fail('Sahi WhatsApp number likhein (masalan 03XXXXXXXXX).'); return; }
+    if (!name) { fail('Please enter your full name.'); return; }
+    if (!/^\+?\d{10,13}$/.test(phone)) { fail('Please enter a valid WhatsApp number (e.g. 03XXXXXXXXX).'); return; }
+    if (els.agree && !els.agree.checked) { fail('Please confirm the third-party reseller terms checkbox to continue.'); return; }
     var ctx = checkoutContext();
     if (ctx.list.some(unavailableGemini)) { fail('Gemini is out of stock. Remove it from your cart to continue.'); return; }
-    if (!ctx.list.length) { fail('Cart khaali hai.'); return; }
+    if (!ctx.list.length) { fail('Your cart is empty.'); return; }
     els.error.hidden = true;
     var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
     var subtotal = sumLines(ctx.list), orderTotal = subtotal - best.amount;

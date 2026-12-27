@@ -1,0 +1,353 @@
+/* ==========================================================================
+   AR SERVICES — Upgrade V2 Styles (Scoped, Brand-Matched)
+   Exact Brand Palette: #000c50 (Navy), #005be0 (Blue), #f4f8ff (Ice), #ffffff
+   Fixes: floating button footer overlap, toast overlap, announce contrast,
+   plus Trust Strip, 150+ Community + 3 Market Truth Cards, Owner Card,
+   Checkout Agreement Checkbox, and Out-of-Stock notice.
+   ========================================================================== */
+
+/* 1. Announcement bar smooth contrast fix (no dark-on-blue flash) */
+.ar-announce {
+  background-color: #000c50 !important;
+  color: #f0f6ff !important;
+}
+.ar-announce .ar-announce-text {
+  color: #f0f6ff !important;
+  display: inline-block;
+  transition: opacity 0.3s ease !important;
+}
+.ar-announce strong {
+  color: #ffffff !important;
+}
+/* Removed SAVE10 / 12.12 coupon input stays permanently hidden */
+.ar-co-coupon {
+  display: none !important;
+}
+
+/* 2. Footer clearance so floating WhatsApp / Cart buttons NEVER overlap links */
+footer.nx-foot,
+footer.py-5 {
+  padding-bottom: 92px !important;
+}
+@media (max-width: 760px) {
+  footer.nx-foot,
+  footer.py-5 {
+    padding-bottom: 120px !important;
+  }
+}
+
+/* 3. Toast anchored cleanly at top-center so it NEVER covers checkout submit button */
+#arCartRoot .ar-toast {
+  top: 20px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  max-width: calc(100vw - 32px) !important;
+  z-index: 10050 !important;
+}
+
+/* 4. Checkout third-party reseller agreement checkbox */
+.ar-co-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 14px 0 12px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: #f4f8ff;
+  border: 1px solid #c5daf8;
+  font-size: 0.81rem;
+  line-height: 1.48;
+  color: #1f3360;
+  cursor: pointer;
+}
+.ar-co-agree input[type="checkbox"] {
+  margin-top: 2px;
+  width: 17px;
+  height: 17px;
+  accent-color: #005be0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.ar-co-agree a {
+  color: #005be0;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.ar-co-submit:disabled {
+  opacity: 0.52 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.2);
+}
+
+/* 5. Instant Trust Strip (150+ Community, Ali Haider, Reseller Terms, JazzCash) */
+.arv2-trust-wrap {
+  padding: 22px 0 8px;
+  background: #f4f8ff;
+}
+.arv2-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #cadcf5;
+  box-shadow: 0 10px 28px -14px rgba(0, 12, 80, 0.14);
+}
+.arv2-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+}
+.arv2-trust-item:not(:last-child) {
+  border-right: 1px solid #e2ecfb;
+}
+.arv2-trust-ico {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #edf5ff;
+  color: #005be0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.arv2-trust-item strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #000c50;
+  line-height: 1.25;
+}
+.arv2-trust-item small {
+  display: block;
+  font-size: 0.76rem;
+  color: #506180;
+  margin-top: 2px;
+}
+
+/* 6. "No Khawaari" Community + Honest Market Truths Section */
+.arv2-community {
+  background: #ffffff;
+  border-top: 1px solid #dce8fa;
+  border-bottom: 1px solid #dce8fa;
+}
+.arv2-comm-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(24px, 5vw, 56px);
+  align-items: start;
+}
+.arv2-comm-card {
+  padding: 26px;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 90% 10%, #114fb1 0%, #07226b 42%, #000c50 100%);
+  color: #ffffff;
+  box-shadow: 0 20px 48px -18px rgba(0, 12, 80, 0.36);
+}
+.arv2-comm-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #d7e8ff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.arv2-comm-card h3 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 10px;
+  letter-spacing: -0.025em;
+}
+.arv2-comm-card p {
+  font-size: 0.93rem;
+  line-height: 1.66;
+  color: #dceaff;
+  margin: 0 0 14px;
+}
+.arv2-comm-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 9px;
+}
+.arv2-comm-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.88rem;
+  color: #eef5ff;
+}
+.arv2-comm-list li span {
+  color: #86efac;
+  font-weight: 700;
+}
+
+/* 3 Short Honest Market Truth Cards */
+.arv2-truth-cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.arv2-truth-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #f4f8ff;
+  border: 1px solid #cadcf5;
+}
+.arv2-truth-card h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #000c50;
+  margin: 0 0 6px;
+}
+.arv2-truth-card p {
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: #374b72;
+  margin: 0;
+}
+
+.arv2-disclosure-box {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #edf5ff;
+  border-left: 4px solid #005be0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #1f3360;
+}
+
+/* 7. Meet the Owner (Ali Haider) Card */
+.arv2-owner-card {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 26px;
+  border-radius: 18px;
+  background: #f4f8ff;
+  border: 1px solid #cadcf5;
+}
+.arv2-owner-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #000c50, #005be0);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.35rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px -10px rgba(0, 91, 224, 0.45);
+}
+.arv2-owner-card h3 {
+  margin: 0 0 4px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #000c50;
+}
+.arv2-owner-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: #374b72;
+}
+.arv2-owner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0047b8;
+}
+
+/* 8. Footer Disclaimer */
+.arv2-foot-disclaimer {
+  margin-top: 14px;
+  font-size: 0.76rem;
+  color: #506180;
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
+/* 9. Buyer's Guide Page */
+.bg-article {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.bg-section-card {
+  background: #ffffff;
+  border: 1px solid #cadcf5;
+  border-radius: 18px;
+  padding: clamp(20px, 3.5vw, 32px);
+  margin-bottom: 18px;
+  box-shadow: 0 8px 24px -16px rgba(0, 12, 80, 0.1);
+}
+.bg-section-card h2 {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #000c50;
+  margin: 0 0 10px;
+}
+.bg-section-card p,
+.bg-section-card li {
+  font-size: 0.94rem;
+  line-height: 1.72;
+  color: #374b72;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .arv2-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arv2-trust-item:nth-child(2) {
+    border-right: 0;
+  }
+  .arv2-comm-grid {
+    grid-template-columns: 1fr;
+  }
+  .arv2-owner-card {
+    grid-template-columns: auto 1fr;
+  }
+  .arv2-owner-card .nx-button {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+@media (max-width: 600px) {
+  .arv2-trust-grid {
+    grid-template-columns: 1fr;
+  }
+  .arv2-trust-item:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid #e2ecfb;
+    padding-bottom: 10px;
+  }
+  .arv2-owner-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .arv2-owner-avatar {
+    margin-inline: auto;
+  }
+  .arv2-owner-meta {
+    justify-content: center;
+  }
+}
