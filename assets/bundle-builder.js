@@ -156,7 +156,7 @@
     var currentChosen = []; /* upd() se taaza selection — ORDER click handler ke liye */
     var currentBundle = null;
     function bundleSlugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
-    function bundleItemId(t) { return t.slug + '-' + bundleSlugify(t.planName) + (t.devices ? '-' + t.devices + 'device' : ''); } /* cart.js currentProductSelection jaisi id — taake SAVE10 ki CapCut exclusion bhi sahi lage */
+    function bundleItemId(t) { return t.slug + '-' + bundleSlugify(t.planName) + (t.devices ? '-' + t.devices + 'device' : ''); } /* cart.js currentProductSelection jaisi id — taake EXPIRED_CODE ki CapCut exclusion bhi sahi lage */
 
     var html = visibleTools.map(function (t) { return cardHtml(t, false); }).join('');
     if (extraTools.length) {

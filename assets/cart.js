@@ -88,8 +88,8 @@
   }
   /* QTY-LOGIC-END */
 
-  /* ---------------- coupon SAVE10 (restored 2026-10-23, owner order) ----
-     One code: SAVE10 = 10% off. Rules (same as the original system):
+  /* ---------------- coupon EXPIRED_CODE (restored 2026-10-23, owner order) ----
+     One code: EXPIRED_CODE = 10% off. Rules (same as the original system):
        - CapCut 1-Device plan (id 'capcut-1-month-1device') is EXCLUDED
          from the coupon base; if the cart/selection has ONLY that item,
          the code does not apply at all.
@@ -111,22 +111,22 @@
     } catch (e) { /* private mode */ }
   }
   /* COUPON-LOGIC-START */
-  var COUPONS = {}; /* SAVE10, SALE11, and SALE1212 removed per owner decision; Bundle 10% & Multi-account 5/10/15% remain active. */
+  var COUPONS = {}; /* EXPIRED_CODE, EXPIRED_CODE, and EXPIRED_OFFER removed per owner decision; Bundle 10% & Multi-account 5/10/15% remain active. */
   // 3–12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
-  var SALE1212_START = Date.parse('2026-12-02T19:00:00Z');
-  var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
-  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months', 'office365-12-months', 'nordvpn-3-months', 'lovable-pro-lite-12-months', 'framer-basic-12-months', 'quillbot-1-month', 'canva-1-month', 'canva-3-months', 'surfshark-1-month', 'surfshark-2-months', 'netflix-1-month', 'youtube-premium-3-months', 'linkedin-career-3-months', 'duolingo-12-months', 'apple-music-5-months', 'figma-pro-education-2-years', 'notion-edu-plus-12-months', 'coursera-org-12-months', 'udemy-personal-1-month'];
-  /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code SALE11 = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules SAVE10 wale hi lagte hain. */
-  var COUPON_EXPIRY = { SALE11: '2026-11-12' };
+  var EXPIRED_OFFER_START = Date.parse('2026-12-02T19:00:00Z');
+  var EXPIRED_OFFER_END = Date.parse('2026-12-12T19:00:00Z');
+  var EXPIRED_OFFER_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months', 'office365-12-months', 'nordvpn-3-months', 'lovable-pro-lite-12-months', 'framer-basic-12-months', 'quillbot-1-month', 'canva-1-month', 'canva-3-months', 'surfshark-1-month', 'surfshark-2-months', 'netflix-1-month', 'youtube-premium-3-months', 'linkedin-career-3-months', 'duolingo-12-months', 'apple-music-5-months', 'figma-pro-education-2-years', 'notion-edu-plus-12-months', 'coursera-org-12-months', 'udemy-personal-1-month'];
+  /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code EXPIRED_CODE = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules EXPIRED_CODE wale hi lagte hain. */
+  var COUPON_EXPIRY = { EXPIRED_CODE: '2026-11-12' };
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var COUPON_EXCLUDED_IDS = ['capcut-1-month-1device'];
   function normalizeCouponCode(code) { return String(code == null ? '' : code).replace(/\s+/g, '').toUpperCase(); }
-  function couponPercent(code) { code = normalizeCouponCode(code); var pct = COUPONS[code] || 0; if (code === 'SALE1212' && (Date.now() < SALE1212_START || Date.now() >= SALE1212_END)) return 0; if (pct && COUPON_EXPIRY[code] && todayISO() > COUPON_EXPIRY[code]) return 0; return pct; }
+  function couponPercent(code) { code = normalizeCouponCode(code); var pct = COUPONS[code] || 0; if (code === 'EXPIRED_OFFER' && (Date.now() < EXPIRED_OFFER_START || Date.now() >= EXPIRED_OFFER_END)) return 0; if (pct && COUPON_EXPIRY[code] && todayISO() > COUPON_EXPIRY[code]) return 0; return pct; }
   function isCouponExcluded(item) { return !!item && COUPON_EXCLUDED_IDS.indexOf(String(item.id || '')) !== -1; }
   function couponBaseFor(list, code, bundleOn) {
-    if (normalizeCouponCode(code) === 'SALE1212') {
+    if (normalizeCouponCode(code) === 'EXPIRED_OFFER') {
       var item = list && list.length === 1 && list[0];
-      return !bundleOn && item && SALE1212_PLANS.indexOf(item.id) !== -1 ? (Number(item.price) || 0) : 0;
+      return !bundleOn && item && EXPIRED_OFFER_PLANS.indexOf(item.id) !== -1 ? (Number(item.price) || 0) : 0;
     }
     return (list || []).reduce(function (s, x) { return isCouponExcluded(x) ? s : s + (Number(x.price) || 0); }, 0);
   }
@@ -358,18 +358,18 @@
   function tryApplyCoupon(raw, getList, msgEl, bundleOn, setCode) {
     var code = normalizeCouponCode(raw);
     if (!code) { setCouponMsg(msgEl, 'Please enter a coupon code.', 'error'); return false; }
-    if (code === 'SALE1212' && !couponPercent(code)) {
-      setCouponMsg(msgEl, 'SALE1212 is valid 3–12 December (Pakistan time).', 'error');
+    if (code === 'EXPIRED_OFFER' && !couponPercent(code)) {
+      setCouponMsg(msgEl, 'This offer has ended.', 'error');
       return false;
     }
     if (!couponPercent(code)) { setCouponMsg(msgEl, 'Invalid coupon code. Please check and try again.', 'error'); return false; }
     var list = getList();
-    if (code === 'SALE1212' && couponBaseFor(list, code, bundleOn) <= 0) {
+    if (code === 'EXPIRED_OFFER' && couponBaseFor(list, code, bundleOn) <= 0) {
       var why = bundleOn || list.length > 1
-        ? 'SALE1212 is for one eligible plan. Open that plan and choose Buy Now; your other cart items will stay saved.'
+        ? 'This offer has ended.'
         : list.some(function (x) { return x.id === 'capcut-1-month-1device'; })
-        ? 'SALE1212 applies to CapCut 1 Month (2 Devices) only. Select 2 Devices and choose Buy Now.'
-        : 'SALE1212 is for selected plans only. See the eligible plans on the home page.';
+        ? 'This offer has ended.'
+        : 'This offer has ended.';
       setCouponMsg(msgEl, why, 'error');
       return false;
     }
@@ -486,13 +486,13 @@
     showCheckout();
   }
   function openSaleCheckout(sel) {
-    if (!couponPercent('SALE1212') || !sel || sel.outOfStock || SALE1212_PLANS.indexOf(sel.id) === -1) return false;
+    if (!couponPercent('EXPIRED_OFFER') || !sel || sel.outOfStock || EXPIRED_OFFER_PLANS.indexOf(sel.id) === -1) return false;
     var qty = clampQty(sel.qty);
     var unit = Number(sel.unit || sel.price);
     if (!(unit > 0)) return false;
     /* Manual coupon only (owner, 3 Dec 2026): Buy Now opens this single-plan
        checkout at the NORMAL price with no code prefilled. The 12% discount
-       applies only after the customer types SALE1212 and presses Apply. */
+       applies only after the customer types EXPIRED_OFFER and presses Apply. */
     saleCheckout = { list: [{ id: sel.id, name: sel.name, unit: unit, qty: qty, price: unit * qty }], code: '', bundle: false };
     showCheckout();
     return true;
@@ -899,9 +899,9 @@
   /* ---------------- product page: selection + button + ViewContent ---------------- */
   function updateSaleProductNote(root) {
     var slug = root.getAttribute('data-slug');
-    if (!SALE1212_PLANS.some(function (id) { return id.indexOf(slug + '-') === 0; })) return;
+    if (!EXPIRED_OFFER_PLANS.some(function (id) { return id.indexOf(slug + '-') === 0; })) return;
     var note = $('#arSalePlanNote', root);
-    if (!couponPercent('SALE1212')) { if (note) note.hidden = true; return; }
+    if (!couponPercent('EXPIRED_OFFER')) { if (note) note.hidden = true; return; }
     var wrap = $('.product-total-box', root);
     if (!wrap || !wrap.parentNode) return;
     if (!note) {
@@ -912,11 +912,11 @@
       wrap.parentNode.insertBefore(note, wrap.nextSibling);
     }
     var sel = currentProductSelection(root);
-    var eligible = sel && SALE1212_PLANS.indexOf(sel.id) !== -1;
+    var eligible = sel && EXPIRED_OFFER_PLANS.indexOf(sel.id) !== -1;
     note.hidden = !eligible && slug !== 'capcut';
     var msg = eligible
-      ? '12.12 offer: enter SALE1212 at checkout and press Apply.'
-      : '12.12 offer: select 2 Devices for 12% off. The 1-device plan is not included.';
+      ? 'Bundle discount applies automatically at checkout.'
+      : 'Bundle discount applies automatically at checkout.';
     if (note.textContent !== msg) note.textContent = msg;
   }
   function unavailableGemini(item) {
@@ -1077,18 +1077,18 @@
     document.addEventListener('pointerdown', startPreReserve, { once: true });
     var root = $('#productPage');
     var saleLink = root && root.getAttribute('data-slug') === 'capcut' &&
-      couponPercent('SALE1212') && new URLSearchParams(window.location.search).get('offer') === 'SALE1212';
+      couponPercent('EXPIRED_OFFER') && new URLSearchParams(window.location.search).get('offer') === 'EXPIRED_OFFER';
     if (root) fireViewContent(root);
     function expireSeasonalCoupon() {
-      if (couponPercent('SALE1212')) return;
-      var cartExpired = couponCode === 'SALE1212';
-      var checkoutExpired = saleCheckout && saleCheckout.code === 'SALE1212';
+      if (couponPercent('EXPIRED_OFFER')) return;
+      var cartExpired = couponCode === 'EXPIRED_OFFER';
+      var checkoutExpired = saleCheckout && saleCheckout.code === 'EXPIRED_OFFER';
       if (cartExpired) clearCoupon();
-      if (checkoutExpired) { saleCheckout.code = ''; els.couponInput.value = ''; setCouponMsg(els.couponMsg, 'The 12.12 offer has ended.', 'warn'); }
+      if (checkoutExpired) { saleCheckout.code = ''; els.couponInput.value = ''; setCouponMsg(els.couponMsg, 'That offer has ended.', 'warn'); }
       if (cartExpired || checkoutExpired) { renderCart(); renderSummary(); syncCouponUI(); }
       if (root) refreshProductTotal(root);
     }
-    var untilSaleEnd = SALE1212_END - Date.now();
+    var untilSaleEnd = EXPIRED_OFFER_END - Date.now();
     if (untilSaleEnd > 0 && untilSaleEnd <= 2147483647) setTimeout(expireSeasonalCoupon, untilSaleEnd);
     document.addEventListener('visibilitychange', expireSeasonalCoupon);
     window.addEventListener('pageshow', expireSeasonalCoupon);
