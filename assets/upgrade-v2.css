@@ -11,12 +11,17 @@
   background-color: #000c50 !important;
   color: #f0f6ff !important;
 }
-.ar-announce .ar-announce-msg {
+.ar-announce .ar-announce-text {
   color: #f0f6ff !important;
-  transition: opacity 0.28s ease !important;
+  display: inline-block;
+  transition: opacity 0.3s ease !important;
 }
 .ar-announce strong {
   color: #ffffff !important;
+}
+/* Removed SAVE10 / 12.12 coupon input stays permanently hidden */
+.ar-co-coupon {
+  display: none !important;
 }
 
 /* 2. Footer clearance so floating WhatsApp / Cart buttons NEVER overlap links */

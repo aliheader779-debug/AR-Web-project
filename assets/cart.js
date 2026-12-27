@@ -475,8 +475,9 @@
     html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(sumLines(ctx.list) - best.amount) + '</strong></div>';
     els.summary.innerHTML = html;
     paintOrderIdChip();
-    var couponBox = $('.ar-co-coupon', els.modal); /* 2026-10-24 (owner): coupon sirf single product ke liye — bundle order par coupon option nahi dikhta (bundle discount pehle se milta hai). */
-    if (couponBox) couponBox.hidden = ctx.bundle;
+    var couponBox = $('.ar-co-coupon', els.modal);
+    if (couponBox) couponBox.hidden = true;
+    if (els.agree && els.submitBtn) { els.agree.checked = false; els.submitBtn.disabled = true; }
     return best;
   }
 
