@@ -244,19 +244,19 @@
             '<input id="arCoName" class="ar-co-input" type="text" placeholder="Enter your name" autocomplete="name">' +
             '<label class="ar-co-label" for="arCoPhone">WhatsApp Number *</label>' +
             '<input id="arCoPhone" class="ar-co-input" type="tel" placeholder="03XXXXXXXXX" autocomplete="tel">' +
-            '<details class="product-payments ar-co-payments"><summary><span>\uD83D\uDCB3 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>' +
+            '<details class="product-payments ar-co-payments" id="arCoPayments"><summary><span>Payment Methods · JazzCash / EasyPaisa</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note" id="arCoPayNote">Confirm on WhatsApp first, then pay and send the payment screenshot.</p></div></details>' +
             '<div class="ar-co-coupon">' +
-              '<label class="ar-co-label" for="arCoCouponInput">Coupon Code (agar hai to)</label>' +
+              '<label class="ar-co-label" for="arCoCouponInput">Coupon Code (optional)</label>' +
               '<div class="ar-co-coupon-row">' +
-                '<input id="arCoCouponInput" class="ar-co-input" type="text" autocomplete="off" spellcheck="false">' +
+                '<input id="arCoCouponInput" class="ar-co-input" type="text" placeholder="Enter code" autocomplete="off" spellcheck="false">' +
                 '<button type="button" id="arCoCouponApply" class="ar-btn-gradient ar-co-coupon-apply">Apply</button>' +
               '</div>' +
               '<p id="arCoCouponMsg" class="ar-co-coupon-msg" hidden></p>' +
               '<button type="button" id="arCoCouponRemove" class="ar-co-coupon-remove" hidden>Remove coupon</button>' +
             '</div>' +
             '<p id="arCoError" class="ar-co-error" hidden></p>' +
-            '<button type="submit" class="ar-btn-gradient ar-w100 ar-co-submit">Place Order on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>' +
-            '<p class="ar-co-note">Payment JazzCash / EasyPaisa par WhatsApp par confirm hoga. Koi online payment nahi hai.</p>' +
+            '<button type="submit" class="ar-btn-gradient ar-w100 ar-co-submit">Continue on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>' +
+            '<p class="ar-co-note" id="arCoNote">No card or on-site payment. Official AR SERVICES: 0317-9172511 (Ali Haider).</p>' +
           '</form>' +
         '</div>' +
       '</div>' +
@@ -462,6 +462,20 @@
       html += '<div class="ar-co-line ar-co-discount"><span>' + discLabel + '</span><strong>−' + fmt(best.amount) + '</strong></div>';
     }
     html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(sumLines(ctx.list) - best.amount) + '</strong></div>';
+    var payAfterAll = ctx.list.length > 0 && ctx.list.every(function (x) {
+      var slug = String(x.id || '').split('-')[0];
+      var prod = productBySlug(slug);
+      return !!(prod && prod.payAfterAccess);
+    });
+    if (payAfterAll) {
+      html += '<div class="ar-co-pay-after-note">Pay After Access: Receive and verify your Canva access first, then pay via JazzCash / EasyPaisa.</div>';
+    }
+    var payNoteEl = $('#arCoPayNote', els.modal);
+    if (payNoteEl) {
+      payNoteEl.textContent = payAfterAll
+        ? 'Is tool par pehle access milega. Check karne ke baad payment kar ke screenshot WhatsApp par bhejen.'
+        : 'Confirm on WhatsApp first, then pay via JazzCash / EasyPaisa and send the payment screenshot.';
+    }
     els.summary.innerHTML = html;
     paintOrderIdChip();
     var couponBox = $('.ar-co-coupon', els.modal); /* 2026-10-24 (owner): coupon sirf single product ke liye — bundle order par coupon option nahi dikhta (bundle discount pehle se milta hai). */
@@ -634,11 +648,11 @@
     var city = ''; /* City field hata diya gaya 2026-10-24 (owner: form sirf Name + Number + Coupon) — lead mein City khaali jayegi. */
     var phone = phoneRaw.replace(/[\s-]/g, '');
     function fail(msg) { els.error.textContent = msg; els.error.hidden = false; }
-    if (!name) { fail('Meherbani karke apna naam likhein.'); return; }
-    if (!/^\+?\d{10,13}$/.test(phone)) { fail('Sahi WhatsApp number likhein (masalan 03XXXXXXXXX).'); return; }
+    if (!name) { fail('Please enter your full name.'); return; }
+    if (!/^\+?\d{10,13}$/.test(phone)) { fail('Please enter a valid WhatsApp number (e.g. 03XXXXXXXXX).'); return; }
     var ctx = checkoutContext();
     if (ctx.list.some(unavailableGemini)) { fail('Gemini is out of stock. Remove it from your cart to continue.'); return; }
-    if (!ctx.list.length) { fail('Cart khaali hai.'); return; }
+    if (!ctx.list.length) { fail('Your cart is empty.'); return; }
     els.error.hidden = true;
     var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
     var subtotal = sumLines(ctx.list), orderTotal = subtotal - best.amount;
@@ -674,11 +688,16 @@
       queueLead(leadPayload, 'noid-' + Date.now()); /* peeche save + retry, same ID */
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
+    var payAfterAll = ctx.list.length > 0 && ctx.list.every(function (x) {
+      var prod = productBySlug(String(x.id || '').split('-')[0]);
+      return !!(prod && prod.payAfterAccess);
+    });
     var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
     var totalsText = best.amount > 0 ? '\n\n*Total:* Rs ' + orderTotal + ' (discount −Rs ' + best.amount + ')' : '';
+    var payLine = payAfterAll ? '\n\n*Payment:* Pay After Access' : '';
     var msg = '*AR SERVICES*\n\nAssalam-o-Alaikum!\n\nI would like to place an order.' +
       '\n\n*Customer:* ' + name +
-      '\n\n*Product:* ' + lines.join(', ') + totalsText +
+      '\n\n*Product:* ' + lines.join(', ') + totalsText + payLine +
       '\n\n*WhatsApp:* ' + phoneRaw +
       '\n\nPlease confirm my order.';
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
@@ -688,7 +707,7 @@
     onCheckoutSubmit._busy = false; paintOrderIdChip();
     if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
-    toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
+    toast('Thank you! Your order has been sent to WhatsApp.');
     }
   }
 
@@ -705,7 +724,7 @@
         if (items[i].id === entry.id) {
           items[i] = entry;
           save(); renderCart(); pulseBadge();
-          toast('Cart update ho gaya — ' + qty + ' account' + (qty > 1 ? 's' : '') + ' set ho gaye');
+          toast('Cart updated — ' + qty + ' account' + (qty > 1 ? 's' : '') + ' selected.');
           fbqTrack('AddToCart', {
             content_name: entry.name, content_ids: [entry.id], content_type: 'product',
             value: entry.price, currency: 'PKR'
@@ -957,7 +976,7 @@
     btn.addEventListener('click', function () {
       var sel = currentProductSelection(root);
       if (!sel) return;
-      if (sel.outOfStock) { toast('Ye plan Out of Stock hai'); return; }
+      if (sel.outOfStock) { toast('This plan is currently out of stock.'); return; }
       ARCart.add(sel);
     });
     orderBtn.parentNode.insertBefore(btn, orderBtn); /* DG order: Add to Cart pehle, Buy Now baad mein */
