@@ -351,3 +351,8 @@ footer.py-5 {
     justify-content: center;
   }
 }
+
+/* Phase 1 (27 Dec 2026): anti-scam verification strip */
+.arv2-antiscam{background:#000c50;color:#fff;padding:18px 0}
+.arv2-antiscam p{margin:0;text-align:center;font-size:.92rem;line-height:1.55}
+.arv2-antiscam a{color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap}
