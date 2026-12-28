@@ -16,6 +16,7 @@
   'use strict';
 
   var WA_NUMBER = '923179172511';
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbzH5yC2KSAS7CyC794Gn6Tz74XytbomZcmJPPrNhXxmsS1NPUKlKDBmbnD_xeNtb4ks/exec';
   var STORAGE_KEY = 'ar_cart_v1';
 
   /* ---------------- helpers ---------------- */
@@ -87,8 +88,8 @@
   }
   /* QTY-LOGIC-END */
 
-  /* ---------------- coupon EXPIRED-COUPON (restored 2026-10-23, owner order) ----
-     One code: EXPIRED-COUPON = 10% off. Rules (same as the original system):
+  /* ---------------- coupon SAVE10 (restored 2026-10-23, owner order) ----
+     One code: SAVE10 = 10% off. Rules (same as the original system):
        - CapCut 1-Device plan (id 'capcut-1-month-1device') is EXCLUDED
          from the coupon base; if the cart/selection has ONLY that item,
          the code does not apply at all.
@@ -110,27 +111,35 @@
     } catch (e) { /* private mode */ }
   }
   /* COUPON-LOGIC-START */
-  var COUPONS = {}; /* expired campaigns removed 28 Dec 2026 blueprint */
-  /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code EXPIRED-COUPON = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules EXPIRED-COUPON wale hi lagte hain. */
-  var COUPON_EXPIRY = {};
+  var COUPONS = { SAVE10: 10, SALE11: 11, SALE1212: 12 };
+  // 3–12 Dec 2026 in Pakistan (UTC+05:00). Start inclusive, end exclusive.
+  var SALE1212_START = Date.parse('2026-12-02T19:00:00Z');
+  var SALE1212_END = Date.parse('2026-12-12T19:00:00Z');
+  var SALE1212_PLANS = ['capcut-1-month-2device', 'adobe-express-12-months', 'ilovepdf-12-months', 'office365-12-months', 'nordvpn-3-months', 'lovable-pro-lite-12-months', 'framer-basic-12-months', 'quillbot-1-month', 'canva-1-month', 'canva-3-months', 'surfshark-1-month', 'surfshark-2-months', 'netflix-1-month', 'youtube-premium-3-months', 'linkedin-career-3-months', 'duolingo-12-months', 'apple-music-5-months', 'figma-pro-education-2-years', 'notion-edu-plus-12-months', 'coursera-org-12-months', 'udemy-personal-1-month'];
+  /* 11.11 offer (2026-11-07, owner hukum; code/expiry fix 2026-11-07): code SALE11 = 11% OFF, valid 11-12 Nov 2026. Expiry customer ki local date se check hoti hai; 12 Nov ke baad code khud invalid ho jata hai. CapCut 1-device exclusion aur no-stacking rules SAVE10 wale hi lagte hain. */
+  var COUPON_EXPIRY = { SALE11: '2026-11-12' };
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   var COUPON_EXCLUDED_IDS = ['capcut-1-month-1device'];
   function normalizeCouponCode(code) { return String(code == null ? '' : code).replace(/\s+/g, '').toUpperCase(); }
-  function couponPercent(code) { code = normalizeCouponCode(code); var pct = COUPONS[code] || 0; if (pct && COUPON_EXPIRY[code] && todayISO() > COUPON_EXPIRY[code]) return 0; return pct; }
+  function couponPercent(code) { code = normalizeCouponCode(code); var pct = COUPONS[code] || 0; if (code === 'SALE1212' && (Date.now() < SALE1212_START || Date.now() >= SALE1212_END)) return 0; if (pct && COUPON_EXPIRY[code] && todayISO() > COUPON_EXPIRY[code]) return 0; return pct; }
   function isCouponExcluded(item) { return !!item && COUPON_EXCLUDED_IDS.indexOf(String(item.id || '')) !== -1; }
-  function couponBaseFor(list) {
+  function couponBaseFor(list, code, bundleOn) {
+    if (normalizeCouponCode(code) === 'SALE1212') {
+      var item = list && list.length === 1 && list[0];
+      return !bundleOn && item && SALE1212_PLANS.indexOf(item.id) !== -1 ? (Number(item.price) || 0) : 0;
+    }
     return (list || []).reduce(function (s, x) { return isCouponExcluded(x) ? s : s + (Number(x.price) || 0); }, 0);
   }
-  function couponDiscountFor(list, code) {
+  function couponDiscountFor(list, code, bundleOn) {
     var pct = couponPercent(code);
-    var base = couponBaseFor(list);
+    var base = couponBaseFor(list, code, bundleOn);
     if (!pct) return { amount: 0, percent: 0, base: base };
     return { amount: Math.round(base * pct / 100), percent: pct, base: base };
   }
   function bestDiscountFor(list, code, bundleOn) {
     var gross = (list || []).reduce(function (sm, x) { return sm + (Number(x.price) || 0); }, 0);
     var qd = qtyDiscountFor(list);
-    var cd = couponDiscountFor(list, code);
+    var cd = couponDiscountFor(list, code, bundleOn);
     var bd = (bundleOn && (list || []).length >= 2) ? { amount: Math.round(gross * 10 / 100), percent: 10 } : { amount: 0, percent: 0 };
     var r = { type: '', amount: 0, percent: 0, gross: gross, qtyAmount: qd.amount, couponAmount: cd.amount, bundleAmount: bd.amount, couponBase: cd.base };
     if (bd.amount > 0 && bd.amount >= cd.amount && bd.amount >= qd.amount) {
@@ -158,6 +167,18 @@
   function saveBundleMode() { try { if (bundleMode) localStorage.setItem(BUNDLE_KEY, '1'); else localStorage.removeItem(BUNDLE_KEY); } catch (e) {} }
   function clearBundleMode() { bundleMode = false; saveBundleMode(); }
   loadBundleMode();
+  // "Buy Now" on a sale plan checks out that selection, not any old cart entries.
+  var saleCheckout = null;
+  function checkoutContext() {
+    return saleCheckout || { list: items, code: couponCode, bundle: bundleMode };
+  }
+  function setCheckoutCoupon(code) {
+    if (saleCheckout) saleCheckout.code = code;
+    else { couponCode = code; saveCoupon(); }
+  }
+  function sumLines(list) {
+    return list.reduce(function (sum, line) { return sum + line.price; }, 0);
+  }
   function finalTotal() {
     return cartTotal() - appliedDiscount(items).amount;
   }
@@ -210,7 +231,13 @@
         '<div class="ar-checkout-box">' +
           '<div class="ar-cart-head"><strong>WhatsApp Order</strong>' +
             '<button type="button" class="ar-cart-close" data-ar-close-checkout aria-label="Close WhatsApp order">&times;</button></div>' +
-          '<p class="ar-co-disclosure">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p>' +
+          '<div class="ar-co-steps" style="display:flex;align-items:center;gap:6px;margin:14px 2px 16px;padding:12px 2px;font-size:.8rem;font-weight:600;color:#334155">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">1</span>Details</span>' +
+            '<span style="flex:1;border-top:2px dotted #cbd5e1"></span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">2</span>WhatsApp</span>' +
+            '<span style="flex:1;border-top:2px dotted #cbd5e1"></span>' +
+            '<span style="display:inline-flex;align-items:center;gap:6px"><span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#1e2a78;color:#fff;font-size:.72rem">3</span>Delivery</span>' +
+          '</div>' +
           '<div id="arCheckoutSummary" class="ar-checkout-summary"></div>' +
           '<form id="arCheckoutForm" novalidate>' +
             '<label class="ar-co-label" for="arCoName">Full Name *</label>' +
@@ -279,14 +306,21 @@
     });
     els.form.addEventListener('submit', onCheckoutSubmit);
     if (els.couponApply) els.couponApply.addEventListener('click', function () {
-      if (tryApplyCoupon(els.couponInput.value, function () { return items; }, els.couponMsg)) {
+      if (tryApplyCoupon(els.couponInput.value, function () { return checkoutContext().list; }, els.couponMsg, checkoutContext().bundle, setCheckoutCoupon)) {
         renderSummary(); renderCart(); syncCouponUI();
       }
       /* On failure the error message set by tryApplyCoupon stays as-is. */
     });
     if (els.couponRemove) els.couponRemove.addEventListener('click', function () {
-      clearCoupon();
+      if (saleCheckout) {
+        saleCheckout.code = '';
+        els.couponInput.value = '';
+        setCouponMsg(els.couponMsg, '', '');
+      } else clearCoupon();
       renderSummary(); renderCart(); syncCouponUI();
+    });
+    if (els.couponInput) els.couponInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); els.couponApply.click(); }
     });
   }
 
@@ -310,26 +344,41 @@
   }
   /* Validate + apply a code against a context list (cart items at checkout,
      the current selection line on a product page). Returns true if applied. */
-  function tryApplyCoupon(raw, getList, msgEl) {
+  function tryApplyCoupon(raw, getList, msgEl, bundleOn, setCode) {
     var code = normalizeCouponCode(raw);
     if (!code) { setCouponMsg(msgEl, 'Please enter a coupon code.', 'error'); return false; }
+    if (code === 'SALE1212' && !couponPercent(code)) {
+      setCouponMsg(msgEl, 'SALE1212 is valid 3–12 December (Pakistan time).', 'error');
+      return false;
+    }
     if (!couponPercent(code)) { setCouponMsg(msgEl, 'Invalid coupon code. Please check and try again.', 'error'); return false; }
-    if (couponBaseFor(getList()) <= 0) { setCouponMsg(msgEl, 'This code does not apply to this plan.', 'error'); return false; }
-    couponCode = code;
-    saveCoupon();
+    var list = getList();
+    if (code === 'SALE1212' && couponBaseFor(list, code, bundleOn) <= 0) {
+      var why = bundleOn || list.length > 1
+        ? 'SALE1212 is for one eligible plan. Open that plan and choose Buy Now; your other cart items will stay saved.'
+        : list.some(function (x) { return x.id === 'capcut-1-month-1device'; })
+        ? 'SALE1212 applies to CapCut 1 Month (2 Devices) only. Select 2 Devices and choose Buy Now.'
+        : 'SALE1212 is for selected plans only. See the eligible plans on the home page.';
+      setCouponMsg(msgEl, why, 'error');
+      return false;
+    }
+    if (couponBaseFor(list, code, bundleOn) <= 0) { setCouponMsg(msgEl, 'This code does not apply to this plan.', 'error'); return false; }
+    if (setCode) setCode(code);
+    else { couponCode = code; saveCoupon(); }
     setCouponMsg(msgEl, 'Coupon ' + code + ' applied — ' + couponPercent(code) + '% off.', 'ok');
     return true;
   }
   /* Keep the checkout coupon field in step with the shared coupon state. */
   function syncCouponUI() {
     if (!els.couponInput) return;
-    if (couponCode) {
-      els.couponInput.value = couponCode;
+    var ctx = checkoutContext(), code = ctx.code;
+    if (code) {
+      els.couponInput.value = code;
       if (els.couponRemove) els.couponRemove.hidden = false;
-      if (couponBaseFor(items) <= 0 && items.length) {
-        setCouponMsg(els.couponMsg, 'Coupon ' + couponCode + ' is applied, but it does not apply to this plan.', 'warn');
+      if (couponBaseFor(ctx.list, code, ctx.bundle) <= 0 && ctx.list.length) {
+        setCouponMsg(els.couponMsg, 'Coupon ' + code + ' is applied, but it does not apply to this plan.', 'warn');
       } else {
-        setCouponMsg(els.couponMsg, 'Coupon ' + couponCode + ' applied — ' + couponPercent(couponCode) + '% off.', 'ok');
+        setCouponMsg(els.couponMsg, 'Coupon ' + code + ' applied — ' + couponPercent(code) + '% off.', 'ok');
       }
     } else {
       if (els.couponRemove) els.couponRemove.hidden = true;
@@ -396,41 +445,185 @@
     els.overlay.classList.remove('open');
   }
   function renderSummary() {
-    var best = appliedDiscount(items);
-    var html = items.map(function (x) {
+    var ctx = checkoutContext();
+    var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
+    var html = '<div class="ar-co-line" id="arCoOrderIdRow" hidden style="border-bottom:1px solid rgba(15,23,42,.08);margin-bottom:6px;padding-bottom:7px"><span id="arCoOrderIdChip" style="font-weight:700;color:#1e2a78"></span></div>';
+    html += ctx.list.map(function (x) {
       var q = clampQty(x.qty);
       return '<div class="ar-co-line"><span>' + escapeHtml(x.name) + (q > 1 ? ' × ' + q : '') + '</span><strong>' + fmt(x.price) + '</strong></div>';
     }).join('');
     if (best.amount > 0) {
-      html += '<div class="ar-co-line"><span>Subtotal</span><strong>' + fmt(cartTotal()) + '</strong></div>';
+      html += '<div class="ar-co-line"><span>Subtotal</span><strong>' + fmt(sumLines(ctx.list)) + '</strong></div>';
       var discLabel = best.type === 'coupon'
-        ? 'Coupon ' + couponCode + ' (' + best.percent + '%)'
+        ? 'Coupon ' + ctx.code + ' (' + best.percent + '%)'
         : best.type === 'bundle'
         ? 'Bundle discount (10%)'
         : 'Quantity discount' + (best.percent ? ' (' + best.percent + '%)' : '');
       html += '<div class="ar-co-line ar-co-discount"><span>' + discLabel + '</span><strong>−' + fmt(best.amount) + '</strong></div>';
     }
-    html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(finalTotal()) + '</strong></div>';
+    html += '<div class="ar-co-line ar-co-grand"><span>Total</span><strong>' + fmt(sumLines(ctx.list) - best.amount) + '</strong></div>';
     els.summary.innerHTML = html;
+    paintOrderIdChip();
     var couponBox = $('.ar-co-coupon', els.modal); /* 2026-10-24 (owner): coupon sirf single product ke liye — bundle order par coupon option nahi dikhta (bundle discount pehle se milta hai). */
-    if (couponBox) couponBox.hidden = bundleMode;
+    if (couponBox) couponBox.hidden = ctx.bundle;
     return best;
   }
 
   function openCheckout() {
-    if (!items.length) { toast('Cart khaali hai — pehle koi plan add karein'); return; }
+    saleCheckout = null;
+    showCheckout();
+  }
+  function openSaleCheckout(sel) {
+    if (!couponPercent('SALE1212') || !sel || sel.outOfStock || SALE1212_PLANS.indexOf(sel.id) === -1) return false;
+    var qty = clampQty(sel.qty);
+    var unit = Number(sel.unit || sel.price);
+    if (!(unit > 0)) return false;
+    /* Manual coupon only (owner, 3 Dec 2026): Buy Now opens this single-plan
+       checkout at the NORMAL price with no code prefilled. The 12% discount
+       applies only after the customer types SALE1212 and presses Apply. */
+    saleCheckout = { list: [{ id: sel.id, name: sel.name, unit: unit, qty: qty, price: unit * qty }], code: '', bundle: false };
+    showCheckout();
+    return true;
+  }
+  /* Pre-generate Order ID (owner 16 Dec 2026): form khulte hi ID
+     peeche reserve, submit par wait nahi. */
+  var preOrderId = '', preOrderWaiters = [], preOrderBusy = false;
+  /* Order ID system filhal DISCONNECT (owner 25 Dec 2026): koi ID reserve
+     nahi hogi, checkout par intezar nahi hoga, WhatsApp foran khulega.
+     Shopify jaisa naya system kal apply hoga. Purana saved ID bhi saaf. */
+  try { localStorage.removeItem('ar_pre_order_id'); } catch (e) { /* private mode */ }
+  function savePreOrderId() {
+    try {
+      if (preOrderId) localStorage.setItem('ar_pre_order_id', JSON.stringify({ id: preOrderId, ts: Date.now() }));
+      else localStorage.removeItem('ar_pre_order_id');
+    } catch (e) { /* ignore */ }
+  }
+  function reserveOrderIdShared(cb) {
+    var attemptsLeft = 4;
+    function attempt() {
+      var done = false;
+      var cbName = 'arOrderCb' + Date.now() + Math.floor(Math.random() * 100000);
+      var timer = setTimeout(function () { finish(''); }, 20000);
+      var script = document.createElement('script');
+      function finish(id) {
+        if (done) return; done = true; clearTimeout(timer);
+        try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        if (!id && --attemptsLeft > 0) { setTimeout(attempt, 1000); return; }
+        cb(id);
+      }
+      window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
+      script.src = LEAD_URL + '?action=reserveorder&callback=' + cbName + '&_=' + Date.now();
+      script.onerror = function () { finish(''); };
+      document.head.appendChild(script);
+    }
+    attempt();
+  }
+  function startPreReserve() {
+    paintOrderIdChip(); return; /* DISCONNECT: ID reserve band */
+    if (preOrderId || preOrderBusy) { paintOrderIdChip(); return; }
+    preOrderBusy = true; paintOrderIdChip();
+    reserveOrderIdShared(function (id) {
+      preOrderBusy = false;
+      if (id) { preOrderId = id; savePreOrderId(); }
+      paintOrderIdChip();
+      if (preOrderId) {
+        var w = preOrderWaiters; preOrderWaiters = [];
+        w.forEach(function (fn) { fn(preOrderId); });
+      }
+      /* Fail ho to peeche dobara koshish jaari rakho taake form khulne
+         tak ID tayyar ho jaye — customer ko error na dikhe. */
+      if (!preOrderId) setTimeout(startPreReserve, 5000);
+    });
+  }
+  function paintOrderIdChip() {
+    var chip = document.getElementById('arCoOrderIdChip');
+    var row = document.getElementById('arCoOrderIdRow');
+    if (!chip || !row) return;
+    if (preOrderId) { chip.textContent = 'Order ID: ' + preOrderId; row.hidden = false; }
+    else { chip.textContent = ''; row.hidden = true; }
+  }
+  /* ChatGPT deep-analysis apply (owner 16 Dec 2026): WhatsApp opening
+     aur order saving ALAG kar diye. Click par WhatsApp FORAN khulta hai,
+     Sheet save peeche outbox se retry hota hai — SAME Order ID ke saath,
+     retry par naya ID kabhi nahi banta. Order ID hamesha server sequential
+     (AR1005, AR1006...) hoti hai jo page load par pehle se reserve ho jati
+     hai, is liye click par WhatsApp foran khulta hai. Random ID kabhi nahi. */
+  var OUTBOX_KEY = 'ar_order_outbox_v1', outboxBusy = false;
+  function outboxLoad() {
+    try { var a = JSON.parse(localStorage.getItem(OUTBOX_KEY) || '[]'); return Array.isArray(a) ? a : []; }
+    catch (e) { return []; }
+  }
+  function outboxSave(a) { try { localStorage.setItem(OUTBOX_KEY, JSON.stringify(a)); } catch (e) {} }
+  function flushOutbox() {
+    if (outboxBusy) return;
+    var box = outboxLoad(); if (!box.length) return;
+    outboxBusy = true;
+    var item = box[0];
+    function done(ok) {
+      outboxBusy = false;
+      var cur = outboxLoad();
+      if (ok) { cur = cur.filter(function (x) { return x.id !== item.id; }); outboxSave(cur); }
+      if (cur.length) setTimeout(flushOutbox, ok ? 300 : 15000);
+    }
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(LEAD_URL, new Blob([item.payload], { type: 'text/plain' }))) { done(true); return; }
+      throw 0;
+    } catch (e) {
+      try {
+        fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: item.payload, keepalive: true })
+          .then(function () { done(true); }, function () { done(false); });
+      } catch (e2) { done(false); }
+    }
+  }
+  function queueLead(payload, orderId) {
+    var box = outboxLoad();
+    if (!box.some(function (x) { return x.id === orderId; })) {
+      box.push({ id: orderId, payload: payload, ts: Date.now() });
+      outboxSave(box);
+    }
+    flushOutbox();
+  }
+  window.addEventListener('online', flushOutbox);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) flushOutbox(); });
+  setInterval(flushOutbox, 30000);
+  function getOrderId(cb) {
+    if (preOrderId) { cb(preOrderId); return; }
+    startPreReserve();
+    var waited = false;
+    var giveUp = setTimeout(function () {
+      if (waited) return; waited = true;
+      cb(preOrderId || '');
+    }, 90000);
+    preOrderWaiters.push(function (id) {
+      if (waited) return;
+      if (id) { waited = true; clearTimeout(giveUp); cb(id); }
+      /* id na aaye to background retry chalti rahegi, giveUp par jawab */
+    });
+  }
+  function showCheckout() {
+    var ctx = checkoutContext();
+    if (ctx.list.some(unavailableGemini)) { toast('Gemini is out of stock. Remove it from your cart to continue.'); return; }
+    if (!ctx.list.length) { toast('Cart khaali hai — pehle koi plan add karein'); return; }
     closeDrawer();
-    renderSummary();
+    var best = renderSummary();
+    if (!ctx.code) { els.couponInput.value = ''; setCouponMsg(els.couponMsg, '', ''); }
     syncCouponUI();
     els.error.hidden = true;
     els.modal.classList.add('open'); els.modal.setAttribute('aria-hidden', 'false');
+    /* Order ID reserve slow mobile par fail ho raha tha (16 Dec 2026 owner
+       mobile test): modal khulte hi Apps Script connection warm kar do
+       (plain GET, koi ID consume NAHI hoti) taake submit par reserve
+       JSONP jaldi jawab de. */
+    startPreReserve(); /* ID peeche tayyar — submit par wait nahi */
     /* Pixel: InitiateCheckout on modal open (spec) */
     fbqTrack('InitiateCheckout', {
-      value: finalTotal(), currency: 'PKR', num_items: items.reduce(function (sm, x) { return sm + clampQty(x.qty); }, 0),
-      content_ids: items.map(function (x) { return x.id; }), content_type: 'product'
+      value: sumLines(ctx.list) - best.amount, currency: 'PKR', num_items: ctx.list.reduce(function (sm, x) { return sm + clampQty(x.qty); }, 0),
+      content_ids: ctx.list.map(function (x) { return x.id; }), content_type: 'product'
     });
   }
   function closeCheckout() {
+    saleCheckout = null;
     if (!els.modal) return;
     els.modal.classList.remove('open'); els.modal.setAttribute('aria-hidden', 'true');
   }
@@ -443,38 +636,23 @@
     function fail(msg) { els.error.textContent = msg; els.error.hidden = false; }
     if (!name) { fail('Meherbani karke apna naam likhein.'); return; }
     if (!/^\+?\d{10,13}$/.test(phone)) { fail('Sahi WhatsApp number likhein (masalan 03XXXXXXXXX).'); return; }
-    if (!items.length) { fail('Cart khaali hai.'); return; }
+    var ctx = checkoutContext();
+    if (ctx.list.some(unavailableGemini)) { fail('Gemini is out of stock. Remove it from your cart to continue.'); return; }
+    if (!ctx.list.length) { fail('Cart khaali hai.'); return; }
     els.error.hidden = true;
+    var best = bestDiscountFor(ctx.list, ctx.code, ctx.bundle);
+    var subtotal = sumLines(ctx.list), orderTotal = subtotal - best.amount;
 
-    /* Order ID (owner 16 Dec 2026, Shopify style sequential): AR1000 se
-       start, phir AR1001, AR1002... ID Sheet program counter se reserve
-       hoti hai (JSONP) taake har customer ko tartib se unique ID mile.
-       ID na mile to order rukta hai — ghalat/duplicate ID se behtar hai
-       customer dobara try kare. */
+    /* Order ID (owner 16 Dec 2026, Shopify style sequential AR1000, AR1001...):
+       ID Sheet program counter se reserve hoti hai (JSONP) taake har customer
+       ko tartib se unique ID mile. ID na mile to order rukta hai. */
     if (onCheckoutSubmit._busy) return;
     onCheckoutSubmit._busy = true;
-    var leadUrl = 'https://script.google.com/macros/s/AKfycby-brB_YTJvxp-dwjbVkI21OT1onpe7eck-3JpB-UJaw3BuVp-YaUHvMsRUO_K4om4/exec';
-    reserveOrderId(leadUrl, function (orderId) {
-      onCheckoutSubmit._busy = false;
-      if (!orderId) { fail('Order ID nahi ban saka — meherbani karke dobara try karein.'); return; }
-      proceedOrder(orderId);
-    });
-    function reserveOrderId(url, cb) {
-      var done = false;
-      var cbName = 'arOrderCb' + Date.now();
-      var timer = setTimeout(function () { finish(''); }, 6000);
-      function finish(id) {
-        if (done) return; done = true; clearTimeout(timer);
-        try { delete window[cbName]; } catch (e2) { window[cbName] = undefined; }
-        if (script.parentNode) script.parentNode.removeChild(script);
-        cb(id);
-      }
-      window[cbName] = function (res) { finish(res && /^AR\d+$/.test(res.orderId || '') ? res.orderId : ''); };
-      var script = document.createElement('script');
-      script.src = url + '?action=reserveorder&callback=' + cbName;
-      script.onerror = function () { finish(''); };
-      document.head.appendChild(script);
-    }
+    setTimeout(function () { onCheckoutSubmit._busy = false; }, 3000);
+    /* FORAN: sequential ID pehle se tayyar hoti hai, WhatsApp isi click
+       mein khulta hai. Sirf bohat slow network par ID tayyar na ho to usi
+       sequential ID ka intezar hota hai — random ID kabhi nahi banta. */
+    proceedOrder(''); /* DISCONNECT: Order ID ka intezar khatam, WhatsApp foran */
     function proceedOrder(orderId) {
     function cookieVal(n) {
       var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)'));
@@ -484,45 +662,31 @@
     /* Phase B: send the lead to the sheet endpoint (fire-and-forget).
        Must NEVER block/delay/break the WhatsApp flow below. */
     try {
-      var leadBest = appliedDiscount(items);
       var leadPayload = JSON.stringify({ action: 'websitelead', data: {
         name: name, number: phoneRaw, city: city,
-        items: items.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' x' + q : '') + ' Rs ' + x.price; }).join('; '),
-        total: finalTotal(),
-        coupon: leadBest.type === 'coupon' ? couponCode : '',
+        items: ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' x' + q : '') + ' Rs ' + x.price; }).join('; '),
+        total: orderTotal,
+        coupon: best.type === 'coupon' ? ctx.code : '',
         orderId: orderId,
         fbp: cookieVal('_fbp'), fbc: cookieVal('_fbc'),
         eventSourceUrl: location.href
       } });
-      try {
-        if (!(navigator.sendBeacon && navigator.sendBeacon(leadUrl, new Blob([leadPayload], { type: 'text/plain' })))) throw 0;
-      } catch (beaconErr) {
-        try { fetch(leadUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: leadPayload, keepalive: true }); } catch (fetchErr) { /* ignore */ }
-      }
+      queueLead(leadPayload, 'noid-' + Date.now()); /* peeche save + retry, same ID */
     } catch (leadErr) { /* lead send is best-effort only — ignore */ }
 
-    var lines = items.map(function (x) { var q = clampQty(x.qty); return '• ' + x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
-    var best = appliedDiscount(items);
-    var totalsText = '\n\n*Total: Rs ' + finalTotal() + '*';
-    if (best.amount > 0) {
-      var totalsDiscLine = best.type === 'coupon'
-        ? 'Coupon ' + couponCode + ' (' + best.percent + '%): −Rs ' + best.amount
-        : best.type === 'bundle'
-        ? 'Bundle discount (10%): −Rs ' + best.amount
-        : 'Quantity discount' + (best.percent ? ' (' + best.percent + '%)' : '') + ': −Rs ' + best.amount;
-      totalsText = '\n\n*Order Summary:*\nSubtotal: Rs ' + cartTotal() +
-        '\n' + totalsDiscLine +
-        '\n*Total: Rs ' + finalTotal() + '*';
-    }
-    var msg = 'Hello AR SERVICES, I am *' + name + '*. I would like to place an order:\n\n*Items:*\n' +
-      lines.join('\n') +
-      totalsText +
-      '\n\n*Customer Details:*\nName: *' + name + '*\nWhatsApp: ' + phoneRaw +
-      '\nOrder ID: *' + orderId + '*'; /* 2026-10-24 (owner): professional English template — naam bold, items alag-alag, "New Order" nahi. WhatsApp mein *...* bold hota hai. Order ID 16 Dec 2026 Meta Purchase signal ke liye. */
+    var lines = ctx.list.map(function (x) { var q = clampQty(x.qty); return x.name + (q > 1 ? ' × ' + q : '') + ' — Rs ' + x.price; });
+    var totalsText = best.amount > 0 ? '\n\n*Total:* Rs ' + orderTotal + ' (discount −Rs ' + best.amount + ')' : '';
+    var msg = '*AR SERVICES*\n\nAssalam-o-Alaikum!\n\nI would like to place an order.' +
+      '\n\n*Customer:* ' + name +
+      '\n\n*Product:* ' + lines.join(', ') + totalsText +
+      '\n\n*WhatsApp:* ' + phoneRaw +
+      '\n\nPlease confirm my order.';
     /* The site-wide wa.me window.open wrapper fires the Lead event once. */
-    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-    ARCart.clear();
-    clearCoupon();
+    var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    var waWin = window.open(waUrl, '_blank');
+    if (!waWin) window.location.href = waUrl;
+    onCheckoutSubmit._busy = false; paintOrderIdChip();
+    if (!saleCheckout) { ARCart.clear(); clearCoupon(); }
     closeCheckout();
     toast('Shukriya! Aap ka order WhatsApp par bhej diya gaya hai.');
     }
@@ -532,6 +696,7 @@
   var ARCart = {
     add: function (item) {
       if (!item || !item.id || !item.name) return false;
+      if (unavailableGemini(item)) { toast('Gemini is out of stock.'); return false; }
       if (bundleMode) clearBundleMode(); /* bundle ke baad cart badla to bundle discount khatam */
       var qty = clampQty(item.qty);
       var unit = Number(item.unit) > 0 ? Number(item.unit) : (Number(item.price) || 0);
@@ -579,6 +744,7 @@
     openDrawer: openDrawer,
     setBundleDiscount: function (v) { bundleMode = !!v; saveBundleMode(); },
     openCheckout: openCheckout,
+    openSaleCheckout: openSaleCheckout,
     currentProductSelection: currentProductSelection
   };
   window.ARCart = ARCart;
@@ -625,6 +791,7 @@
     if (dec) dec.disabled = pageQty <= 1;
     if (inc) inc.disabled = pageQty >= QTY_MAX;
     updatePageCouponUI(root);
+    updateSaleProductNote(root);
   }
   /* ---------------- product page coupon box (SR2 template renders it) ---- */
   function updatePageCouponUI(root) {
@@ -634,7 +801,7 @@
     if (couponCode) {
       if (input && input.value !== couponCode) input.value = couponCode;
       if (rem) rem.hidden = false;
-      if (couponBaseFor(pageContextList(root)) <= 0) {
+      if (couponBaseFor(pageContextList(root), couponCode) <= 0) {
         setCouponMsg(msg, 'Coupon ' + couponCode + ' is applied, but it does not apply to this plan.', 'warn');
       } else {
         setCouponMsg(msg, 'Coupon ' + couponCode + ' applied — ' + couponPercent(couponCode) + '% off.', 'ok');
@@ -717,9 +884,37 @@
   }
 
   /* ---------------- product page: selection + button + ViewContent ---------------- */
+  function updateSaleProductNote(root) {
+    var slug = root.getAttribute('data-slug');
+    if (!SALE1212_PLANS.some(function (id) { return id.indexOf(slug + '-') === 0; })) return;
+    var note = $('#arSalePlanNote', root);
+    if (!couponPercent('SALE1212')) { if (note) note.hidden = true; return; }
+    var wrap = $('.product-total-box', root);
+    if (!wrap || !wrap.parentNode) return;
+    if (!note) {
+      note = document.createElement('p');
+      note.id = 'arSalePlanNote';
+      note.className = 'ar-qty-save';
+      note.setAttribute('role', 'status');
+      wrap.parentNode.insertBefore(note, wrap.nextSibling);
+    }
+    var sel = currentProductSelection(root);
+    var eligible = sel && SALE1212_PLANS.indexOf(sel.id) !== -1;
+    note.hidden = !eligible && slug !== 'capcut';
+    var msg = eligible
+      ? '12.12 offer: enter SALE1212 at checkout and press Apply.'
+      : '12.12 offer: select 2 Devices for 12% off. The 1-device plan is not included.';
+    if (note.textContent !== msg) note.textContent = msg;
+  }
+  function unavailableGemini(item) {
+    if (!item || !/^gemini-/.test(String(item.id))) return false;
+    var p = productBySlug('gemini');
+    return !!(p && p.plans && p.plans.length && p.plans.every(function (plan) { return plan.outOfStock; }));
+  }
   function currentProductSelection(root) {
     var slug = root.getAttribute('data-slug') || '';
     var p = productBySlug(slug);
+    if (slug === 'gemini' && unavailableGemini({ id: 'gemini-selection' })) return { outOfStock: true };
     var h1 = $('h1', root);
     var prodName = p ? p.name : (h1 ? h1.textContent.trim() : slug);
     var activeBtn = $('.product-plan-option.active', root);
@@ -744,7 +939,9 @@
     var name = prodName + (planName ? ' — ' + planName : '') +
       (devices ? ' (' + devices + ' Device' + (devices > 1 ? 's' : '') + ')' : '');
     var id = slug + '-' + slugify(planName) + (devices ? '-' + devices + 'device' : '');
-    var unitPrice = pageUnit > 0 ? pageUnit : price;
+    // CapCut's active device is authoritative even before the price observer runs.
+    var deviceUnit = slug === 'capcut' && devBtn ? parsePrice(devBtn.dataset.price) : 0;
+    var unitPrice = deviceUnit || (pageUnit > 0 ? pageUnit : price);
     return { id: id, name: name, price: unitPrice, unit: unitPrice, qty: pageQty };
   }
 
@@ -816,6 +1013,7 @@
       buyBtn.addEventListener('click', function () {
         var item = srCardItem(card, p);
         if (!item) return;
+        if (openSaleCheckout(item)) return;
         ARCart.add(item);
         ARCart.openCheckout();
       });
@@ -854,12 +1052,44 @@
   function init() {
     buildUI();
     renderCart();
+    /* Order ID page load par peeche tayyar (owner 16 Dec 2026): product
+       page ya cart mein item ho to form khulne se pehle ID reserve,
+       session mein reuse — har page par naya number zaya nahi hota. */
+    ['https://script.google.com', 'https://script.googleusercontent.com'].forEach(function (h) {
+      var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h;
+      document.head.appendChild(l);
+    });
+    flushOutbox(); /* pichla adhoora order peeche save ho jaye */
+    startPreReserve(); /* har page par pehle se tayyar */
+    document.addEventListener('pointerdown', startPreReserve, { once: true });
     var root = $('#productPage');
+    var saleLink = root && root.getAttribute('data-slug') === 'capcut' &&
+      couponPercent('SALE1212') && new URLSearchParams(window.location.search).get('offer') === 'SALE1212';
     if (root) fireViewContent(root);
+    function expireSeasonalCoupon() {
+      if (couponPercent('SALE1212')) return;
+      var cartExpired = couponCode === 'SALE1212';
+      var checkoutExpired = saleCheckout && saleCheckout.code === 'SALE1212';
+      if (cartExpired) clearCoupon();
+      if (checkoutExpired) { saleCheckout.code = ''; els.couponInput.value = ''; setCouponMsg(els.couponMsg, 'The 12.12 offer has ended.', 'warn'); }
+      if (cartExpired || checkoutExpired) { renderCart(); renderSummary(); syncCouponUI(); }
+      if (root) refreshProductTotal(root);
+    }
+    var untilSaleEnd = SALE1212_END - Date.now();
+    if (untilSaleEnd > 0 && untilSaleEnd <= 2147483647) setTimeout(expireSeasonalCoupon, untilSaleEnd);
+    document.addEventListener('visibilitychange', expireSeasonalCoupon);
+    window.addEventListener('pageshow', expireSeasonalCoupon);
     /* app.js renders product page + grids in its own DOMContentLoaded handler
        (registered before ours). Poll briefly as a safety net. */
     var tries = 0;
     (function inject() {
+      if (saleLink) {
+        var device = $('.device-option[data-devices="2"]', root);
+        if (device) {
+          saleLink = false;
+          if (!device.disabled) device.click();
+        }
+      }
       var doneProduct = root ? (injectProductButton(root) && watchProductTotal(root)) : true;
       var doneCards = injectCardButtons();
       if (root) bindCouponBox(root);
@@ -871,3 +1101,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Pages redeploy 16 Dec 2026 */

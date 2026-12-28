@@ -128,7 +128,10 @@
     ORDER.forEach(function (slug) { if (bySlug[slug]) ordered.push(bySlug[slug]); });
     PRODUCTS.forEach(function (p) { if (ORDER.indexOf(p.slug) === -1) ordered.push(p); });
 
-    var tools = ordered.map(function (p) {
+    var tools = ordered.filter(function (p) {
+      var plan = bundlePlan(p);
+      return plan && !plan.outOfStock;
+    }).map(function (p) {
       var plan = bundlePlan(p);
       return {
         slug: p.slug,
@@ -151,7 +154,7 @@
     var currentChosen = []; /* upd() se taaza selection — ORDER click handler ke liye */
     var currentBundle = null;
     function bundleSlugify(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
-    function bundleItemId(t) { return t.slug + '-' + bundleSlugify(t.planName) + (t.devices ? '-' + t.devices + 'device' : ''); } /* cart.js currentProductSelection jaisi id — taake EXPIRED-COUPON ki CapCut exclusion bhi sahi lage */
+    function bundleItemId(t) { return t.slug + '-' + bundleSlugify(t.planName) + (t.devices ? '-' + t.devices + 'device' : ''); } /* cart.js currentProductSelection jaisi id — taake SAVE10 ki CapCut exclusion bhi sahi lage */
 
     var html = visibleTools.map(function (t) { return cardHtml(t, false); }).join('');
     if (extraTools.length) {
