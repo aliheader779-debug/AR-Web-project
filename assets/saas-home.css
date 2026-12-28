@@ -1975,207 +1975,523 @@ body.ar-saas-home #arCartRoot .ar-cart-qty {
   }
 }
 
-/* ---------- 20. Final Hero: Desktop Clean Orbit Ring + Mobile Edge-to-Edge Marquee ---------- */
+/* ---------- 20. Final Hero: 5-Upgrade Connected Routes (Desktop) + Original Option 2 Marquee (Mobile/Tablet) ---------- */
 body.ar-saas-home .hero.ar-orbit-hero {
-  padding: clamp(36px, 4.5vw, 56px) 0 clamp(36px, 4vw, 52px) !important;
-  min-height: calc(100vh - 102px);
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 58px 0 42px !important;
+  min-height: 625px !important;
   display: flex !important;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: column !important;
+  justify-content: center !important;
+  background: #dbeaff !important;
+  border-bottom: 1px solid rgba(0, 91, 224, 0.10) !important;
 }
 
-body.ar-saas-home .ar-orbit-stage {
-  position: relative;
-  z-index: 2;
-  max-width: 1220px !important;
-  width: 100%;
-  min-height: 500px;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Hide legacy hero ambient layers inside this hero so only the clean blue gradient shows */
+body.ar-saas-home .hero.ar-orbit-hero::before,
+body.ar-saas-home .hero.ar-orbit-hero::after {
+  display: none !important;
+  content: none !important;
 }
 
-body.ar-saas-home .ar-orbit-svg {
+/* #3: Gentle breathing multi-layered blue gradient */
+body.ar-saas-home .ar-rt-bg {
+  position: absolute;
+  inset: -14%;
+  background:
+    radial-gradient(48% 58% at 14% 24%, rgba(164, 212, 255, 0.92) 0%, rgba(164, 212, 255, 0) 68%),
+    radial-gradient(45% 56% at 88% 22%, rgba(145, 184, 248, 0.85) 0%, rgba(145, 184, 248, 0) 70%),
+    radial-gradient(50% 60% at 82% 84%, rgba(176, 224, 255, 0.82) 0%, rgba(176, 224, 255, 0) 68%),
+    radial-gradient(46% 58% at 18% 82%, rgba(132, 174, 244, 0.72) 0%, rgba(132, 174, 244, 0) 70%),
+    linear-gradient(135deg, #c7ddfa 0%, #edf5ff 44%, #d6e9ff 100%);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arRtGradientDrift {
+    0%   { transform: translate3d(0%, 0%, 0) scale(1); }
+    50%  { transform: translate3d(2.2%, -1.6%, 0) scale(1.04); }
+    100% { transform: translate3d(-2%, 1.8%, 0) scale(1.02); }
+  }
+  body.ar-saas-home .ar-rt-bg {
+    animation: arRtGradientDrift 12s ease-in-out infinite alternate;
+  }
+}
+
+/* #3: Faint Stripe-style dot grid fading smoothly at edges */
+body.ar-saas-home .ar-rt-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 62, 165, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+}
+
+body.ar-saas-home .ar-rt-stage {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  height: 430px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+body.ar-saas-home .ar-rt-svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
   pointer-events: none;
-  z-index: 0;
 }
 
-body.ar-saas-home .ar-o-ring {
+body.ar-saas-home .ar-rt-bracket {
   fill: none;
-  stroke: rgba(0, 91, 224, 0.11);
-  stroke-width: 1.4;
+  stroke: rgba(0, 91, 224, 0.30);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-body.ar-saas-home .ar-o-arc {
+body.ar-saas-home .ar-rt-line {
+  fill: none;
+  stroke: rgba(0, 91, 224, 0.25);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  transition: stroke 0.28s ease, stroke-opacity 0.28s ease, stroke-width 0.28s ease;
+}
+
+body.ar-saas-home .ar-rt-glowline {
   fill: none;
   stroke: #005be0;
-  stroke-width: 2.2;
+  stroke-width: 2.6;
   stroke-linecap: round;
-  opacity: 0.68;
+  opacity: 0;
+  transition: opacity 0.28s ease;
 }
 
-body.ar-saas-home .ar-orbit-core {
-  position: relative;
-  z-index: 3;
-  max-width: 580px;
-  width: 100%;
-  padding: 18px 20px;
+body.ar-saas-home .ar-rt-dot {
+  fill: #005be0;
+  opacity: 0.72;
+  transition: r 0.25s ease, opacity 0.25s ease, fill 0.25s ease;
+}
+
+/* #2: Calm staggered pulse rhythm (2-3 visible at a time) */
+body.ar-saas-home .ar-rt-pulse {
+  fill: none;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-dasharray: 18 100;
+  stroke-dashoffset: 18;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arRtPulseFlow {
+    0%   { stroke-dashoffset: 18; opacity: 0; }
+    6%   { opacity: 0.95; }
+    28%  { stroke-dashoffset: -102; opacity: 0.92; }
+    34%  { opacity: 0; }
+    100% { stroke-dashoffset: -102; opacity: 0; }
+  }
+  body.ar-saas-home .ar-rt-pulse {
+    animation: arRtPulseFlow 8.4s ease-in-out infinite;
+  }
+  body.ar-saas-home .ar-rt-pulse.p1 { animation-delay: 0s; }
+  body.ar-saas-home .ar-rt-pulse.p6 { animation-delay: -1.1s; }
+  body.ar-saas-home .ar-rt-pulse.p3 { animation-delay: -2.6s; }
+  body.ar-saas-home .ar-rt-pulse.p8 { animation-delay: -3.9s; }
+  body.ar-saas-home .ar-rt-pulse.p2 { animation-delay: -5.0s; }
+  body.ar-saas-home .ar-rt-pulse.p5 { animation-delay: -6.2s; }
+  body.ar-saas-home .ar-rt-pulse.p4 { animation-delay: -7.1s; }
+  body.ar-saas-home .ar-rt-pulse.p7 { animation-delay: -7.8s; }
+}
+
+/* #1: Hover / keyboard-focus dim & highlight */
+body.ar-saas-home .ar-rt-stage.is-hovering .ar-rt-line { stroke-opacity: 0.14; }
+body.ar-saas-home .ar-rt-stage.is-hovering .ar-rt-pulse { opacity: 0 !important; animation-play-state: paused; }
+body.ar-saas-home .ar-rt-stage.is-hovering .ar-rt-glowline.is-active { opacity: 1; }
+body.ar-saas-home .ar-rt-stage.is-hovering .ar-rt-dot.is-active { opacity: 1; r: 4.9px; fill: #0047b8; }
+
+/* 8 real clickable tool nodes centered right at SVG curve endpoints */
+body.ar-saas-home .ar-rt-node {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 26px rgba(0, 32, 96, 0.12), 0 2px 6px rgba(0, 91, 224, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  text-decoration: none;
+  z-index: 4;
+}
+
+body.ar-saas-home .ar-rt-node img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+body.ar-saas-home .ar-rt-node.sq img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+body.ar-saas-home .ar-rt-node.n1 { left: 14.667%; top: 16.279%; }
+body.ar-saas-home .ar-rt-node.n2 { left: 16.667%; top: 39.070%; }
+body.ar-saas-home .ar-rt-node.n3 { left: 16.667%; top: 61.395%; }
+body.ar-saas-home .ar-rt-node.n4 { left: 14.667%; top: 84.186%; }
+
+body.ar-saas-home .ar-rt-node.n5 { left: 85.333%; top: 16.279%; }
+body.ar-saas-home .ar-rt-node.n6 { left: 83.333%; top: 39.070%; }
+body.ar-saas-home .ar-rt-node.n7 { left: 83.333%; top: 61.395%; }
+body.ar-saas-home .ar-rt-node.n8 { left: 85.333%; top: 84.186%; }
+
+body.ar-saas-home .ar-rt-node:hover,
+body.ar-saas-home .ar-rt-node:focus-visible,
+body.ar-saas-home .ar-rt-node.is-active {
+  transform: translate(-50%, -50%) scale(1.09);
+  border-color: #005be0;
+  box-shadow: 0 14px 32px rgba(0, 91, 224, 0.26), 0 0 0 5px rgba(0, 91, 224, 0.14);
+  z-index: 8;
+  outline: none;
+}
+
+/* Outward price tooltip (never covers neighboring logos or curves) */
+body.ar-saas-home .ar-rt-tip {
+  position: absolute;
+  top: 50%;
+  white-space: nowrap;
+  background: #001452;
+  color: #ffffff;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 12, 80, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+body.ar-saas-home .ar-rt-node.left .ar-rt-tip {
+  right: calc(100% + 12px);
+  transform: translate(6px, -50%);
+}
+
+body.ar-saas-home .ar-rt-node.right .ar-rt-tip {
+  left: calc(100% + 12px);
+  transform: translate(-6px, -50%);
+}
+
+body.ar-saas-home .ar-rt-tip strong {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+body.ar-saas-home .ar-rt-node:hover .ar-rt-tip,
+body.ar-saas-home .ar-rt-node:focus-visible .ar-rt-tip,
+body.ar-saas-home .ar-rt-node.is-active .ar-rt-tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Open center copy (NO white card box) */
+body.ar-saas-home .ar-rt-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px;
   text-align: center;
+  z-index: 3;
 }
 
-body.ar-saas-home .ar-orbit-hero .hero-v2-actions {
+body.ar-saas-home .ar-rt-core .hero-v2-badge {
+  display: inline-block !important;
+  padding: 7px 16px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  border: 1px solid rgba(0, 91, 224, 0.14) !important;
+  color: #0047b8 !important;
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.10em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 4px 14px rgba(0, 42, 120, 0.06) !important;
+  margin-bottom: 18px !important;
+}
+
+body.ar-saas-home .ar-rt-core .hero-badge-dot,
+body.ar-saas-home .ar-rt-core .hero-badge-arrow {
+  display: none !important;
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core h1 {
+  font-family: 'Poppins', 'Inter', sans-serif !important;
+  font-size: 54px !important;
+  font-weight: 800 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.025em !important;
+  color: #000c50 !important;
+  margin: 0 0 18px !important;
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core h1 .text-gradient {
+  color: #005be0 !important;
+  background: none !important;
+  -webkit-text-fill-color: #005be0 !important;
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core p.lead {
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 15.5px !important;
+  line-height: 1.56 !important;
+  color: #2c436e !important;
+  max-width: 535px !important;
+  margin: 0 auto 26px !important;
+  font-weight: 450 !important;
+}
+
+/* #4: Micro-interaction buttons */
+body.ar-saas-home .ar-rt-core .hero-v2-actions {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
   margin-bottom: 0 !important;
 }
 
-/* 8 Real Clickable Floating Tool Logos */
-body.ar-saas-home .ar-orbit-node {
-  position: absolute;
-  z-index: 4;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid #dce7f7;
-  box-shadow: 0 12px 28px rgba(0, 12, 80, 0.08), 0 2px 6px rgba(0, 12, 80, 0.04);
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  overflow: hidden;
-  text-decoration: none;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+body.ar-saas-home .ar-rt-core .btn-gradient {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  padding: 14px 26px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #005be0 0%, #0047b8 100%) !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  box-shadow: 0 10px 24px rgba(0, 91, 224, 0.28) !important;
+  transition: transform 0.24s cubic-bezier(.22, 1, .36, 1), box-shadow 0.24s ease, filter 0.24s ease !important;
 }
 
-body.ar-saas-home .ar-orbit-node img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 50%;
-  display: block;
+body.ar-saas-home .ar-rt-arrow {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.24s cubic-bezier(.22, 1, .36, 1);
 }
 
-body.ar-saas-home .ar-orbit-node.sq img {
-  border-radius: 12px;
+body.ar-saas-home .ar-rt-core .btn-gradient:hover,
+body.ar-saas-home .ar-rt-core .btn-gradient:focus-visible {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 15px 30px rgba(0, 91, 224, 0.36) !important;
+  filter: brightness(1.04) !important;
 }
 
-body.ar-saas-home .ar-orbit-node:hover {
-  transform: scale(1.12) translateY(-2px) !important;
-  border-color: #005be0;
-  box-shadow: 0 16px 34px rgba(0, 91, 224, 0.16), 0 0 0 4px rgba(0, 91, 224, 0.08);
-  animation-play-state: paused !important;
-  z-index: 6;
+body.ar-saas-home .ar-rt-core .btn-gradient:hover .ar-rt-arrow,
+body.ar-saas-home .ar-rt-core .btn-gradient:focus-visible .ar-rt-arrow {
+  transform: translateX(4px);
 }
 
-body.ar-saas-home .ar-orbit-node.n1 { left: 17%; top: 11%; }
-body.ar-saas-home .ar-orbit-node.n2 { left: 8%; top: 41%; }
-body.ar-saas-home .ar-orbit-node.n3 { left: 14%; top: 70%; }
-body.ar-saas-home .ar-orbit-node.n4 { left: 24%; top: 80%; width: 52px; height: 52px; }
-body.ar-saas-home .ar-orbit-node.n5 { right: 17%; top: 11%; }
-body.ar-saas-home .ar-orbit-node.n6 { right: 8%; top: 41%; }
-body.ar-saas-home .ar-orbit-node.n7 { right: 14%; top: 70%; }
-body.ar-saas-home .ar-orbit-node.n8 { right: 24%; top: 80%; width: 52px; height: 52px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes arOrbitFloat {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -7px; }
-  }
-  body.ar-saas-home .ar-orbit-node.n1 { animation: arOrbitFloat 5.6s ease-in-out 0s infinite; }
-  body.ar-saas-home .ar-orbit-node.n2 { animation: arOrbitFloat 6.2s ease-in-out -1.1s infinite; }
-  body.ar-saas-home .ar-orbit-node.n3 { animation: arOrbitFloat 5.4s ease-in-out -2.2s infinite; }
-  body.ar-saas-home .ar-orbit-node.n4 { animation: arOrbitFloat 6.5s ease-in-out -3.1s infinite; }
-  body.ar-saas-home .ar-orbit-node.n5 { animation: arOrbitFloat 5.9s ease-in-out -0.7s infinite; }
-  body.ar-saas-home .ar-orbit-node.n6 { animation: arOrbitFloat 6.3s ease-in-out -1.9s infinite; }
-  body.ar-saas-home .ar-orbit-node.n7 { animation: arOrbitFloat 5.5s ease-in-out -2.8s infinite; }
-  body.ar-saas-home .ar-orbit-node.n8 { animation: arOrbitFloat 6.1s ease-in-out -1.4s infinite; }
+body.ar-saas-home .ar-rt-core .btn-outline-glass {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1.2px solid rgba(0, 32, 96, 0.14) !important;
+  color: #000c50 !important;
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px rgba(0, 24, 80, 0.06) !important;
+  transition: transform 0.24s cubic-bezier(.22, 1, .36, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease !important;
 }
 
-/* Desktop hides mobile marquee; fineprint sits centered underneath */
+body.ar-saas-home .ar-rt-core .btn-outline-glass:hover,
+body.ar-saas-home .ar-rt-core .btn-outline-glass:focus-visible {
+  transform: translateY(-2px) !important;
+  background: #ffffff !important;
+  border-color: rgba(0, 91, 224, 0.42) !important;
+  box-shadow: 0 10px 22px rgba(0, 91, 224, 0.12) !important;
+}
+
+/* Desktop hides mobile marquee */
 body.ar-saas-home .ar-mob-marquee {
   display: none;
 }
 
-body.ar-saas-home .ar-orbit-fineprint {
+/* #5: Light glassy open payment strip */
+body.ar-saas-home .ar-rt-fineprint-wrap {
   position: relative;
   z-index: 2;
-  max-width: 660px !important;
-  margin: 18px auto 0 !important;
+  max-width: 730px;
+  margin: 26px auto 0;
+  padding: 0 16px;
 }
 
-/* Tablet scaling for side orbit nodes */
-@media (max-width: 1120px) and (min-width: 768px) {
-  body.ar-saas-home .ar-orbit-node { width: 52px; height: 52px; }
-  body.ar-saas-home .ar-orbit-node.n4,
-  body.ar-saas-home .ar-orbit-node.n8 { width: 44px; height: 44px; }
-  body.ar-saas-home .ar-orbit-node.n1 { left: 10%; }
-  body.ar-saas-home .ar-orbit-node.n2 { left: 3%; }
-  body.ar-saas-home .ar-orbit-node.n3 { left: 8%; }
-  body.ar-saas-home .ar-orbit-node.n4 { left: 18%; }
-  body.ar-saas-home .ar-orbit-node.n5 { right: 10%; }
-  body.ar-saas-home .ar-orbit-node.n6 { right: 3%; }
-  body.ar-saas-home .ar-orbit-node.n7 { right: 8%; }
-  body.ar-saas-home .ar-orbit-node.n8 { right: 18%; }
+body.ar-saas-home .ar-rt-fineprint {
+  margin: 0 !important;
+  max-width: none !important;
+  padding: 11px 22px !important;
+  text-align: center !important;
+  font-family: 'Inter', 'Poppins', sans-serif !important;
+  font-size: 12.8px !important;
+  line-height: 1.55 !important;
+  color: #2f4672 !important;
+  background: rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(0, 91, 224, 0.12) !important;
+  border-radius: 999px !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
 }
 
-/* Mobile (<=767.98px): Original Mobile Option 2 — Open Edge-to-Edge Dual-Row Moving Marquee */
-@media (max-width: 767.98px) {
+/* Slightly compact outward tooltips on medium laptops (1024px–1239px) so nothing clips */
+@media (max-width: 1239.98px) and (min-width: 1024px) {
+  body.ar-saas-home .ar-rt-stage {
+    max-width: 1000px !important;
+    height: 410px !important;
+  }
+  body.ar-saas-home .ar-rt-core {
+    width: 415px;
+  }
+  body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core h1 {
+    font-size: 38px !important;
+  }
+  body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core p.lead {
+    font-size: 14px !important;
+    max-width: 400px !important;
+  }
+  body.ar-saas-home .ar-rt-core .btn-gradient,
+  body.ar-saas-home .ar-rt-core .btn-outline-glass {
+    padding: 11px 20px !important;
+    font-size: 14px !important;
+  }
+  body.ar-saas-home .ar-rt-node {
+    width: 54px;
+    height: 54px;
+  }
+  body.ar-saas-home .ar-rt-node.left .ar-rt-tip {
+    right: auto;
+    left: 0;
+    top: calc(100% + 8px);
+    transform: translate(0, -4px);
+  }
+  body.ar-saas-home .ar-rt-node.right .ar-rt-tip {
+    left: auto;
+    right: 0;
+    top: calc(100% + 8px);
+    transform: translate(0, -4px);
+  }
+  body.ar-saas-home .ar-rt-node:hover .ar-rt-tip,
+  body.ar-saas-home .ar-rt-node:focus-visible .ar-rt-tip,
+  body.ar-saas-home .ar-rt-node.is-active .ar-rt-tip {
+    transform: translate(0, 0);
+  }
+}
+
+/* Mobile & Tablet (<=1023.98px): Approved Original Mobile Option 2 — Edge-to-Edge Dual-Row Moving Marquee on matching Blue Gradient */
+@media (max-width: 1023.98px) {
   body.ar-saas-home .hero.ar-orbit-hero {
-    min-height: 0;
-    padding: 22px 0 60px !important;
+    min-height: 0 !important;
+    padding: 26px 0 68px !important;
     display: block !important;
   }
 
-  body.ar-saas-home .ar-orbit-stage {
-    min-height: 0;
-    padding: 0 18px;
+  body.ar-saas-home .ar-rt-stage {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 18px !important;
   }
 
-  body.ar-saas-home .ar-orbit-svg,
-  body.ar-saas-home .ar-orbit-node {
+  body.ar-saas-home .ar-rt-svg,
+  body.ar-saas-home .ar-rt-node {
     display: none !important;
   }
 
-  body.ar-saas-home .ar-orbit-core {
-    padding: 0;
-    max-width: 100%;
+  body.ar-saas-home .ar-rt-core {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 560px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
   }
 
-  body.ar-saas-home .ar-orbit-hero .hero-v2-actions {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px !important;
-    margin-bottom: 0 !important;
+  body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core h1 {
+    font-size: clamp(36px, 8.8vw, 48px) !important;
+    margin-bottom: 14px !important;
   }
 
-  body.ar-saas-home .ar-orbit-hero .hero-v2-actions .btn {
-    min-width: 210px !important;
+  body.ar-saas-home .hero.hero-v2.hero-review.ar-orbit-hero .ar-rt-core p.lead {
+    font-size: 14.5px !important;
+    max-width: 460px !important;
+    margin-bottom: 20px !important;
+  }
+
+  body.ar-saas-home .ar-rt-core .hero-v2-actions {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+
+  body.ar-saas-home .ar-rt-core .btn-gradient,
+  body.ar-saas-home .ar-rt-core .btn-outline-glass {
+    min-width: 230px !important;
+    padding: 13px 22px !important;
   }
 
   body.ar-saas-home .ar-mob-marquee {
     display: block;
     position: relative;
     z-index: 2;
-    margin: 18px 0 14px;
+    margin: 22px 0 18px;
     width: 100%;
     overflow: hidden;
   }
 
   body.ar-saas-home .ar-mm-band {
     padding: 12px 0;
-    background: rgba(237, 245, 255, 0.70);
-    border-top: 1px solid #d7e7fc;
-    border-bottom: 1px solid #d7e7fc;
+    background: rgba(255, 255, 255, 0.38);
+    border-top: 1px solid rgba(0, 91, 224, 0.12);
+    border-bottom: 1px solid rgba(0, 91, 224, 0.12);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
   }
 
   body.ar-saas-home .ar-mm-band.second {
     background: transparent;
     border: 0;
     padding: 10px 0 2px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 
   body.ar-saas-home .ar-mm-label {
@@ -2183,8 +2499,8 @@ body.ar-saas-home .ar-orbit-fineprint {
     font-weight: 700;
     letter-spacing: 0.11em;
     text-transform: uppercase;
-    color: #506180;
-    margin: 0 0 12px;
+    color: #2f4672;
+    margin: 0 0 11px;
     text-align: center;
   }
 
@@ -2211,8 +2527,8 @@ body.ar-saas-home .ar-orbit-fineprint {
     padding: 6px 13px 6px 6px;
     border-radius: 999px;
     background: #ffffff;
-    border: 1px solid #dce7f7;
-    box-shadow: 0 5px 14px rgba(0, 12, 80, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 16px rgba(0, 24, 80, 0.10);
     text-decoration: none;
     flex: 0 0 auto;
   }
@@ -2258,67 +2574,15 @@ body.ar-saas-home .ar-orbit-fineprint {
     }
   }
 
-  body.ar-saas-home .ar-orbit-fineprint {
-    max-width: calc(100% - 36px) !important;
-    margin: 0 auto !important;
-    font-size: 11.5px !important;
+  body.ar-saas-home .ar-rt-fineprint-wrap {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+
+  body.ar-saas-home .ar-rt-fineprint {
+    border-radius: 16px !important;
+    font-size: 11.6px !important;
     padding: 11px 14px !important;
-  }
-}
-
-body.ar-saas-home .hero.ar-orbit-hero .hero-v2-badge {
-  border-radius: 999px !important;
-  padding: 6px 15px !important;
-}
-
-/* ---------- 21. Orbit Ring Moving Light Trails (Option #1) ---------- */
-body.ar-saas-home .ar-o-trail {
-  fill: none;
-  stroke: #005be0;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  opacity: 0.92;
-  filter: drop-shadow(0 0 4px rgba(0, 91, 224, 0.45));
-}
-
-body.ar-saas-home .ar-o-trail.t-in {
-  stroke-dasharray: 14 86;
-}
-
-body.ar-saas-home .ar-o-trail.t-mid {
-  stroke-dasharray: 12 88;
-}
-
-body.ar-saas-home .ar-o-trail.t-mid2 {
-  stroke-dasharray: 10 90;
-  stroke-dashoffset: 50;
-  opacity: 0.65;
-}
-
-body.ar-saas-home .ar-o-trail.t-out {
-  stroke-dasharray: 9 91;
-  opacity: 0.6;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes arTrailCW {
-    from { stroke-dashoffset: 100; }
-    to { stroke-dashoffset: 0; }
-  }
-  @keyframes arTrailCCW {
-    from { stroke-dashoffset: 0; }
-    to { stroke-dashoffset: 100; }
-  }
-  body.ar-saas-home .ar-o-trail.t-in {
-    animation: arTrailCW 8s linear infinite;
-  }
-  body.ar-saas-home .ar-o-trail.t-mid {
-    animation: arTrailCCW 11s linear infinite;
-  }
-  body.ar-saas-home .ar-o-trail.t-mid2 {
-    animation: arTrailCCW 11s linear -5.5s infinite;
-  }
-  body.ar-saas-home .ar-o-trail.t-out {
-    animation: arTrailCW 15s linear infinite;
   }
 }

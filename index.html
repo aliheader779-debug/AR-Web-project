@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 })();
 </script>
 <link rel="stylesheet" href="assets/ar-brand.css?v=20261201arbrand1"><link rel="stylesheet" href="assets/nx-home.css?v=20261203footer1"><link rel="stylesheet" href="assets/s12-campaign.css">
-<script src="assets/s12-campaign.js?v=20261203sale2" defer></script><link rel="stylesheet" href="assets/ar-motion.css?v=20261204v1"><link rel="stylesheet" href="assets/saas-home.css?v=20261228trail1"></head><body class="ar-saas-home">
+<script src="assets/s12-campaign.js?v=20261203sale2" defer></script><link rel="stylesheet" href="assets/ar-motion.css?v=20261204v1"><link rel="stylesheet" href="assets/saas-home.css?v=20261228routes3"></head><body class="ar-saas-home">
 <aside hidden class="s12-bar" aria-label="12.12 sale announcement">
   <div class="s12-bar-inner">
     <span class="s12-bar-mark" aria-hidden="true">12.12</span>
@@ -54,30 +54,75 @@ document.addEventListener('click', function (e) {
  </div>
 </nav><main>
 <section class="hero hero-v2 hero-review ar-orbit-hero">
-<div class="container hero-content ar-orbit-stage">
- <svg class="ar-orbit-svg" viewBox="0 0 1220 510" preserveAspectRatio="none" aria-hidden="true">
-  <ellipse class="ar-o-ring" cx="610" cy="255" rx="285" ry="215"/>
-  <ellipse class="ar-o-ring" cx="610" cy="255" rx="405" ry="290"/>
-  <ellipse class="ar-o-ring" cx="610" cy="255" rx="535" ry="375"/>
-  <ellipse class="ar-o-trail t-in" cx="610" cy="255" rx="285" ry="215" pathLength="100"/>
-  <ellipse class="ar-o-trail t-mid" cx="610" cy="255" rx="405" ry="290" pathLength="100"/>
-  <ellipse class="ar-o-trail t-mid2" cx="610" cy="255" rx="405" ry="290" pathLength="100"/>
-  <ellipse class="ar-o-trail t-out" cx="610" cy="255" rx="535" ry="375" pathLength="100"/>
+<div class="ar-rt-bg" aria-hidden="true"></div>
+<div class="ar-rt-dots" aria-hidden="true"></div>
+<div class="container hero-content ar-rt-stage">
+ <svg class="ar-rt-svg" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+   <filter id="arRtGlow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="2.4" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+   </filter>
+   <linearGradient id="arRtPulseL" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#005be0" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#005be0" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#2a86ff" stop-opacity="0.95"/>
+   </linearGradient>
+   <linearGradient id="arRtPulseR" x1="100%" y1="0%" x2="0%" y2="0%">
+    <stop offset="0%" stop-color="#005be0" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#005be0" stop-opacity="1"/>
+    <stop offset="100%" stop-color="#2a86ff" stop-opacity="0.95"/>
+   </linearGradient>
+  </defs>
+  <path class="ar-rt-bracket" d="M 358 66 L 330 66 Q 316 66 316 80 L 316 356 Q 316 370 330 370 L 358 370"/>
+  <path class="ar-rt-bracket" d="M 842 66 L 870 66 Q 884 66 884 80 L 884 356 Q 884 370 870 370 L 842 370"/>
+  <path class="ar-rt-line" data-node="n1" d="M 176 70 C 246 70, 250 186, 316 186"/>
+  <path class="ar-rt-line" data-node="n2" d="M 200 168 C 256 168, 266 206, 316 206"/>
+  <path class="ar-rt-line" data-node="n3" d="M 200 264 C 256 264, 266 226, 316 226"/>
+  <path class="ar-rt-line" data-node="n4" d="M 176 362 C 246 362, 250 246, 316 246"/>
+  <path class="ar-rt-line" data-node="n5" d="M 1024 70 C 954 70, 950 186, 884 186"/>
+  <path class="ar-rt-line" data-node="n6" d="M 1000 168 C 944 168, 934 206, 884 206"/>
+  <path class="ar-rt-line" data-node="n7" d="M 1000 264 C 944 264, 934 226, 884 226"/>
+  <path class="ar-rt-line" data-node="n8" d="M 1024 362 C 954 362, 950 246, 884 246"/>
+  <path class="ar-rt-glowline" data-node="n1" filter="url(#arRtGlow)" d="M 176 70 C 246 70, 250 186, 316 186"/>
+  <path class="ar-rt-glowline" data-node="n2" filter="url(#arRtGlow)" d="M 200 168 C 256 168, 266 206, 316 206"/>
+  <path class="ar-rt-glowline" data-node="n3" filter="url(#arRtGlow)" d="M 200 264 C 256 264, 266 226, 316 226"/>
+  <path class="ar-rt-glowline" data-node="n4" filter="url(#arRtGlow)" d="M 176 362 C 246 362, 250 246, 316 246"/>
+  <path class="ar-rt-glowline" data-node="n5" filter="url(#arRtGlow)" d="M 1024 70 C 954 70, 950 186, 884 186"/>
+  <path class="ar-rt-glowline" data-node="n6" filter="url(#arRtGlow)" d="M 1000 168 C 944 168, 934 206, 884 206"/>
+  <path class="ar-rt-glowline" data-node="n7" filter="url(#arRtGlow)" d="M 1000 264 C 944 264, 934 226, 884 226"/>
+  <path class="ar-rt-glowline" data-node="n8" filter="url(#arRtGlow)" d="M 1024 362 C 954 362, 950 246, 884 246"/>
+  <path class="ar-rt-pulse p1" pathLength="100" stroke="url(#arRtPulseL)" filter="url(#arRtGlow)" d="M 176 70 C 246 70, 250 186, 316 186"/>
+  <path class="ar-rt-pulse p2" pathLength="100" stroke="url(#arRtPulseL)" filter="url(#arRtGlow)" d="M 200 168 C 256 168, 266 206, 316 206"/>
+  <path class="ar-rt-pulse p3" pathLength="100" stroke="url(#arRtPulseL)" filter="url(#arRtGlow)" d="M 200 264 C 256 264, 266 226, 316 226"/>
+  <path class="ar-rt-pulse p4" pathLength="100" stroke="url(#arRtPulseL)" filter="url(#arRtGlow)" d="M 176 362 C 246 362, 250 246, 316 246"/>
+  <path class="ar-rt-pulse p5" pathLength="100" stroke="url(#arRtPulseR)" filter="url(#arRtGlow)" d="M 1024 70 C 954 70, 950 186, 884 186"/>
+  <path class="ar-rt-pulse p6" pathLength="100" stroke="url(#arRtPulseR)" filter="url(#arRtGlow)" d="M 1000 168 C 944 168, 934 206, 884 206"/>
+  <path class="ar-rt-pulse p7" pathLength="100" stroke="url(#arRtPulseR)" filter="url(#arRtGlow)" d="M 1000 264 C 944 264, 934 226, 884 226"/>
+  <path class="ar-rt-pulse p8" pathLength="100" stroke="url(#arRtPulseR)" filter="url(#arRtGlow)" d="M 1024 362 C 954 362, 950 246, 884 246"/>
+  <circle class="ar-rt-dot" data-node="n1" cx="316" cy="186" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n2" cx="316" cy="206" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n3" cx="316" cy="226" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n4" cx="316" cy="246" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n5" cx="884" cy="186" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n6" cx="884" cy="206" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n7" cx="884" cy="226" r="3.4"/>
+  <circle class="ar-rt-dot" data-node="n8" cx="884" cy="246" r="3.4"/>
  </svg>
- <a class="ar-orbit-node sq n1" href="product-capcut.html" aria-label="CapCut Pro"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&amp;sz=w1000" alt="CapCut" loading="eager"></a>
- <a class="ar-orbit-node sq n2" href="product-canva.html" aria-label="Canva Edu"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&amp;sz=w1000" alt="Canva" loading="eager"></a>
- <a class="ar-orbit-node n3" href="product-gemini.html" aria-label="Gemini"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&amp;sz=w1000" alt="Gemini" loading="eager"></a>
- <a class="ar-orbit-node n4" href="product-figma.html" aria-label="Figma"><img src="assets/images/logo-figma.webp" alt="Figma" loading="eager"></a>
- <a class="ar-orbit-node n5" href="product-notion.html" aria-label="Notion"><img src="assets/images/logo-notion.webp" alt="Notion" loading="eager"></a>
- <a class="ar-orbit-node sq n6" href="product-netflix.html" aria-label="Netflix"><img src="https://drive.google.com/thumbnail?id=1R17XYrlzWDF91kORrA4Iw1clUfGgTsVV&amp;sz=w1000" alt="Netflix" loading="eager"></a>
- <a class="ar-orbit-node n7" href="product-office365.html" aria-label="Office 365"><img src="https://drive.google.com/thumbnail?id=1seMGx02uJScl3dq7RzIhNSTNi9BTPvjh&amp;sz=w1000" alt="Office 365" loading="eager"></a>
- <a class="ar-orbit-node n8" href="product-nordvpn.html" aria-label="NordVPN"><img src="assets/images/logo-nordvpn.webp" alt="NordVPN" loading="eager"></a>
- <div class="ar-orbit-core">
+ <a class="ar-rt-node sq n1 left" data-node="n1" href="product-capcut.html" aria-label="CapCut Pro — Rs. 399"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&amp;sz=w1000" alt="CapCut" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>CapCut Pro</strong> · Rs. 399</span></a>
+ <a class="ar-rt-node sq n2 left" data-node="n2" href="product-canva.html" aria-label="Canva Edu — Rs. 149"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&amp;sz=w1000" alt="Canva" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>Canva Edu</strong> · Rs. 149</span></a>
+ <a class="ar-rt-node n3 left" data-node="n3" href="product-gemini.html" aria-label="Gemini — Rs. 250"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&amp;sz=w1000" alt="Gemini" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>Gemini</strong> · Rs. 250</span></a>
+ <a class="ar-rt-node n4 left" data-node="n4" href="product-figma.html" aria-label="Figma — Rs. 2,200"><img src="assets/images/logo-figma.webp" alt="Figma" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>Figma</strong> · Rs. 2,200</span></a>
+ <a class="ar-rt-node n5 right" data-node="n5" href="product-notion.html" aria-label="Notion — Rs. 1,000"><img src="assets/images/logo-notion.webp" alt="Notion" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>Notion</strong> · Rs. 1,000</span></a>
+ <a class="ar-rt-node sq n6 right" data-node="n6" href="product-netflix.html" aria-label="Netflix — Rs. 350"><img src="https://drive.google.com/thumbnail?id=1R17XYrlzWDF91kORrA4Iw1clUfGgTsVV&amp;sz=w1000" alt="Netflix" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>Netflix</strong> · Rs. 350</span></a>
+ <a class="ar-rt-node n7 right" data-node="n7" href="product-office365.html" aria-label="Office 365 — Rs. 1,000"><img src="https://drive.google.com/thumbnail?id=1seMGx02uJScl3dq7RzIhNSTNi9BTPvjh&amp;sz=w1000" alt="Office 365" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>Office 365</strong> · Rs. 1,000</span></a>
+ <a class="ar-rt-node n8 right" data-node="n8" href="product-nordvpn.html" aria-label="NordVPN — Rs. 1,800"><img src="assets/images/logo-nordvpn.webp" alt="NordVPN" loading="eager"><span class="ar-rt-tip" aria-hidden="true"><strong>NordVPN</strong> · Rs. 1,800</span></a>
+ <div class="ar-rt-core">
   <div class="badge-premium hero-v2-badge"><span class="hero-badge-dot"></span> Premium Digital Tools Store <span class="hero-badge-arrow">→</span></div>
   <h1>Software Plans.<br><span class="text-gradient">Made Clear.</span></h1>
   <p class="lead text-silver mx-auto mb-4">Compare software subscriptions in Pakistan for editing, design, AI and more. See the plan and price before you order.</p>
   <div class="d-flex justify-content-center gap-3 flex-wrap hero-v2-actions">
-   <a class="btn btn-gradient px-4 py-3" href="tools.html">Explore Premium Tools</a>
+   <a class="btn btn-gradient px-4 py-3" href="tools.html"><span>Explore Premium Tools</span><span class="ar-rt-arrow" aria-hidden="true">→</span></a>
    <a class="btn btn-outline-glass px-4 py-3" href="reviews.html"><i class="fa-regular fa-star me-2"></i>Customer Reviews</a>
   </div>
  </div>
@@ -113,7 +158,9 @@ document.addEventListener('click', function (e) {
   </div>
  </div>
 </div>
-<p class="hero-fineprint ar-orbit-fineprint">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p>
+<div class="ar-rt-fineprint-wrap">
+ <p class="hero-fineprint ar-rt-fineprint">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p>
+</div>
 </section>
 
 
@@ -290,4 +337,4 @@ document.addEventListener('click', function (e) {
   </div>
 </dialog>
 
-<script src="assets/ar-motion.js?v=20261204v1" defer></script><script src="assets/saas-home.js?v=20261228anim1" defer></script></body></html>
+<script src="assets/ar-motion.js?v=20261204v1" defer></script><script src="assets/saas-home.js?v=20261228routes3" defer></script></body></html>

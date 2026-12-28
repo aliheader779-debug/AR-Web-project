@@ -88,3 +88,33 @@
   }
   window.addEventListener('load', observeNew, { once: true });
 })();
+
+/* Connected Routes Hero — highlight active tool curve on hover/keyboard focus */
+(function () {
+  var stage = document.querySelector('body.ar-saas-home .ar-rt-stage');
+  if (!stage) return;
+
+  function setActive(nodeId) {
+    var prev = stage.querySelectorAll('.is-active');
+    for (var i = 0; i < prev.length; i++) prev[i].classList.remove('is-active');
+    if (!nodeId) {
+      stage.classList.remove('is-hovering');
+      return;
+    }
+    stage.classList.add('is-hovering');
+    var matched = stage.querySelectorAll('[data-node="' + nodeId + '"]');
+    for (var j = 0; j < matched.length; j++) matched[j].classList.add('is-active');
+  }
+
+  var nodes = stage.querySelectorAll('.ar-rt-node');
+  for (var k = 0; k < nodes.length; k++) {
+    (function (node) {
+      var id = node.getAttribute('data-node');
+      node.addEventListener('mouseenter', function () { setActive(id); });
+      node.addEventListener('mouseleave', function () { setActive(null); });
+      node.addEventListener('focus', function () { setActive(id); });
+      node.addEventListener('blur', function () { setActive(null); });
+    })(nodes[k]);
+  }
+})();
+
