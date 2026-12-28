@@ -1,0 +1,2272 @@
+/* ============================================================
+   AR SERVICES — Clean SaaS Homepage Style System
+   Scoped exclusively to body.ar-saas-home so other pages stay untouched.
+   Preserves the exact AR brand palette & 100% of existing information.
+   ============================================================ */
+
+body.ar-saas-home {
+  --saas-blue: #005be0;
+  --saas-blue-hover: #0047b8;
+  --saas-navy: #000c50;
+  --saas-navy-soft: #0b1c68;
+  --saas-body: #374b72;
+  --saas-muted: #506180;
+  --saas-bg: #f4f8ff;
+  --saas-tint: #edf5ff;
+  --saas-surface: #ffffff;
+  --saas-border: #d7e7fc;
+  --saas-border-strong: #b4c8e3;
+  --saas-shadow-xs: 0 1px 2px rgba(0, 12, 80, 0.04);
+  --saas-shadow-sm: 0 4px 12px rgba(0, 12, 80, 0.05), 0 1px 3px rgba(0, 12, 80, 0.03);
+  --saas-shadow-md: 0 12px 32px rgba(0, 12, 80, 0.07), 0 2px 8px rgba(0, 12, 80, 0.04);
+  --saas-shadow-lg: 0 20px 50px rgba(0, 12, 80, 0.10), 0 4px 14px rgba(0, 12, 80, 0.05);
+  --saas-radius-sm: 10px;
+  --saas-radius-md: 14px;
+  --saas-radius-lg: 20px;
+  --saas-radius-xl: 24px;
+  --saas-max: 1160px;
+
+  font-family: "Inter", "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: var(--saas-navy) !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body.ar-saas-home h1,
+body.ar-saas-home h2,
+body.ar-saas-home h3,
+body.ar-saas-home h4 {
+  font-family: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--saas-navy);
+}
+
+body.ar-saas-home a:focus-visible,
+body.ar-saas-home button:focus-visible,
+body.ar-saas-home summary:focus-visible {
+  outline: 2px solid var(--saas-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- 1. Announcement Bar (non-sticky so navbar owns sticky slot) ---------- */
+body.ar-saas-home .ar-announce {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1020;
+  background: var(--saas-navy) !important;
+  color: #edf5ff !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  line-height: 1.45 !important;
+  padding: 9px 16px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.ar-saas-home .ar-announce strong {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+body.ar-saas-home .ar-announce .ar-announce-text {
+  color: #edf5ff !important;
+  opacity: 1;
+}
+
+/* ---------- 2. Full-Width Sticky SaaS Top Navigation ---------- */
+body.ar-saas-home nav.navbar.glass-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: saturate(180%) blur(16px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(16px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--saas-border) !important;
+  box-shadow: 0 1px 0 rgba(0, 12, 80, 0.02), 0 6px 20px rgba(0, 12, 80, 0.04) !important;
+  z-index: 1010 !important;
+}
+
+body.ar-saas-home nav.navbar.glass-header .container-fluid {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  gap: 12px;
+}
+
+body.ar-saas-home .glass-header .navbar-brand.ar-header-logo {
+  --ar-logo-width: 152px;
+  min-height: 38px;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+body.ar-saas-home .glass-header .navbar-nav {
+  gap: 2px;
+}
+
+body.ar-saas-home .glass-header .nav-link {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--saas-body) !important;
+  padding: 7px 11px !important;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+body.ar-saas-home .glass-header .nav-link:hover {
+  color: var(--saas-blue) !important;
+  background-color: var(--saas-tint);
+}
+
+body.ar-saas-home .glass-header .nav-link.active {
+  color: var(--saas-blue) !important;
+  background-color: var(--saas-tint);
+  font-weight: 600 !important;
+}
+
+body.ar-saas-home .glass-header .btn-outline-glass {
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: var(--saas-navy) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--saas-border-strong) !important;
+  border-radius: 9px !important;
+  padding: 8px 14px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: var(--saas-shadow-xs) !important;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+body.ar-saas-home .glass-header .btn-outline-glass:hover {
+  background: var(--saas-bg) !important;
+  border-color: var(--saas-blue) !important;
+  color: var(--saas-blue) !important;
+  box-shadow: none !important;
+}
+
+body.ar-saas-home .glass-header .btn-gradient {
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  background: var(--saas-blue) !important;
+  background-image: none !important;
+  border: 1px solid var(--saas-blue) !important;
+  border-radius: 9px !important;
+  padding: 8px 15px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: 0 2px 6px rgba(0, 91, 224, 0.22) !important;
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.ar-saas-home .glass-header .btn-gradient:hover {
+  background: var(--saas-blue-hover) !important;
+  border-color: var(--saas-blue-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 91, 224, 0.26) !important;
+}
+
+body.ar-saas-home .navbar-toggler {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--saas-border) !important;
+  background: var(--saas-bg);
+}
+
+body.ar-saas-home .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(0, 91, 224, 0.16);
+}
+
+/* ---------- 3. Clean SaaS Hero Section ---------- */
+body.ar-saas-home .hero.hero-v2.hero-review {
+  position: relative;
+  display: block;
+  min-height: 0 !important;
+  padding: clamp(52px, 6.5vw, 84px) 0 clamp(44px, 5vw, 68px) !important;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(0, 91, 224, 0.11), transparent 70%),
+    linear-gradient(180deg, var(--saas-bg) 0%, #f8fbff 55%, #ffffff 100%) !important;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(0, 91, 224, 0.11), transparent 70%),
+    linear-gradient(180deg, var(--saas-bg) 0%, #f8fbff 55%, #ffffff 100%) !important;
+  border-bottom: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review::before,
+body.ar-saas-home .hero.hero-v2.hero-review::after,
+body.ar-saas-home .hero.hero-v2.hero-review .hero-content::after,
+body.ar-saas-home .hero-review .hero-stage::before,
+body.ar-saas-home .hero-review .hero-stage::after,
+body.ar-saas-home .hero-review .orb,
+body.ar-saas-home .hero-review .spark,
+body.ar-saas-home .hero-review .hero-badge-dot,
+body.ar-saas-home .hero-review .hero-badge-arrow {
+  display: none !important;
+  content: none !important;
+}
+
+body.ar-saas-home .hero-review .hero-content {
+  max-width: var(--saas-max);
+  margin: 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+body.ar-saas-home .hero-review .hero-v2-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 18px !important;
+  padding: 5px 12px !important;
+  background: var(--saas-tint) !important;
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 6px !important;
+  color: var(--saas-blue-hover) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  box-shadow: none !important;
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review h1 {
+  font-size: clamp(2.35rem, 5.2vw, 4.15rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--saas-navy) !important;
+  margin: 0 auto 18px !important;
+  max-width: 780px;
+  text-wrap: balance;
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review h1 .text-gradient {
+  display: inline;
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--saas-blue) !important;
+  color: var(--saas-blue) !important;
+  padding: 0 !important;
+  animation: none !important;
+}
+
+body.ar-saas-home .hero.hero-v2.hero-review .lead {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: clamp(1rem, 1.45vw, 1.125rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: var(--saas-body) !important;
+  max-width: 580px !important;
+  margin: 0 auto 28px !important;
+}
+
+body.ar-saas-home .hero-review .hero-v2-actions {
+  gap: 12px !important;
+  margin: 0 auto 44px !important;
+  align-items: center;
+  justify-content: center;
+}
+
+body.ar-saas-home .hero-review .hero-v2-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 22px !important;
+  border-radius: 10px !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+body.ar-saas-home .hero-review .hero-v2-actions .btn-gradient {
+  background: var(--saas-blue) !important;
+  background-image: none !important;
+  border: 1px solid var(--saas-blue) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(0, 91, 224, 0.22) !important;
+}
+
+body.ar-saas-home .hero-review .hero-v2-actions .btn-gradient:hover {
+  background: var(--saas-blue-hover) !important;
+  border-color: var(--saas-blue-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 91, 224, 0.28) !important;
+}
+
+body.ar-saas-home .hero-review .hero-v2-actions .btn-outline-glass {
+  background: #ffffff !important;
+  border: 1px solid var(--saas-border-strong) !important;
+  color: var(--saas-navy) !important;
+  box-shadow: var(--saas-shadow-xs) !important;
+}
+
+body.ar-saas-home .hero-review .hero-v2-actions .btn-outline-glass:hover {
+  background: var(--saas-bg) !important;
+  border-color: var(--saas-blue) !important;
+  color: var(--saas-blue) !important;
+  transform: translateY(-1px);
+}
+
+/* Aligned 3-Column SaaS Showcase Cards (replaces tilted overlapping tiles) */
+body.ar-saas-home .hero-review .hero-stage {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100% !important;
+  max-width: 820px !important;
+  height: auto !important;
+  margin: 0 auto 14px !important;
+  position: relative;
+  text-align: left;
+  animation: none !important;
+}
+
+body.ar-saas-home .hero-review .tile {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  transform: none !important;
+  --tilt: 0deg !important;
+  background: #ffffff !important;
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--saas-shadow-sm) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+body.ar-saas-home .hero-review .tile:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--saas-shadow-md) !important;
+  border-color: var(--saas-border-strong) !important;
+}
+
+/* Keep logical visual order: Canva, CapCut (center), Gemini */
+body.ar-saas-home .hero-review .tile.canva { order: 1; }
+body.ar-saas-home .hero-review .tile.capcut {
+  order: 2;
+  border-color: #9dc2f7 !important;
+  box-shadow: 0 8px 26px rgba(0, 91, 224, 0.10) !important;
+}
+body.ar-saas-home .hero-review .tile.gemini { order: 3; }
+
+body.ar-saas-home .hero-review .tile-art,
+body.ar-saas-home .hero-review .capcut .tile-art,
+body.ar-saas-home .hero-review .canva .tile-art,
+body.ar-saas-home .hero-review .gemini .tile-art {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 12px !important;
+  background: var(--saas-bg) !important;
+  border: 1px solid var(--saas-border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+body.ar-saas-home .hero-review .tile-art img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+body.ar-saas-home .hero-review .tile-info,
+body.ar-saas-home .hero-review .capcut .tile-info {
+  display: flex !important;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px !important;
+  padding: 0 !important;
+}
+
+body.ar-saas-home .hero-review .tile-info > div {
+  width: 100%;
+  min-width: 0;
+}
+
+body.ar-saas-home .hero-review .tile-info strong,
+body.ar-saas-home .hero-review .capcut .tile-info strong {
+  display: block;
+  font-size: 0.96rem !important;
+  font-weight: 700 !important;
+  color: var(--saas-navy) !important;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.ar-saas-home .hero-review .tile-info small,
+body.ar-saas-home .hero-review .capcut .tile-info small {
+  display: block;
+  font-size: 0.78rem !important;
+  color: var(--saas-muted) !important;
+  margin-top: 2px !important;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.ar-saas-home .hero-review .tile-info b,
+body.ar-saas-home .hero-review .capcut .tile-info b {
+  display: inline-block;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  color: var(--saas-blue) !important;
+  font-variant-numeric: tabular-nums;
+  padding: 0 !important;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+body.ar-saas-home .hero-review .stage-caption {
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  color: var(--saas-muted) !important;
+  margin: 0 0 18px !important;
+}
+
+body.ar-saas-home .hero-review .hero-fineprint {
+  max-width: 660px !important;
+  margin: 0 auto !important;
+  padding: 12px 18px;
+  background: var(--saas-bg);
+  border: 1px solid var(--saas-border);
+  border-radius: 12px;
+  font-size: 0.8125rem !important;
+  line-height: 1.6 !important;
+  color: var(--saas-body) !important;
+}
+
+/* ---------- 4. Shared Section Rhythm ---------- */
+body.ar-saas-home main > section {
+  padding: clamp(56px, 6.5vw, 88px) 0 !important;
+}
+
+body.ar-saas-home .section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--saas-navy) !important;
+  margin-bottom: 12px !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+body.ar-saas-home .section-title .text-gradient {
+  background: none !important;
+  background-image: none !important;
+  -webkit-text-fill-color: var(--saas-blue) !important;
+  color: var(--saas-blue) !important;
+}
+
+body.ar-saas-home main .text-silver {
+  color: var(--saas-body) !important;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* ---------- 5. Order Guide Video Section ---------- */
+body.ar-saas-home #order-guide {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--saas-border) !important;
+  margin: 0 !important;
+}
+
+body.ar-saas-home #order-guide .container {
+  max-width: var(--saas-max);
+  padding-inline: 24px;
+}
+
+body.ar-saas-home #order-guide #arOrderGuide {
+  max-width: 880px !important;
+  margin: 28px auto 0 !important;
+  border-radius: 20px !important;
+  border: 1px solid var(--saas-border);
+  padding: 0;
+  background: var(--saas-navy) !important;
+  box-shadow: var(--saas-shadow-lg) !important;
+  overflow: hidden;
+}
+
+body.ar-saas-home #order-guide .saas-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 12, 80, 0.06) 0%, rgba(0, 12, 80, 0.42) 100%);
+  transition: background-color 0.2s ease;
+}
+
+body.ar-saas-home #order-guide #arOrderGuidePlay:hover .saas-play-overlay {
+  background: linear-gradient(180deg, rgba(0, 12, 80, 0.02) 0%, rgba(0, 12, 80, 0.32) 100%);
+}
+
+body.ar-saas-home #order-guide .saas-play-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--saas-blue);
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 34px rgba(0, 91, 224, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+body.ar-saas-home #order-guide #arOrderGuidePlay:hover .saas-play-btn {
+  transform: translate(-50%, -50%) scale(1.07);
+  background: var(--saas-blue-hover);
+}
+
+body.ar-saas-home #order-guide .saas-play-triangle {
+  width: 0;
+  height: 0;
+  border-top: 13px solid transparent;
+  border-bottom: 13px solid transparent;
+  border-left: 22px solid #ffffff;
+  margin-left: 5px;
+}
+
+body.ar-saas-home #order-guide .saas-play-label {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: rgba(0, 12, 80, 0.88);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  white-space: nowrap;
+}
+
+/* ---------- 6. Popular Software Grid ---------- */
+body.ar-saas-home main > section:has(#homeProducts) {
+  background: var(--saas-bg) !important;
+  border-bottom: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home main > section:has(#homeProducts) .container {
+  max-width: var(--saas-max);
+  padding-inline: 24px;
+}
+
+body.ar-saas-home .dg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: none;
+  padding: 0;
+}
+
+body.ar-saas-home .sr-card {
+  background: #ffffff !important;
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: var(--saas-shadow-xs) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+body.ar-saas-home .sr-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--saas-border-strong) !important;
+  box-shadow: var(--saas-shadow-md) !important;
+}
+
+body.ar-saas-home .sr-media {
+  background: var(--saas-bg) !important;
+  border-bottom: 1px solid #e6effc;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+}
+
+body.ar-saas-home .sr-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  border-radius: 17px 17px 0 0;
+  transition: transform 0.35s ease;
+}
+
+body.ar-saas-home .sr-card:hover .sr-media img {
+  transform: scale(1.03);
+}
+
+body.ar-saas-home .sr-days {
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--saas-navy);
+  border: 1px solid var(--saas-border);
+  box-shadow: 0 2px 8px rgba(0, 12, 80, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+}
+
+body.ar-saas-home .sr-body {
+  padding: 18px 20px 20px;
+  gap: 12px;
+}
+
+body.ar-saas-home .sr-stock {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+}
+
+body.ar-saas-home .sr-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--saas-navy);
+}
+
+body.ar-saas-home .sr-popular {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+}
+
+body.ar-saas-home .sr-plans {
+  gap: 7px;
+}
+
+body.ar-saas-home .sr-plan {
+  border: 1px solid var(--saas-border) !important;
+  background: var(--saas-bg);
+  color: var(--saas-navy);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+body.ar-saas-home .sr-plan:hover {
+  border-color: var(--saas-blue) !important;
+  color: var(--saas-blue);
+}
+
+body.ar-saas-home .sr-plan.is-active {
+  background: var(--saas-blue) !important;
+  background-image: none !important;
+  border-color: var(--saas-blue) !important;
+  color: #ffffff !important;
+}
+
+body.ar-saas-home .sr-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e6effc;
+  gap: 10px;
+}
+
+body.ar-saas-home .sr-price strong {
+  color: var(--saas-navy);
+  font-size: 1.22rem;
+  font-variant-numeric: tabular-nums;
+}
+
+body.ar-saas-home .sr-price-usd {
+  color: var(--saas-muted);
+  font-size: 0.8rem;
+}
+
+body.ar-saas-home .sr-cart {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px !important;
+  border: 1px solid var(--saas-border-strong) !important;
+  background: #ffffff;
+  color: var(--saas-navy);
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+body.ar-saas-home .sr-cart:hover {
+  border-color: var(--saas-blue) !important;
+  background: var(--saas-tint);
+  color: var(--saas-blue);
+}
+
+body.ar-saas-home .sr-buy {
+  height: 40px;
+  border-radius: 9px !important;
+  padding: 0 16px !important;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  background: var(--saas-blue) !important;
+  color: #ffffff !important;
+  border: 0;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+body.ar-saas-home .sr-buy:hover {
+  background: var(--saas-blue-hover) !important;
+  transform: translateY(-1px);
+}
+
+body.ar-saas-home main .dg-btn-outline {
+  border-radius: 10px !important;
+  padding: 12px 26px !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  border: 1px solid var(--saas-border-strong) !important;
+  color: var(--saas-navy) !important;
+  background: #ffffff !important;
+  box-shadow: var(--saas-shadow-xs);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+body.ar-saas-home main .dg-btn-outline:hover {
+  border-color: var(--saas-blue) !important;
+  color: var(--saas-blue) !important;
+  background: var(--saas-tint) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- 7. Unified .nx-home SaaS Sections ---------- */
+body.ar-saas-home .nx-home .nx-wrap {
+  width: min(var(--saas-max), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+body.ar-saas-home .nx-home .nx-section {
+  padding: clamp(58px, 6.5vw, 90px) 0 !important;
+}
+
+body.ar-saas-home .nx-kicker {
+  display: inline-block;
+  font-family: "Inter", ui-monospace, monospace !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--saas-blue) !important;
+  background: var(--saas-tint);
+  border: 1px solid var(--saas-border);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+body.ar-saas-home .nx-editorial h2,
+body.ar-saas-home .nx-bundle h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 700 !important;
+  margin: 14px 0 14px !important;
+}
+
+body.ar-saas-home .nx-editorial h2 em {
+  color: var(--saas-blue) !important;
+  font-style: normal;
+}
+
+body.ar-saas-home .nx-editorial p {
+  color: var(--saas-body) !important;
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  max-width: 440px;
+  margin: 0 0 22px !important;
+}
+
+body.ar-saas-home .nx-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--saas-blue) !important;
+  font-size: 0.9375rem;
+  font-weight: 600 !important;
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent !important;
+  padding-bottom: 2px;
+  transition: border-color 0.16s ease, gap 0.16s ease;
+}
+
+body.ar-saas-home .nx-textlink:hover {
+  border-bottom-color: var(--saas-blue) !important;
+  gap: 9px;
+}
+
+body.ar-saas-home .nx-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px !important;
+  padding: 13px 22px !important;
+  font-size: 0.9375rem;
+  font-weight: 600 !important;
+  background: var(--saas-blue);
+  color: #ffffff;
+  border: 1px solid var(--saas-blue);
+  box-shadow: 0 6px 18px rgba(0, 91, 224, 0.22);
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.ar-saas-home .nx-button:hover {
+  background: var(--saas-blue-hover);
+  border-color: var(--saas-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 91, 224, 0.28);
+}
+
+/* ---------- 8. Software Directory (Categories) ---------- */
+body.ar-saas-home .nx-directory {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home .nx-directory-grid {
+  grid-template-columns: 0.78fr 1.22fr !important;
+  gap: clamp(2rem, 5vw, 4.5rem) !important;
+  align-items: start;
+}
+
+body.ar-saas-home .nx-directory .nx-editorial {
+  position: sticky;
+  top: 96px;
+}
+
+body.ar-saas-home .nx-market {
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: var(--saas-shadow-sm);
+}
+
+body.ar-saas-home .nx-market-row {
+  grid-template-columns: 2.2rem minmax(0, 1fr) 156px 1.25rem !important;
+  gap: 16px !important;
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #e6effc !important;
+  transition: background-color 0.16s ease;
+}
+
+body.ar-saas-home .nx-market-row:last-child {
+  border-bottom: 0 !important;
+}
+
+body.ar-saas-home .nx-market-row:hover {
+  background: var(--saas-bg) !important;
+}
+
+body.ar-saas-home .nx-index {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--saas-tint);
+  border: 1px solid var(--saas-border);
+  font-size: 0.75rem !important;
+  font-weight: 700;
+  color: var(--saas-blue);
+}
+
+body.ar-saas-home .nx-market-row strong {
+  font-size: 1.05rem !important;
+  font-weight: 700;
+  color: var(--saas-navy);
+}
+
+body.ar-saas-home .nx-market-row small {
+  font-size: 0.85rem !important;
+  color: var(--saas-muted) !important;
+  margin-top: 3px !important;
+  line-height: 1.4;
+}
+
+body.ar-saas-home .nx-shot {
+  border-radius: 10px !important;
+  border: 1px solid var(--saas-border) !important;
+  background: var(--saas-bg) !important;
+}
+
+body.ar-saas-home .nx-shot b {
+  font-size: 0.65rem !important;
+  font-weight: 600;
+  padding: 2px 6px !important;
+  border-radius: 5px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--saas-navy) !important;
+  box-shadow: 0 2px 6px rgba(0, 12, 80, 0.12);
+}
+
+body.ar-saas-home .nx-arrow {
+  color: var(--saas-blue);
+  transition: transform 0.16s ease;
+}
+
+body.ar-saas-home .nx-market-row:hover .nx-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- 9. Mix Tools. Save 10%. (Refined Dark Navy SaaS Feature Band) ---------- */
+body.ar-saas-home .nx-bundle {
+  background: var(--saas-navy) !important;
+  background-image: radial-gradient(ellipse 60% 80% at 88% 20%, rgba(0, 91, 224, 0.42), transparent 65%) !important;
+  color: #ffffff;
+}
+
+body.ar-saas-home .nx-bundle .nx-kicker {
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #d5e8ff !important;
+}
+
+body.ar-saas-home .nx-bundle h2 {
+  color: #ffffff !important;
+}
+
+body.ar-saas-home .nx-bundle p {
+  color: #d5e8ff !important;
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 460px;
+}
+
+body.ar-saas-home .nx-button.nx-white {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: var(--saas-navy) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+body.ar-saas-home .nx-button.nx-white:hover {
+  background: var(--saas-tint) !important;
+  border-color: var(--saas-tint) !important;
+  color: var(--saas-blue-hover) !important;
+}
+
+body.ar-saas-home .nx-ticket {
+  border-radius: 20px !important;
+  padding: 24px 26px !important;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30) !important;
+}
+
+body.ar-saas-home .nx-ticket-top {
+  border-bottom: 1px solid var(--saas-border) !important;
+  padding-bottom: 14px !important;
+  margin-bottom: 6px;
+  color: var(--saas-muted);
+}
+
+body.ar-saas-home .nx-ticket-top b {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--saas-navy);
+  background: var(--saas-tint);
+  border: 1px solid var(--saas-border);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+body.ar-saas-home .nx-ticket-line {
+  padding: 12px 0 !important;
+  border-bottom: 1px solid #eef4fc;
+}
+
+body.ar-saas-home .nx-ticket-line:last-of-type {
+  border-bottom: 0;
+}
+
+body.ar-saas-home .nx-ticket-line img {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  padding: 4px;
+  background: var(--saas-bg);
+  border: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home .nx-ticket-line strong {
+  color: var(--saas-navy);
+  font-size: 0.96rem;
+}
+
+body.ar-saas-home .nx-ticket-line small {
+  color: var(--saas-muted);
+  background: var(--saas-bg);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.ar-saas-home .nx-ticket-off {
+  margin-top: 8px;
+  padding: 12px 14px !important;
+  border-top: 0 !important;
+  border-radius: 12px;
+  background: var(--saas-tint);
+  border: 1px solid var(--saas-border);
+  color: var(--saas-blue-hover) !important;
+}
+
+body.ar-saas-home .nx-ticket-off strong {
+  font-size: 1.35rem !important;
+  color: var(--saas-blue);
+}
+
+/* ---------- 10. Expandable Build Your Own Bundle Picker ---------- */
+body.ar-saas-home #bundle,
+body.ar-saas-home #ar-mini-picker {
+  scroll-margin-top: 90px;
+}
+
+body.ar-saas-home #ar-mini-picker[hidden] {
+  display: none !important;
+}
+
+body.ar-saas-home #ar-mini-picker {
+  background: var(--saas-bg);
+  border-bottom: 1px solid var(--saas-border);
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+body.ar-saas-home .mb-picker-bar {
+  max-width: var(--saas-max);
+  margin: 0 auto 8px;
+  padding: 0 24px;
+  text-align: right;
+}
+
+body.ar-saas-home .mb-close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  background: #ffffff;
+  color: var(--saas-navy);
+  border: 1px solid var(--saas-border-strong);
+  border-radius: 9px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+body.ar-saas-home .mb-close:hover {
+  border-color: var(--saas-blue);
+  color: var(--saas-blue);
+  background: var(--saas-tint);
+}
+
+body.ar-saas-home .byob-wrap {
+  padding: 16px 0 0 !important;
+}
+
+body.ar-saas-home .byob-wrap .container {
+  max-width: var(--saas-max);
+  padding-inline: 24px;
+}
+
+body.ar-saas-home .byob-badge {
+  background: var(--saas-tint) !important;
+  border: 1px solid var(--saas-border) !important;
+  color: var(--saas-blue) !important;
+  border-radius: 6px !important;
+  padding: 5px 12px !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 12px;
+}
+
+/* 3 columns so 6 initial cards form a balanced 3×2 grid with zero empty slots */
+body.ar-saas-home .byob-cards,
+body.ar-saas-home .byob-more-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  max-width: 960px !important;
+}
+
+body.ar-saas-home .byob-card {
+  border: 1.5px solid var(--saas-border) !important;
+  border-radius: 16px !important;
+  padding: 18px 14px !important;
+  background: #ffffff;
+  box-shadow: var(--saas-shadow-xs);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+body.ar-saas-home .byob-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--saas-border-strong) !important;
+  box-shadow: var(--saas-shadow-sm) !important;
+}
+
+body.ar-saas-home .byob-card.byob-on {
+  border-color: var(--saas-blue) !important;
+  background: var(--saas-tint) !important;
+  box-shadow: 0 8px 22px rgba(0, 91, 224, 0.14) !important;
+}
+
+body.ar-saas-home .byob-logo {
+  border-radius: 14px;
+  border-color: var(--saas-border);
+}
+
+body.ar-saas-home .byob-toggle {
+  border-radius: 10px !important;
+  padding: 10px 22px !important;
+  font-size: 0.9rem !important;
+  border: 1px solid var(--saas-border-strong) !important;
+  box-shadow: var(--saas-shadow-xs) !important;
+}
+
+body.ar-saas-home .byob-summary {
+  max-width: 760px !important;
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 18px !important;
+  padding: 24px 28px !important;
+  box-shadow: var(--saas-shadow-sm) !important;
+}
+
+body.ar-saas-home .byob-row {
+  padding: 8px 0;
+  border-bottom: 1px solid #eef4fc;
+}
+
+body.ar-saas-home .byob-row:last-of-type {
+  border-bottom: 0;
+}
+
+body.ar-saas-home #byobOrder {
+  border-radius: 10px !important;
+  background: var(--saas-blue) !important;
+  background-image: none !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+}
+
+/* ---------- 11. How It Works (Clean 4-Column SaaS Process Grid) ---------- */
+body.ar-saas-home .nx-process {
+  background: var(--saas-bg) !important;
+  border-bottom: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home .nx-process-grid {
+  display: block !important;
+}
+
+body.ar-saas-home .nx-process .nx-editorial {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 38px;
+}
+
+body.ar-saas-home .nx-process .nx-editorial p {
+  margin: 0 auto 16px !important;
+}
+
+body.ar-saas-home .nx-steps {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  border-top: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.ar-saas-home .nx-steps > li {
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 16px;
+  padding: 22px 20px !important;
+  box-shadow: var(--saas-shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+body.ar-saas-home .nx-steps > li:hover {
+  transform: translateY(-2px);
+  border-color: var(--saas-border-strong) !important;
+  box-shadow: var(--saas-shadow-sm);
+}
+
+/* Remove asymmetric vertical bar added by ar-motion.css */
+body.ar-saas-home #ar-how .nx-steps > li[data-ar-motion-step]::after {
+  display: none !important;
+  content: none !important;
+}
+
+body.ar-saas-home .nx-steps > li > span {
+  display: inline-grid !important;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0 !important;
+  border-radius: 10px;
+  background: var(--saas-tint);
+  border: 1px solid var(--saas-border);
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  color: var(--saas-blue) !important;
+}
+
+body.ar-saas-home .nx-steps > li.ar-motion-step-on > span {
+  background: var(--saas-blue) !important;
+  border-color: var(--saas-blue) !important;
+  color: #ffffff !important;
+}
+
+body.ar-saas-home .nx-steps h3 {
+  font-size: 1.02rem !important;
+  font-weight: 700 !important;
+  margin: 0 0 6px !important;
+  color: var(--saas-navy);
+}
+
+body.ar-saas-home .nx-steps p {
+  font-size: 0.9rem !important;
+  line-height: 1.6 !important;
+  color: var(--saas-body) !important;
+}
+
+/* ---------- 12. Buy With Clarity / Reviews ---------- */
+body.ar-saas-home .nx-proof {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home .nx-proof-head {
+  align-items: flex-end;
+  margin-bottom: 28px !important;
+}
+
+body.ar-saas-home .nx-proof-head h2 {
+  margin-bottom: 0 !important;
+}
+
+body.ar-saas-home .nx-proof-rules {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  margin-bottom: 24px !important;
+}
+
+body.ar-saas-home .nx-proof-rules > div {
+  background: var(--saas-bg);
+  border: 1px solid var(--saas-border) !important;
+  border-top: 1px solid var(--saas-border) !important;
+  border-radius: 16px;
+  padding: 22px 22px !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+body.ar-saas-home .nx-proof-rules > div:hover {
+  border-color: var(--saas-border-strong) !important;
+  box-shadow: var(--saas-shadow-xs);
+}
+
+body.ar-saas-home .nx-proof-rules > div > span {
+  display: inline-block;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  color: var(--saas-blue) !important;
+  background: #ffffff;
+  border: 1px solid var(--saas-border);
+  border-radius: 6px;
+  padding: 3px 9px;
+  margin-bottom: 12px !important;
+}
+
+body.ar-saas-home .nx-proof h3 {
+  font-size: 1.08rem !important;
+  margin: 0 0 6px !important;
+}
+
+body.ar-saas-home .nx-proof p {
+  font-size: 0.92rem !important;
+  color: var(--saas-body) !important;
+}
+
+body.ar-saas-home .nx-review-banner {
+  border-radius: 18px !important;
+  padding: 22px 28px !important;
+  background: var(--saas-navy) !important;
+  box-shadow: var(--saas-shadow-md);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+body.ar-saas-home .nx-review-banner:hover {
+  transform: translateY(-2px);
+  background: var(--saas-navy-soft) !important;
+  box-shadow: var(--saas-shadow-lg);
+}
+
+body.ar-saas-home .nx-review-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+}
+
+body.ar-saas-home .nx-review-banner b {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.875rem !important;
+  font-weight: 600;
+}
+
+/* ---------- 13. FAQ Accordion ---------- */
+body.ar-saas-home .nx-faq {
+  background: var(--saas-bg) !important;
+  border-bottom: 1px solid var(--saas-border);
+}
+
+body.ar-saas-home .nx-faq-grid {
+  grid-template-columns: 0.78fr 1.22fr !important;
+  gap: clamp(2rem, 5vw, 4.5rem) !important;
+}
+
+body.ar-saas-home .nx-faq .nx-editorial {
+  position: sticky;
+  top: 96px;
+}
+
+body.ar-saas-home .nx-faq-list {
+  border: 1px solid var(--saas-border) !important;
+  border-radius: 18px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: var(--saas-shadow-sm);
+}
+
+body.ar-saas-home .nx-question {
+  border-bottom: 1px solid #e6effc !important;
+}
+
+body.ar-saas-home .nx-question:last-child {
+  border-bottom: 0 !important;
+}
+
+body.ar-saas-home .nx-question summary {
+  padding: 18px 22px !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  color: var(--saas-navy);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+body.ar-saas-home .nx-question summary:hover {
+  background: var(--saas-bg);
+  color: var(--saas-blue);
+}
+
+body.ar-saas-home .nx-question[open] summary {
+  color: var(--saas-blue);
+  background: #f9fbff;
+}
+
+body.ar-saas-home .nx-question p {
+  margin: 0 !important;
+  padding: 0 22px 20px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.7 !important;
+  color: var(--saas-body) !important;
+  background: #f9fbff;
+}
+
+/* ---------- 14. Contact / Ask Before You Order CTA ---------- */
+body.ar-saas-home .nx-contact {
+  background: #ffffff !important;
+}
+
+body.ar-saas-home .nx-contact-panel {
+  border-radius: 22px !important;
+  border: 1px solid var(--saas-border-strong) !important;
+  background:
+    radial-gradient(ellipse 65% 120% at 95% 15%, rgba(0, 91, 224, 0.12), transparent 65%),
+    linear-gradient(125deg, var(--saas-bg) 0%, #ffffff 70%) !important;
+  padding: clamp(28px, 4.5vw, 52px) !important;
+  box-shadow: var(--saas-shadow-sm);
+}
+
+body.ar-saas-home .nx-contact-panel h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+  margin-top: 12px !important;
+  margin-bottom: 10px !important;
+}
+
+body.ar-saas-home .nx-contact-panel p {
+  margin: 0 !important;
+  max-width: 500px;
+}
+
+body.ar-saas-home .nx-contact-actions {
+  justify-items: end;
+  gap: 14px !important;
+}
+
+/* ---------- 15. Clean SaaS Footer ---------- */
+body.ar-saas-home footer.nx-foot {
+  background: var(--saas-bg) !important;
+  border-top: 1px solid var(--saas-border) !important;
+  padding: 52px 0 36px !important;
+}
+
+body.ar-saas-home footer.nx-foot .nx-wrap {
+  width: min(var(--saas-max), calc(100% - 48px));
+}
+
+body.ar-saas-home .nx-foot-grid {
+  grid-template-columns: 1.5fr 1fr 1fr 1fr !important;
+  gap: 32px !important;
+}
+
+body.ar-saas-home .nx-foot-about img {
+  width: 176px !important;
+  margin-left: -8px !important;
+  margin-bottom: 6px;
+}
+
+body.ar-saas-home .nx-foot-about p {
+  color: var(--saas-body) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+body.ar-saas-home .nx-foot nav h3 {
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--saas-navy) !important;
+  margin-bottom: 12px !important;
+}
+
+body.ar-saas-home .nx-foot nav a {
+  font-size: 0.9rem !important;
+  color: var(--saas-body) !important;
+  text-decoration: none;
+  margin: 8px 0 !important;
+  transition: color 0.15s ease;
+}
+
+body.ar-saas-home .nx-foot nav a:hover {
+  color: var(--saas-blue) !important;
+}
+
+body.ar-saas-home .nx-foot-base {
+  margin-top: 32px !important;
+  padding-top: 20px !important;
+  border-top: 1px solid var(--saas-border) !important;
+  color: var(--saas-muted);
+  font-size: 0.84rem !important;
+}
+
+body.ar-saas-home .nx-foot-base a {
+  color: var(--saas-blue-hover) !important;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+body.ar-saas-home .nx-foot-base a:hover {
+  color: var(--saas-blue) !important;
+  text-decoration: underline;
+}
+
+/* ---------- 16. Floating Widgets & Cart Drawer Spacing Fixes ---------- */
+body.ar-saas-home .floating-wa {
+  width: 54px !important;
+  height: 54px !important;
+  right: 22px !important;
+  bottom: 22px !important;
+  font-size: 26px !important;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.30) !important;
+}
+
+body.ar-saas-home #arCartRoot .ar-cart-fab {
+  width: 54px !important;
+  height: 54px !important;
+  left: 22px !important;
+  bottom: 22px !important;
+  font-size: 21px !important;
+  box-shadow: 0 8px 22px rgba(0, 12, 80, 0.28) !important;
+}
+
+body.ar-saas-home #arCartRoot .ar-cart-item {
+  gap: 14px !important;
+  align-items: center;
+}
+
+body.ar-saas-home #arCartRoot .ar-cart-item-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body.ar-saas-home #arCartRoot .ar-cart-item-info strong,
+body.ar-saas-home #arCartRoot .ar-cart-item-info span {
+  overflow-wrap: break-word;
+}
+
+body.ar-saas-home #arCartRoot .ar-cart-item-info > span {
+  display: block;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+
+body.ar-saas-home #arCartRoot .ar-cart-qty {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+/* ---------- 17. Responsive Breakpoints ---------- */
+@media (max-width: 1140px) {
+  body.ar-saas-home nav.navbar.glass-header .container-fluid {
+    padding: 11px 18px;
+  }
+  body.ar-saas-home .glass-header .nav-link {
+    font-size: 0.82rem !important;
+    padding: 6px 8px !important;
+  }
+  body.ar-saas-home .glass-header .btn-outline-glass,
+  body.ar-saas-home .glass-header .btn-gradient {
+    font-size: 0.8rem !important;
+    padding: 7px 11px !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.ar-saas-home .glass-header .navbar-collapse {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--saas-border);
+  }
+  body.ar-saas-home .glass-header .navbar-nav {
+    gap: 4px;
+  }
+  body.ar-saas-home .glass-header .nav-link {
+    font-size: 0.94rem !important;
+    padding: 10px 12px !important;
+  }
+  body.ar-saas-home .glass-header .btn-outline-glass,
+  body.ar-saas-home .glass-header .btn-gradient {
+    width: 100%;
+    text-align: center;
+    padding: 11px 16px !important;
+    font-size: 0.9rem !important;
+  }
+  body.ar-saas-home .dg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.ar-saas-home .nx-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.ar-saas-home .nx-directory .nx-editorial,
+  body.ar-saas-home .nx-faq .nx-editorial {
+    position: static;
+  }
+  body.ar-saas-home .nx-directory-grid,
+  body.ar-saas-home .nx-faq-grid {
+    grid-template-columns: 1fr !important;
+  }
+  body.ar-saas-home .nx-contact-actions {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 767.98px) {
+  body.ar-saas-home .hero.hero-v2.hero-review {
+    padding: 36px 0 38px !important;
+  }
+  body.ar-saas-home .hero-review .hero-content {
+    padding: 0 18px;
+  }
+  body.ar-saas-home .hero.hero-v2.hero-review h1 {
+    font-size: clamp(2rem, 9.5vw, 2.75rem) !important;
+    letter-spacing: -0.035em !important;
+  }
+  body.ar-saas-home .hero.hero-v2.hero-review .lead {
+    font-size: 0.95rem !important;
+    margin-bottom: 22px !important;
+  }
+  body.ar-saas-home .hero-review .hero-v2-actions {
+    margin-bottom: 28px !important;
+    gap: 10px !important;
+  }
+  body.ar-saas-home .hero-review .hero-v2-actions .btn {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 42px;
+    padding: 10px 16px !important;
+    font-size: 0.875rem !important;
+  }
+  /* Stack 3 hero cards cleanly — zero tilting, zero overlapping, zero edge clipping */
+  body.ar-saas-home .hero-review .hero-stage {
+    grid-template-columns: 1fr !important;
+    max-width: 420px !important;
+    gap: 10px !important;
+  }
+  body.ar-saas-home .hero-review .tile {
+    padding: 12px 14px !important;
+  }
+  body.ar-saas-home .hero-review .tile-info,
+  body.ar-saas-home .hero-review .capcut .tile-info {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  body.ar-saas-home .hero-review .tile-info b,
+  body.ar-saas-home .hero-review .capcut .tile-info b {
+    font-size: 0.9rem !important;
+    margin-top: 0;
+  }
+  body.ar-saas-home .hero-review .hero-fineprint {
+    font-size: 0.78rem !important;
+    padding: 11px 14px;
+    margin-bottom: 12px !important;
+  }
+  body.ar-saas-home #order-guide .container,
+  body.ar-saas-home main > section:has(#homeProducts) .container,
+  body.ar-saas-home .nx-home .nx-wrap,
+  body.ar-saas-home footer.nx-foot .nx-wrap {
+    width: calc(100% - 32px);
+    max-width: none;
+    padding-inline: 0;
+  }
+  body.ar-saas-home .dg-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  body.ar-saas-home .byob-cards,
+  body.ar-saas-home .byob-more-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  body.ar-saas-home .nx-market-row {
+    grid-template-columns: 1.9rem minmax(0, 1fr) 104px 1rem !important;
+    gap: 10px !important;
+    padding: 14px 14px !important;
+  }
+  body.ar-saas-home .nx-proof-head {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 12px !important;
+  }
+  body.ar-saas-home .nx-proof-rules {
+    grid-template-columns: 1fr !important;
+  }
+  body.ar-saas-home .nx-bundle-grid,
+  body.ar-saas-home .nx-contact-panel {
+    grid-template-columns: 1fr !important;
+  }
+  body.ar-saas-home .nx-review-banner {
+    grid-template-columns: auto 1fr !important;
+    padding: 18px !important;
+    gap: 12px !important;
+  }
+  body.ar-saas-home .nx-review-banner b {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  body.ar-saas-home footer.nx-foot {
+    padding-bottom: 88px !important;
+  }
+  body.ar-saas-home .nx-foot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px !important;
+  }
+  body.ar-saas-home .floating-wa {
+    width: 48px !important;
+    height: 48px !important;
+    right: 14px !important;
+    bottom: 14px !important;
+    font-size: 23px !important;
+  }
+  body.ar-saas-home #arCartRoot .ar-cart-fab {
+    width: 48px !important;
+    height: 48px !important;
+    left: 14px !important;
+    bottom: 14px !important;
+    font-size: 19px !important;
+  }
+  body.ar-saas-home #order-guide .saas-play-btn {
+    width: 60px;
+    height: 60px;
+  }
+  body.ar-saas-home #order-guide .saas-play-triangle {
+    border-top-width: 10px;
+    border-bottom-width: 10px;
+    border-left-width: 17px;
+  }
+  body.ar-saas-home #order-guide .saas-play-label {
+    bottom: 12px;
+    font-size: 0.76rem;
+    padding: 6px 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.ar-saas-home .nx-steps {
+    grid-template-columns: 1fr !important;
+  }
+  body.ar-saas-home .nx-market-row {
+    grid-template-columns: 1.75rem minmax(0, 1fr) 86px 0.9rem !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  body.ar-saas-home .nx-market-row strong {
+    font-size: 0.94rem !important;
+  }
+  body.ar-saas-home .nx-market-row small {
+    font-size: 0.76rem !important;
+  }
+  body.ar-saas-home .nx-question summary {
+    padding: 15px 16px !important;
+    font-size: 0.92rem !important;
+  }
+  body.ar-saas-home .nx-question p {
+    padding: 0 16px 16px !important;
+  }
+  body.ar-saas-home .byob-summary {
+    padding: 18px !important;
+  }
+}
+
+/* ---------- 18. Live SaaS Animations (5 effects, reduced-motion safe) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* (1) Hero text & elements smooth staggered entrance */
+  @keyframes saasFadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  body.ar-saas-home .hero-review .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  body.ar-saas-home .hero-review .hero-v2-badge {
+    animation: saasFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+  }
+
+  body.ar-saas-home .hero.hero-v2.hero-review h1 {
+    animation: saasFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+
+  body.ar-saas-home .hero.hero-v2.hero-review .lead {
+    animation: saasFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+
+  body.ar-saas-home .hero-review .hero-v2-actions {
+    animation: saasFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both;
+  }
+
+  body.ar-saas-home .hero-review .stage-caption {
+    animation: saasFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
+  }
+
+  body.ar-saas-home .hero-review .hero-fineprint {
+    animation: saasFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
+  }
+
+  /* (2) Hero 3 cards gentle floating movement */
+  @keyframes saasFloatDesktop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  @keyframes saasFloatMobile {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  body.ar-saas-home .hero-review .tile {
+    will-change: transform;
+  }
+
+  body.ar-saas-home .hero-review .tile.canva {
+    animation: saasFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s backwards, saasFloatDesktop 5.8s ease-in-out 0.96s infinite;
+  }
+
+  body.ar-saas-home .hero-review .tile.capcut {
+    animation: saasFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.44s backwards, saasFloatDesktop 6.4s ease-in-out 1.1s infinite;
+  }
+
+  body.ar-saas-home .hero-review .tile.gemini {
+    animation: saasFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.52s backwards, saasFloatDesktop 5.5s ease-in-out 1.3s infinite;
+  }
+
+  body.ar-saas-home .hero-review .tile:hover {
+    animation-play-state: paused !important;
+    transform: translateY(-5px) !important;
+  }
+
+  @media (max-width: 767.98px) {
+    body.ar-saas-home .hero-review .tile.canva {
+      animation: saasFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards, saasFloatMobile 5.6s ease-in-out 0.9s infinite;
+    }
+    body.ar-saas-home .hero-review .tile.capcut {
+      animation: saasFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.38s backwards, saasFloatMobile 6.2s ease-in-out 1.1s infinite;
+    }
+    body.ar-saas-home .hero-review .tile.gemini {
+      animation: saasFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.46s backwards, saasFloatMobile 5.4s ease-in-out 1.3s infinite;
+    }
+  }
+
+  /* (3) Soft moving ambient background glow behind hero */
+  @keyframes saasGlowDrift {
+    0% { transform: translate(-6%, -4%) scale(1); opacity: 0.68; }
+    50% { transform: translate(6%, 5%) scale(1.08); opacity: 0.95; }
+    100% { transform: translate(-2%, 8%) scale(1.02); opacity: 0.78; }
+  }
+
+  @keyframes saasGlowDriftAlt {
+    0% { transform: translate(5%, 4%) scale(1); opacity: 0.55; }
+    50% { transform: translate(-6%, -3%) scale(1.1); opacity: 0.85; }
+    100% { transform: translate(2%, -5%) scale(1.03); opacity: 0.6; }
+  }
+
+  body.ar-saas-home .hero.hero-v2.hero-review::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: -20% auto auto 10% !important;
+    width: min(620px, 75vw) !important;
+    height: min(440px, 55vw) !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, rgba(0, 91, 224, 0.14) 0%, rgba(116, 174, 255, 0.08) 45%, transparent 72%) !important;
+    background-image: radial-gradient(circle, rgba(0, 91, 224, 0.14) 0%, rgba(116, 174, 255, 0.08) 45%, transparent 72%) !important;
+    filter: blur(28px);
+    pointer-events: none;
+    z-index: 0;
+    animation: saasGlowDrift 14s ease-in-out infinite alternate;
+  }
+
+  body.ar-saas-home .hero.hero-v2.hero-review::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: auto 8% -15% auto !important;
+    width: min(560px, 70vw) !important;
+    height: min(380px, 48vw) !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle, rgba(56, 152, 255, 0.13) 0%, rgba(0, 91, 224, 0.05) 50%, transparent 74%) !important;
+    background-image: radial-gradient(circle, rgba(56, 152, 255, 0.13) 0%, rgba(0, 91, 224, 0.05) 50%, transparent 74%) !important;
+    filter: blur(32px);
+    pointer-events: none;
+    z-index: 0;
+    animation: saasGlowDriftAlt 18s ease-in-out infinite alternate;
+  }
+
+  /* (4) Subtle shine sweep on primary CTA buttons */
+  @keyframes saasBtnShine {
+    0%, 72% { transform: translateX(-130%) skewX(-22deg); opacity: 0; }
+    78% { opacity: 0.7; }
+    92% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+    100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+  }
+
+  body.ar-saas-home .hero-review .hero-v2-actions .btn-gradient,
+  body.ar-saas-home .nx-contact-actions .nx-button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  body.ar-saas-home .hero-review .hero-v2-actions .btn-gradient::after,
+  body.ar-saas-home .nx-contact-actions .nx-button::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 44%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+    pointer-events: none;
+    transform: translateX(-130%) skewX(-22deg);
+    animation: saasBtnShine 4.6s ease-in-out infinite;
+  }
+
+  body.ar-saas-home .nx-contact-actions .nx-button::after {
+    animation-delay: 2.1s;
+  }
+
+  /* (5) Smooth scroll reveal (only hides when saas-home.js is active) */
+  body.ar-saas-home.saas-reveal-on .saas-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--saas-delay, 0ms),
+      transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--saas-delay, 0ms);
+  }
+
+  body.ar-saas-home.saas-reveal-on .saas-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  body.ar-saas-home.saas-reveal-on .saas-reveal:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- 20. Final Hero: Desktop Clean Orbit Ring + Mobile Edge-to-Edge Marquee ---------- */
+body.ar-saas-home .hero.ar-orbit-hero {
+  padding: clamp(36px, 4.5vw, 56px) 0 clamp(36px, 4vw, 52px) !important;
+  min-height: calc(100vh - 102px);
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+body.ar-saas-home .ar-orbit-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px !important;
+  width: 100%;
+  min-height: 500px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.ar-saas-home .ar-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.ar-saas-home .ar-o-ring {
+  fill: none;
+  stroke: rgba(0, 91, 224, 0.11);
+  stroke-width: 1.4;
+}
+
+body.ar-saas-home .ar-o-arc {
+  fill: none;
+  stroke: #005be0;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.68;
+}
+
+body.ar-saas-home .ar-orbit-core {
+  position: relative;
+  z-index: 3;
+  max-width: 580px;
+  width: 100%;
+  padding: 18px 20px;
+  text-align: center;
+}
+
+body.ar-saas-home .ar-orbit-hero .hero-v2-actions {
+  margin-bottom: 0 !important;
+}
+
+/* 8 Real Clickable Floating Tool Logos */
+body.ar-saas-home .ar-orbit-node {
+  position: absolute;
+  z-index: 4;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #dce7f7;
+  box-shadow: 0 12px 28px rgba(0, 12, 80, 0.08), 0 2px 6px rgba(0, 12, 80, 0.04);
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+body.ar-saas-home .ar-orbit-node img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+
+body.ar-saas-home .ar-orbit-node.sq img {
+  border-radius: 12px;
+}
+
+body.ar-saas-home .ar-orbit-node:hover {
+  transform: scale(1.12) translateY(-2px) !important;
+  border-color: #005be0;
+  box-shadow: 0 16px 34px rgba(0, 91, 224, 0.16), 0 0 0 4px rgba(0, 91, 224, 0.08);
+  animation-play-state: paused !important;
+  z-index: 6;
+}
+
+body.ar-saas-home .ar-orbit-node.n1 { left: 17%; top: 11%; }
+body.ar-saas-home .ar-orbit-node.n2 { left: 8%; top: 41%; }
+body.ar-saas-home .ar-orbit-node.n3 { left: 14%; top: 70%; }
+body.ar-saas-home .ar-orbit-node.n4 { left: 24%; top: 80%; width: 52px; height: 52px; }
+body.ar-saas-home .ar-orbit-node.n5 { right: 17%; top: 11%; }
+body.ar-saas-home .ar-orbit-node.n6 { right: 8%; top: 41%; }
+body.ar-saas-home .ar-orbit-node.n7 { right: 14%; top: 70%; }
+body.ar-saas-home .ar-orbit-node.n8 { right: 24%; top: 80%; width: 52px; height: 52px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arOrbitFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -7px; }
+  }
+  body.ar-saas-home .ar-orbit-node.n1 { animation: arOrbitFloat 5.6s ease-in-out 0s infinite; }
+  body.ar-saas-home .ar-orbit-node.n2 { animation: arOrbitFloat 6.2s ease-in-out -1.1s infinite; }
+  body.ar-saas-home .ar-orbit-node.n3 { animation: arOrbitFloat 5.4s ease-in-out -2.2s infinite; }
+  body.ar-saas-home .ar-orbit-node.n4 { animation: arOrbitFloat 6.5s ease-in-out -3.1s infinite; }
+  body.ar-saas-home .ar-orbit-node.n5 { animation: arOrbitFloat 5.9s ease-in-out -0.7s infinite; }
+  body.ar-saas-home .ar-orbit-node.n6 { animation: arOrbitFloat 6.3s ease-in-out -1.9s infinite; }
+  body.ar-saas-home .ar-orbit-node.n7 { animation: arOrbitFloat 5.5s ease-in-out -2.8s infinite; }
+  body.ar-saas-home .ar-orbit-node.n8 { animation: arOrbitFloat 6.1s ease-in-out -1.4s infinite; }
+}
+
+/* Desktop hides mobile marquee; fineprint sits centered underneath */
+body.ar-saas-home .ar-mob-marquee {
+  display: none;
+}
+
+body.ar-saas-home .ar-orbit-fineprint {
+  position: relative;
+  z-index: 2;
+  max-width: 660px !important;
+  margin: 18px auto 0 !important;
+}
+
+/* Tablet scaling for side orbit nodes */
+@media (max-width: 1120px) and (min-width: 768px) {
+  body.ar-saas-home .ar-orbit-node { width: 52px; height: 52px; }
+  body.ar-saas-home .ar-orbit-node.n4,
+  body.ar-saas-home .ar-orbit-node.n8 { width: 44px; height: 44px; }
+  body.ar-saas-home .ar-orbit-node.n1 { left: 10%; }
+  body.ar-saas-home .ar-orbit-node.n2 { left: 3%; }
+  body.ar-saas-home .ar-orbit-node.n3 { left: 8%; }
+  body.ar-saas-home .ar-orbit-node.n4 { left: 18%; }
+  body.ar-saas-home .ar-orbit-node.n5 { right: 10%; }
+  body.ar-saas-home .ar-orbit-node.n6 { right: 3%; }
+  body.ar-saas-home .ar-orbit-node.n7 { right: 8%; }
+  body.ar-saas-home .ar-orbit-node.n8 { right: 18%; }
+}
+
+/* Mobile (<=767.98px): Original Mobile Option 2 — Open Edge-to-Edge Dual-Row Moving Marquee */
+@media (max-width: 767.98px) {
+  body.ar-saas-home .hero.ar-orbit-hero {
+    min-height: 0;
+    padding: 22px 0 60px !important;
+    display: block !important;
+  }
+
+  body.ar-saas-home .ar-orbit-stage {
+    min-height: 0;
+    padding: 0 18px;
+  }
+
+  body.ar-saas-home .ar-orbit-svg,
+  body.ar-saas-home .ar-orbit-node {
+    display: none !important;
+  }
+
+  body.ar-saas-home .ar-orbit-core {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  body.ar-saas-home .ar-orbit-hero .hero-v2-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  body.ar-saas-home .ar-orbit-hero .hero-v2-actions .btn {
+    min-width: 210px !important;
+  }
+
+  body.ar-saas-home .ar-mob-marquee {
+    display: block;
+    position: relative;
+    z-index: 2;
+    margin: 18px 0 14px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body.ar-saas-home .ar-mm-band {
+    padding: 12px 0;
+    background: rgba(237, 245, 255, 0.70);
+    border-top: 1px solid #d7e7fc;
+    border-bottom: 1px solid #d7e7fc;
+  }
+
+  body.ar-saas-home .ar-mm-band.second {
+    background: transparent;
+    border: 0;
+    padding: 10px 0 2px;
+  }
+
+  body.ar-saas-home .ar-mm-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: #506180;
+    margin: 0 0 12px;
+    text-align: center;
+  }
+
+  body.ar-saas-home .ar-mm-viewport {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  body.ar-saas-home .ar-mm-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    padding: 3px 0;
+    will-change: transform;
+  }
+
+  body.ar-saas-home .ar-mm-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px 6px 6px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #dce7f7;
+    box-shadow: 0 5px 14px rgba(0, 12, 80, 0.08);
+    text-decoration: none;
+    flex: 0 0 auto;
+  }
+
+  body.ar-saas-home .ar-mm-pill img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: contain;
+    display: block;
+    background: #ffffff;
+  }
+
+  body.ar-saas-home .ar-mm-pill.sq img {
+    border-radius: 8px;
+  }
+
+  body.ar-saas-home .ar-mm-pill span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #000c50;
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes arMarqueeLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes arMarqueeRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    body.ar-saas-home .ar-mm-track.r1 {
+      animation: arMarqueeLeft 22s linear infinite;
+    }
+    body.ar-saas-home .ar-mm-track.r2 {
+      animation: arMarqueeRight 25s linear infinite;
+    }
+    body.ar-saas-home .ar-mob-marquee:hover .ar-mm-track,
+    body.ar-saas-home .ar-mob-marquee:active .ar-mm-track {
+      animation-play-state: paused;
+    }
+  }
+
+  body.ar-saas-home .ar-orbit-fineprint {
+    max-width: calc(100% - 36px) !important;
+    margin: 0 auto !important;
+    font-size: 11.5px !important;
+    padding: 11px 14px !important;
+  }
+}
+
+body.ar-saas-home .hero.ar-orbit-hero .hero-v2-badge {
+  border-radius: 999px !important;
+  padding: 6px 15px !important;
+}
