@@ -91,37 +91,3 @@ footer a:hover {color:#a8d5ff}
 .byob-price,.byob-toggle {color:var(--ar-action)}
 .byob-toggle {border-color:var(--ar-line);box-shadow:0 6px 16px rgba(0,91,224,.10)}
 .byob-toggle:hover {background-color:var(--ar-tint);border-color:var(--ar-action)}
-
-
-/* AR SERVICES shared SaaS finish — consistent across all inner pages. */
-:root{--ar-action:#005be0;--ar-action-hover:#0047b8;--ar-navy:#000c50;--ar-paper:#f4f8ff;--ar-line:#d7e7fc}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
-.glass-header{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(0,12,80,.09)!important;box-shadow:0 6px 24px rgba(0,12,80,.045)}
-.glass-header .nav-link{font-weight:600;font-size:.91rem;transition:color .18s ease,background .18s ease}
-.glass-header .nav-link.active{font-weight:700}
-.page-hero{padding:clamp(58px,8vw,94px) 0 42px!important}
-.page-hero h1{font-size:clamp(2.1rem,5vw,3.65rem);font-weight:700;letter-spacing:-.055em;line-height:1.08}
-.page-hero .lead{line-height:1.7;max-width:720px}
-.glass-card,.product-purchase-card,.product-details,.product-payments{border:1px solid var(--ar-line);border-radius:20px;box-shadow:0 12px 34px rgba(0,12,80,.055)}
-.glass-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.glass-card:hover{transform:translateY(-3px);border-color:#b4c8e3;box-shadow:0 16px 38px rgba(0,12,80,.085)}
-.btn-gradient,.product-buy-now,.ar-add-cart-btn{font-weight:700;letter-spacing:.005em}
-.btn-gradient,.btn-outline-glass,.product-buy-now,.ar-add-cart-btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
-.btn-gradient:hover,.product-buy-now:hover,.ar-add-cart-btn:hover{transform:translateY(-1px)}
-.accordion-item{border:1px solid var(--ar-line)!important;border-radius:14px!important;overflow:hidden;margin-bottom:10px}
-.accordion-button{font-weight:600;line-height:1.45}
-.product-purchase-card{background:rgba(255,255,255,.96)}
-.product-purchase-card .product-plan-option{border-radius:12px!important;min-height:48px}
-footer{border-top:1px solid rgba(255,255,255,.08)}
-:focus-visible{outline:3px solid rgba(0,91,224,.42);outline-offset:3px}
-@media(max-width:767.98px){
- .page-hero{padding:48px 0 30px!important}
- .glass-card,.product-purchase-card,.product-details,.product-payments{border-radius:16px}
- .glass-header .navbar-collapse{padding:10px 4px 14px}
- .glass-header .nav-item{margin-left:0!important}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-}
