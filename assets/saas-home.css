@@ -2270,3 +2270,55 @@ body.ar-saas-home .hero.ar-orbit-hero .hero-v2-badge {
   border-radius: 999px !important;
   padding: 6px 15px !important;
 }
+
+/* ---------- 21. Orbit Ring Moving Light Trails (Option #1) ---------- */
+body.ar-saas-home .ar-o-trail {
+  fill: none;
+  stroke: #005be0;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 4px rgba(0, 91, 224, 0.45));
+}
+
+body.ar-saas-home .ar-o-trail.t-in {
+  stroke-dasharray: 14 86;
+}
+
+body.ar-saas-home .ar-o-trail.t-mid {
+  stroke-dasharray: 12 88;
+}
+
+body.ar-saas-home .ar-o-trail.t-mid2 {
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 50;
+  opacity: 0.65;
+}
+
+body.ar-saas-home .ar-o-trail.t-out {
+  stroke-dasharray: 9 91;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arTrailCW {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes arTrailCCW {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: 100; }
+  }
+  body.ar-saas-home .ar-o-trail.t-in {
+    animation: arTrailCW 8s linear infinite;
+  }
+  body.ar-saas-home .ar-o-trail.t-mid {
+    animation: arTrailCCW 11s linear infinite;
+  }
+  body.ar-saas-home .ar-o-trail.t-mid2 {
+    animation: arTrailCCW 11s linear -5.5s infinite;
+  }
+  body.ar-saas-home .ar-o-trail.t-out {
+    animation: arTrailCW 15s linear infinite;
+  }
+}
