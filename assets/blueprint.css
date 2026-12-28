@@ -1,0 +1,40 @@
+/* AR SERVICES — Blueprint upgrade overlay (28 Dec 2026)
+   SaaS-clean polish on existing site. Brand: #2f3a8c / #5563b8, WhatsApp green.
+   Mobile-first, light animation, does not replace existing CSS/logic. */
+:root{--bp-primary:#2f3a8c;--bp-secondary:#5563b8;--bp-ink:#0f172a;--bp-muted:#64748b;--bp-tint:#f7f8fc;--bp-line:#e2e8f0;--bp-wa:#16a34a;--bp-radius:18px}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+section{scroll-margin-top:84px}
+.section-title,.nx-section h2{letter-spacing:-.02em}
+.glass-card,.product-card,.tool-card,.nx-card{border-radius:var(--bp-radius)!important}
+.product-card,.tool-card{transition:transform .25s ease,box-shadow .25s ease}
+@media(hover:hover){.product-card:hover,.tool-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(47,58,140,.14)}}
+.btn-gradient,.btn-primary{background:linear-gradient(135deg,var(--bp-primary),var(--bp-secondary))!important;border:0!important}
+a[href*="wa.me"].btn,.floating-wa{background:var(--bp-wa)!important}
+.bp-eyebrow{display:inline-block;padding:.3rem .8rem;border-radius:999px;background:rgba(47,58,140,.08);color:var(--bp-primary);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.bp-section{padding:64px 0}
+.bp-section.alt{background:var(--bp-tint)}
+.bp-head{text-align:center;max-width:720px;margin:0 auto 36px}
+.bp-head h2{font-weight:800;color:var(--bp-ink);margin:14px 0 10px}
+.bp-head p{color:var(--bp-muted);margin:0}
+.bp-grid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:768px){.bp-grid{grid-template-columns:repeat(3,1fr)}}
+.bp-card{background:#fff;border:1px solid var(--bp-line);border-radius:var(--bp-radius);padding:26px;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.bp-card h3{font-size:1.08rem;font-weight:700;color:var(--bp-ink)}
+.bp-card p{color:var(--bp-muted);margin:0}
+.bp-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--bp-primary),var(--bp-secondary));color:#fff;font-weight:800;font-size:1.4rem;margin:0 auto 16px}
+.bp-proof-slot{border:2px dashed var(--bp-line);border-radius:var(--bp-radius);background:#fff;min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--bp-muted);padding:24px}
+.bp-before-pay{border:1px solid var(--bp-line);border-left:5px solid var(--bp-primary);background:var(--bp-tint);border-radius:14px;padding:18px 20px;margin:22px 0}
+.bp-before-pay h3{font-size:1rem;font-weight:800;color:var(--bp-ink);margin-bottom:8px}
+.bp-before-pay p,.bp-before-pay li{color:#334155}
+.bp-before-pay ul{margin:0;padding-left:1.1rem}
+.bp-access{display:grid;gap:12px;margin:16px 0}
+@media(min-width:768px){.bp-access{grid-template-columns:repeat(3,1fr)}}
+.bp-access div{background:#fff;border:1px solid var(--bp-line);border-radius:14px;padding:16px}
+.bp-access strong{color:var(--bp-primary)}
+.bp-access p{color:var(--bp-muted);font-size:.92rem;margin:6px 0 0}
+.bp-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.bp-reveal.bp-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.bp-reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+img{max-width:100%}
+@media(max-width:575px){.bp-section{padding:44px 0}.bp-head h2{font-size:1.55rem}}

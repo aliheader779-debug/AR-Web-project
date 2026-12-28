@@ -1,29 +1,29 @@
 /* Pages deploy retry (2026-11-06): re-trigger GitHub Pages build — run #406 failed on GitHub side (duplicate github-pages artifact). No functional change. */
 
 const PRODUCTS = [
- {slug:'capcut',deviceAccess:'2 devices access',logo:'https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000',name:'CapCut Pro',category:'Video & Editing',icon:'fa-video',price:'Rs. 399',description:'A powerful video editing tool for creating professional-looking videos quickly and easily.',plans:[
+ {slug:'capcut',deviceAccess:'2 devices access',logo:'assets/images/capcut.png',name:'CapCut Pro',category:'Video & Editing',icon:'fa-video',price:'Rs. 399',description:'A powerful video editing tool for creating professional-looking videos quickly and easily.',plans:[
   {name:'1 Month',price:'Rs. 399',details:'Choose device access'}
  ],features:['Advanced video editing','Premium effects and filters','Pro transitions','Creative templates','Cloud storage','Text, audio and visual editing'],detailedDescription:'CapCut Pro gives creators access to advanced video editing features for making social media videos, reels, YouTube content, promotional videos, and more. It is designed for beginners and regular content creators who want more editing options without a complicated workflow.',benefits:['Create polished videos faster','Make content for social media and YouTube','Use advanced editing tools and effects','Improve the overall look of your videos'],bestFor:'Content creators, students, social media users, and video editors',stock:'Available'},
- {slug:'gemini',accessLabel:'Access Method',accessDetails:'Invite or redeem link, depending on plan',logo:'https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000',name:'Gemini',category:'AI Tools',icon:'fa-robot',price:'Rs. 250',description:'Google AI Pro access through an invite or a redeem link, depending on the selected plan.',plans:[{name:'1 Month',price:'Rs. 250',outOfStock:true,details:'Invite Plan'},{name:'2 Months',price:'Rs. 400',outOfStock:true,details:'Invite Plan'},{name:'6 Months',price:'Rs. 650',outOfStock:true,details:'Redeem Link • Full Account'}],features:['Gemini app with advanced AI access','Gemini in Gmail, Docs, Vids, and more','Google AI Studio','Google Flow','Google Antigravity with higher limits','Google Colab','Google storage as included with the invite plan','AI credits for supported products'],detailedDescription:'Google AI Pro brings expanded access to Google AI products and features, including the Gemini app, Gemini in Gmail and Docs, Google AI Studio, Flow, Antigravity, and Google Colab. Two access types are available. The 1 Month and 2 Months plans are invite plans \u2014 AR SERVICES sends an invite to your own Google account. The 6 Months plan is a full account delivered through an easy redeem link, with no credit card required. It includes Gemini 3.1 Pro, 3.5 Flash and 3.6 Flash, Gemini Omni 1.1 Flash, Google Antigravity, Nano Banana 2, 400 GB storage across Google Drive, Photos and Gmail, and 250 Google Flow points. You can invite up to 5 member accounts, and the redeem link must be used within 6 hours of delivery.',benefits:['Expanded access to Gemini and Google AI features','Use Gemini across supported Google apps','Access creative and development tools such as Flow, AI Studio, Antigravity, and Colab','Receive the storage and AI credits provided by the invite plan'],bestFor:'Students, researchers, creators, developers, and users who work across Google services',stock:'Out of Stock'},
- {slug:'canva',accessLabel:'Access Method',accessDetails:'Team Invite',logo:'https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000',name:'Canva Edu',category:'Design & Creative',icon:'fa-palette',price:'Rs. 149',description:'Canva Education combines Canva\'s visual design tools with education-focused features for teaching, learning, and classroom content.',plans:[{name:'1 Month',price:'Rs. 149',details:'Canva Education team invite'},{name:'3 Months',price:'Rs. 250',details:'Canva Education team invite'}],features:['Most Canva premium features included','Premium photos, graphics, and videos','Background Remover','Magic Write','Magic Resize','Education templates','LMS integrations','Assignments and classwork tools','AI-powered teaching tools'],detailedDescription:'Canva Education provides premium creative features together with tools designed for educators and students, including education templates, LMS integrations, shared work and assignments, and AI-powered teaching tools.',benefits:['Use premium creative features included with Canva Education','Create lessons and learning materials with education templates','Share work and manage assignments in education-focused workflows','Use Canva AI tools for supported teaching and classroom tasks'],bestFor:'K-12 educators, students, schools, and education-focused creators',stock:'Available'},
+ {slug:'gemini',accessLabel:'Access Method',accessDetails:'Invite Plan',logo:'assets/images/gemini.png',name:'Gemini',category:'AI Tools',icon:'fa-robot',price:'Rs. 250',description:'Google AI Pro access on an invite plan \u2014 Gemini and a wider set of Google AI, creative, and productivity features. This is an invite plan, not the full 5-member family plan.',plans:[{name:'1 Month',price:'Rs. 250',details:'Invite Plan'},{name:'2 Months',price:'Rs. 400',details:'Invite Plan'},{name:'6 Months',price:'Rs. 650',details:'Redeem Link • Full Account'}],features:['Gemini app with advanced AI access','Gemini in Gmail, Docs, Vids, and more','Google AI Studio','Google Flow','Google Antigravity with higher limits','Google Colab','Google storage as included with the invite plan','AI credits for supported products'],detailedDescription:'Google AI Pro brings expanded access to Google AI products and features, including the Gemini app, Gemini in Gmail and Docs, Google AI Studio, Flow, Antigravity, and Google Colab. Two access types are available. The 1 Month and 2 Months plans are invite plans \u2014 AR SERVICES sends an invite to your own Google account. The 6 Months plan is a full account delivered through an easy redeem link, with no credit card required. It includes Gemini 3.1 Pro, 3.5 Flash and 3.6 Flash, Gemini Omni 1.1 Flash, Google Antigravity, Nano Banana 2, 400 GB storage across Google Drive, Photos and Gmail, and 250 Google Flow points. You can invite up to 5 member accounts, and the redeem link must be used within 6 hours of delivery.',benefits:['Expanded access to Gemini and Google AI features','Use Gemini across supported Google apps','Access creative and development tools such as Flow, AI Studio, Antigravity, and Colab','Receive the storage and AI credits provided by the invite plan'],bestFor:'Students, researchers, creators, developers, and users who work across Google services',stock:'Out of Stock'},
+ {slug:'canva',accessLabel:'Access Method',accessDetails:'Team Invite',logo:'assets/images/canva.png',name:'Canva Edu',category:'Design & Creative',icon:'fa-palette',price:'Rs. 149',description:'Canva Education combines Canva\'s visual design tools with education-focused features for teaching, learning, and classroom content.',plans:[{name:'1 Month',price:'Rs. 149',details:'Canva Education team invite'},{name:'3 Months',price:'Rs. 250',details:'Canva Education team invite'}],features:['Most Canva premium features included','Premium photos, graphics, and videos','Background Remover','Magic Write','Magic Resize','Education templates','LMS integrations','Assignments and classwork tools','AI-powered teaching tools'],detailedDescription:'Canva Education provides premium creative features together with tools designed for educators and students, including education templates, LMS integrations, shared work and assignments, and AI-powered teaching tools.',benefits:['Use premium creative features included with Canva Education','Create lessons and learning materials with education templates','Share work and manage assignments in education-focused workflows','Use Canva AI tools for supported teaching and classroom tasks'],bestFor:'K-12 educators, students, schools, and education-focused creators',stock:'Available'},
  {slug:'surfshark',accessLabel:'Access Method',accessDetails:'Full Account Access • Login verification code • 1 Device',logo:'assets/images/logo-surfshark.webp',name:'Surfshark VPN',category:'VPN & Security',icon:'fa-shield-halved',price:'Rs. 300',description:'Surfshark VPN full account access with login verification support for a single device.',plans:[
   {name:'1 Month',price:'Rs. 300',details:'Full account access • 1 device'},
   {name:'2 Months',price:'Rs. 499',details:'Full account access • 1 device • Discount price'}
  ],features:['Full account access','Login with provided credentials','Device login verification code','1 device access','1-month plan','2-month discounted plan'],detailedDescription:'Surfshark VPN access is provided through a full account login. After payment, customers receive the required login details and can complete device login using the required verification code. The available plans provide single-device access for 1 or 2 months.',benefits:['Full account access','Single-device access','Login verification support','Choose 1-month or 2-month access','Discounted 2-month option'],bestFor:'Users who want VPN access with full account login',stock:'In Stock (4)'},
- {slug:'netflix',accessLabel:'Access Method',accessDetails:'Screen Access • 1 Device / 1 Screen • 25-Day Warranty',logo:'https://drive.google.com/thumbnail?id=1R17XYrlzWDF91kORrA4Iw1clUfGgTsVV&sz=w1000',name:'Netflix',category:'Entertainment',icon:'fa-film',price:'Rs. 350',description:'Netflix screen access with single-device access and a 25-day warranty.',plans:[
+ {slug:'netflix',accessLabel:'Access Method',accessDetails:'Screen Access • 1 Device / 1 Screen • 25-Day Warranty',logo:'assets/images/netflix.png',name:'Netflix',category:'Entertainment',icon:'fa-film',price:'Rs. 350',description:'Netflix screen access with single-device access and a 25-day warranty.',plans:[
   {name:'1 Month',price:'Rs. 350',details:'Screen access • 1 device / 1 screen • 25-day warranty'}
  ],features:['Screen access','1 device / 1 screen','25-day warranty','Movies and TV shows','Original content','Supported high-quality video'],detailedDescription:'Netflix access is provided as screen access for a single device or screen. The offer includes a 25-day warranty from AR SERVICES and is intended for customers who want straightforward access to Netflix entertainment.',benefits:['Netflix entertainment access','Single-device / single-screen access','25-day warranty','Simple activation and support'],bestFor:'Movie lovers, TV-series fans, and regular Netflix viewers',stock:'In Stock (2)'},
- {slug:'office365',accessLabel:'Access Method',accessDetails:'Organization account • Windows, macOS, Android & iOS • Limited features',logo:'https://drive.google.com/thumbnail?id=1seMGx02uJScl3dq7RzIhNSTNi9BTPvjh&sz=w1000',name:'MS Office 365 Plus',category:'Productivity',icon:'fa-file-word',price:'Rs. 1000',description:'12-month Microsoft Office 365 organization account with essential Office apps across major devices.',plans:[
+ {slug:'office365',accessLabel:'Access Method',accessDetails:'Organization account • Windows, macOS, Android & iOS • Limited features',logo:'assets/images/office365.png',name:'MS Office 365 Plus',category:'Productivity',icon:'fa-file-word',price:'Rs. 1000',description:'12-month Microsoft Office 365 organization account with essential Office apps across major devices.',plans:[
   {name:'12 Months',price:'Rs. 1000',details:'Annual access'}
  ],features:['12-month organization account','Word','Excel','PowerPoint','OneNote','Forms','Windows, macOS, Android & iOS','Limited organization-account features','30-day full warranty','OneDrive storage is complementary','Copilot Premium is not included'],detailedDescription:'This is an organization account that provides access to Microsoft Word, Excel, PowerPoint, OneNote, and Forms. The vendor states that the account has limited features and can be used on Windows, macOS, Android, and iOS. Login credentials are provided after payment.',benefits:['Essential Office apps for study and work','Create documents, spreadsheets, and presentations','Use the account across supported device platforms','Login credentials provided after payment'],bestFor:'Students, teachers, professionals, office users, and everyday productivity work',stock:'In Stock (20)'},
- {slug:'adobe-express',logo:'https://drive.google.com/thumbnail?id=1ucXCM65kcLvTXh6taiVdgPjXSPoiNZBG&sz=w1000',name:'Adobe Express Premium',category:'Design & Creative',icon:'fa-wand-magic-sparkles',price:'Rs. 750',description:'A simple creative platform for making graphics, social media content, videos, and visual designs.',plans:[
+ {slug:'adobe-express',logo:'assets/images/adobe-express.png',name:'Adobe Express Premium',category:'Design & Creative',icon:'fa-wand-magic-sparkles',price:'Rs. 750',description:'A simple creative platform for making graphics, social media content, videos, and visual designs.',plans:[
   {name:'12 Months',price:'Rs. 750',details:'Annual access'}
  ],features:['Premium creative tools','Ready-made templates','Graphic design','Social media content creation','Video creation','Image editing'],detailedDescription:'Adobe Express helps users create attractive visual content without requiring advanced design skills. It can be used for social media posts, promotional graphics, videos, presentations, and other creative projects.',benefits:['Create visual content quickly','Design without advanced skills','Make social media graphics and videos','Speed up everyday creative projects'],bestFor:'Creators, marketers, students, small businesses, and social media users',stock:'In Stock (7)'},
  {slug:'ilovepdf',accessLabel:'Access Method',accessDetails:'Premium access',logo:'https://congressus-bilboard.s3-eu-west-1.amazonaws.com/files/61a9b343a72b44a4a51937f27e713efb.png',name:'iLovePDF Premium',category:'Productivity',icon:'fa-file-pdf',price:'Rs. 600',description:'iLovePDF Premium unlocks the full PDF toolkit for converting, editing, signing, organizing, and processing documents.',plans:[{name:'12 Months',price:'Rs. 600',details:'Premium access'}],features:['Full access to all iLovePDF tools','Unlimited document processing','Web, Mobile, and Desktop access','Digital Signatures','Workflows','Ad-free experience','Priority customer support','Regional file processing','2,000 AI credits'],detailedDescription:'iLovePDF Premium is designed for advanced document work across web, mobile, and desktop. Premium includes the full PDF toolkit, unlimited document processing, digital signatures, workflows, an ad-free experience, priority support, regional file processing, and AI credits.',benefits:['Use the full set of Premium PDF tools','Process documents with unlimited Premium access','Work across Web, Mobile, and Desktop','Use digital signatures and workflows','Work without ads and receive priority support','Use the AI credits included with Premium'],bestFor:'Students, office teams, businesses, and frequent PDF users',stock:'In Stock (10)'},
- {slug:'quillbot',accessLabel:'Access Method',accessDetails:'Coupon code • Redeem on your own account • New account required',logo:'https://drive.google.com/thumbnail?id=1IB4rTPpONfJujOtUZDA7mUekgs4Pt1L6&sz=w1000',name:'QuillBot',category:'Education',icon:'fa-pen-nib',price:'Rs. 1200',description:'A QuillBot Premium coupon code for upgrading an eligible new account.',plans:[
+ {slug:'quillbot',accessLabel:'Access Method',accessDetails:'Coupon code • Redeem on your own account • New account required',logo:'assets/images/quillbot.png',name:'QuillBot',category:'Education',icon:'fa-pen-nib',price:'Rs. 1200',description:'A QuillBot Premium coupon code for upgrading an eligible new account.',plans:[
   {name:'1 Month',price:'Rs. 1200',details:'Monthly access'}
  ],features:['Premium coupon code','Own account redemption','New account required','Account must not have had Premium before','12-hour coupon-code hold time','25-day subscription warranty'],detailedDescription:'QuillBot Premium helps improve, rewrite, summarize, and refine written content. This offer is provided as a coupon code that the customer redeems on their own QuillBot account. The vendor states that the account must be new and must not have had Premium before.',benefits:['Improve writing clarity','Rewrite and refine text','Summarize content','Use Premium features on your own eligible account'],bestFor:'Students, writers, bloggers, professionals, and content creators',stock:'In Stock (1)'},
- {slug:'duolingo',accessLabel:'Access Method',accessDetails:'Own account activation • Redeem link • No card required',logo:'https://drive.google.com/thumbnail?id=1prhyndVHF3tkB2Qdffyuc8Sg5GtkmSbS&sz=w1000',name:'Super Duolingo',category:'Education',icon:'fa-language',price:'Rs. 700',description:'12-month Super Duolingo access activated on your own account through a redeem link.',plans:[
+ {slug:'duolingo',accessLabel:'Access Method',accessDetails:'Own account activation • Redeem link • No card required',logo:'assets/images/duolingo.png',name:'Super Duolingo',category:'Education',icon:'fa-language',price:'Rs. 700',description:'12-month Super Duolingo access activated on your own account through a redeem link.',plans:[
   {name:'12 Months',price:'Rs. 700',details:'Annual access'}
  ],features:['12-month Super Duolingo','Own account activation','Redeem-link delivery','No card required','2-hour hold time','No warranty after activation'],detailedDescription:'Super Duolingo provides a premium language-learning experience with interactive lessons, vocabulary practice, grammar exercises, listening and reading activities, and progress tracking. This offer is redeemed on the customer\'s own account and does not require a card.',benefits:['Interactive language-learning experience','Practice vocabulary and grammar','Build a regular learning routine','Activate on your own account'],bestFor:'Students, travelers, beginners, and language learners',stock:'In Stock (4)'},
  {slug:'youtube-premium',accessLabel:'Access Method',accessDetails:'Own account activation • Trial-eligible account required • Supported devices',logo:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/YouTube_Premium_logo_2024.svg/3840px-YouTube_Premium_logo_2024.svg.png',name:'YouTube Premium',category:'Entertainment',icon:'fa-youtube',price:'Rs. 1500',description:'A premium YouTube plan activated on your own eligible account for an enhanced viewing and listening experience.',plans:[
@@ -34,7 +34,7 @@ const PRODUCTS = [
 const PRODUCT_SECTIONS={};
 Object.assign(PRODUCT_SECTIONS,{
 capcut:{steps:["Select the 1 Month plan","Choose 1 Device or 2 Devices","Confirm your selected plan and device option on WhatsApp","Receive the confirmed CapCut access"]},
-gemini:{steps:["Select the 1- or 2-month invite plan, or a 6-month redeem-link plan","Check the activation method included with your plan","Continue the order through WhatsApp with the required Google account details","Receive the confirmed invite or redemption instructions"]},
+gemini:{steps:["Select the 1 Month or 2 Months Gemini invite plan","Choose the invite plan","Continue the order through WhatsApp with the required Google account details","Receive the confirmed invite setup"]},
 canva:{steps:["Select the Canva Education duration","Provide the account details needed for the team invitation","Continue the order through WhatsApp","Accept the Canva Education team invitation and start using it"]},
 surfshark:{steps:["Choose 1 Month or 2 Months","Continue the order through WhatsApp","Receive the full-account login details","Complete the verification step and sign in on your selected device"]},
 netflix:{steps:["Select the 1 Month screen-access offer","Continue the order through WhatsApp","Receive the confirmed screen-access details","Start using Netflix on the included screen"]},
@@ -70,7 +70,7 @@ Object.assign(PRODUCT_SECTIONS,{
 });
 Object.assign(PRODUCT_SECTIONS,{
  capcut:{included:["Selected CapCut 1 Month plan","Confirmed device access for the chosen plan","Access details after order confirmation","AR SERVICES support"],steps:["Select the 1 Month plan","Select 1 Device or 2 Devices access","Confirm the order on WhatsApp","Receive the confirmed access"] ,faq:[["Which CapCut plan has device choices?","The 1 Month plan has the 1 Device and 2 Devices choices shown on the page."],["What happens after I order?","Your selected plan and device option are confirmed through WhatsApp before access is delivered."]]},
- gemini:{included:["1- or 2-month invite plan, or a 6-month redeem-link plan","Invite for 1 or 2 months; redeem link for 6 months","Activation instructions for your selected plan","AR SERVICES support"],steps:["Select the 1-, 2-, or 6-month plan","Check the activation method included with your plan","Send the required order details on WhatsApp","Receive the confirmed Google account access"],faq:[["What access options are available?","The 1- and 2-month plans use an invite. The 6-month plan uses a redeem link."],["What is the membership duration?","The listing includes 1 month, 2 months and 6 months."]]},
+ gemini:{included:["1 Month or 2 Months Gemini invite plan","Invite plan","Google account invite as confirmed with the order","AR SERVICES support"],steps:["Select the 1 Month or 2 Months plan","Choose the invite plan","Send the required order details on WhatsApp","Receive the confirmed Google account access"],faq:[["What access options are available?","The offer is supplied as an invite plan only. This is not the full 5-member family plan."],["What is the membership duration?","The current AR SERVICES listing is for 1 Month or 2 Months."]]},
  canva:{included:["Selected Canva Education duration","Canva Education team invitation","Access through the AR SERVICES education team","Team-based access rather than a standalone single-member invite"],steps:["Select the duration","Provide the account details needed for the invitation","Confirm the order through WhatsApp","Accept the Canva Education team invitation"],faq:[["Is this a single-user invite?","No. The current offer is a Canva Education team invitation."],["Can I request a standalone single-member invite?","No. The current delivery method is team-based."],["Who is Canva Education designed for?","Canva describes Education for K-12 educators, students, schools, and qualified institutions, subject to its eligibility rules."]]},
  surfshark:{included:["Selected 1-month or 2-month duration","Full account credentials","Login verification support","1-device access"],steps:["Choose the duration","Place the order through WhatsApp","Receive the account credentials","Complete login verification on the selected device"],faq:[["Is this a shared screen product?","No. The offer is described as full account access for one device."],["What changes between the plans?","The duration changes: 1 Month or 2 Months, with the 2-month option shown at a discounted price."],["Do I receive login details?","Yes. The supplied access uses account credentials and the required verification step."]]}
 });
@@ -78,7 +78,7 @@ Object.assign(PRODUCT_SECTIONS,{
 
 const PRODUCT_INFO={
  capcut:{delivery:'Delivered on WhatsApp after payment confirmation',warranty:'25-day replacement warranty'},
- gemini:{delivery:'Activation instructions on WhatsApp after payment confirmation',warranty:'No warranty after activation'},
+ gemini:{delivery:'Invite setup on WhatsApp after payment confirmation',warranty:'No warranty after activation'},
  canva:{delivery:'Team invitation sent on WhatsApp after payment confirmation',warranty:'1 Month plan: 30-day full replacement warranty; 3 Months plan: 3-month full replacement warranty'},
  surfshark:{delivery:'Account login details sent on WhatsApp after payment confirmation',warranty:'30-day full replacement warranty'},
  netflix:{delivery:'Screen access details sent on WhatsApp after payment confirmation',warranty:'25-day AR SERVICES warranty'},
@@ -90,7 +90,7 @@ const PRODUCT_INFO={
  'youtube-premium':{delivery:'Activation on your own account after payment confirmation on WhatsApp (4-hour link hold time)',warranty:'1-month AR SERVICES warranty'}
 };
 const PRODUCT_ACCESS_LINE={
- gemini:'Invite or redeem link, depending on the selected plan',
+ gemini:'Invite plan — not the full 5-member family plan',
  canva:'Canva Education team invitation — not a standalone Canva Pro account',
  surfshark:'Full login, 1 device only',
  netflix:'1 screen only — not full account ownership',
@@ -133,7 +133,7 @@ function productCard(p){
 function productCardDG(p){
  return `<div class="col-12 col-md-6 col-lg-4 product-item" data-category="${p.category}" data-name="${p.name.toLowerCase()}">
    <article class="dg-card">
-    <div class="dg-card-img-wrap"><img src="assets/images/${p.slug}.svg?v=20261218poster1" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src=('${p.slug}'==='muse'?'${p.logo}':'assets/images/${p.slug}.png')"></div>
+    <div class="dg-card-img-wrap"><img src="assets/images/${p.slug}.png" alt="${escapeHtml(p.name)}" loading="lazy"></div>
     <div class="dg-card-body">
      <div class="dg-card-meta"><span class="dg-cat-label">${escapeHtml(p.category.toUpperCase())}</span>${p.stock?`<span class="dg-stock-pill dg-stock-in">${escapeHtml(p.stock)}</span>`: ''}</div>
      <h3 class="dg-card-title">${escapeHtml(p.name)}</h3>
@@ -151,20 +151,19 @@ function srPlanDays(name){const m=/(\d+)\s*month/i.exec(name||'');return m?parse
 function srUsd(priceText){const n=parseInt(String(priceText||'').replace(/[^0-9]/g,''),10)||0;return n?('(~$'+(n/SR_USD_RATE).toFixed(2)+')'):''}
 function productCardSR(p){
  const plans=p.plans||[];
- const soldOut=plans.length>0&&plans.every(pl=>pl.outOfStock);
  const first=plans[0]||{name:'',price:p.price};
  const days=srPlanDays(first.name);
  const pills=plans.map((pl,i)=>`<button type="button" class="sr-plan${i===0?' is-active':''}" data-plan="${i}" data-name="${escapeHtml(pl.name)}" data-price="${escapeHtml(pl.price)}">${escapeHtml(pl.name)}</button>`).join('');
  return `<div class="col-12 col-md-6 col-lg-4 product-item" data-category="${p.category}" data-name="${p.name.toLowerCase()}">
    <article class="sr-card" data-slug="${p.slug}" tabindex="0" role="link" aria-label="${escapeHtml(p.name)} — View Details">
-    <div class="sr-media"><img src="assets/images/${p.slug}.svg?v=20261218poster1" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src=('${p.slug}'==='muse'?'${p.logo}':'assets/images/${p.slug}.png')">${days?`<span class="sr-pill sr-days">✓ ${days}D</span>`:''}</div>
+    <div class="sr-media"><img src="assets/images/${p.slug}.png" alt="${escapeHtml(p.name)}" loading="lazy">${days?`<span class="sr-pill sr-days">✓ ${days}D</span>`:''}</div>
     <div class="sr-body">
-     <span class="sr-stock"${soldOut?' style="color:#9b2338"':''}>● ${soldOut?'Out of Stock':'In Stock'}</span>
+     <span class="sr-stock">● In Stock</span>
      <div class="sr-name-row"><h3 class="sr-name">${escapeHtml(p.name)}</h3>${SR_POPULAR[p.slug]?'<span class="sr-popular">🔥 POPULAR</span>':''}</div>
-     <div class="sr-plans">${soldOut?'All plans temporarily unavailable':pills}</div>
+     <div class="sr-plans">${pills}</div>
      <div class="sr-foot">
       <div class="sr-price"><strong class="sr-price-now">${escapeHtml(first.price)}</strong> <span class="sr-price-usd">${srUsd(first.price)}</span></div>
-      <div class="sr-actions"${soldOut?' hidden style="display:none"':''}><button type="button" class="sr-cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></button><button type="button" class="sr-buy">BUY NOW →</button></div>
+      <div class="sr-actions"><button type="button" class="sr-cart" aria-label="Add to Cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></button><button type="button" class="sr-buy">BUY NOW →</button></div>
      </div>
     </div>
    </article>
@@ -206,10 +205,6 @@ function initStoreFilters(){
  if(!grid)return;
  const buttons=[...document.querySelectorAll('.filter-btn')];
  let category='All';
- const requested=new URLSearchParams(location.search).get('category');
- const aliases={AI:'AI Tools',Design:'Design & Creative',Video:'Video & Editing',VPN:'VPN & Security'};
- const initial=buttons.find(b=>requested && (b.dataset.category===requested || b.dataset.category===aliases[requested]));
- if(initial){category=initial.dataset.category;buttons.forEach(b=>b.classList.toggle('active',b===initial));}
  function apply(){
   const q=(search?.value||'').toLowerCase().trim();
   let shown=0;
@@ -222,6 +217,8 @@ function initStoreFilters(){
  }
  buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.category;apply()}));
  search?.addEventListener('input',apply);
+ const catParam=new URLSearchParams(location.search).get('category');
+ if(catParam){const hit=buttons.find(b=>b.dataset.category===catParam);if(hit){buttons.forEach(x=>x.classList.remove('active'));hit.classList.add('active');category=hit.dataset.category;}}
  apply();
 }
 const SIMPLE_PURCHASE_CARD={capcut:true,gemini:true,canva:true,surfshark:true,netflix:true,office365:true,'adobe-express':true,ilovepdf:true,quillbot:true,duolingo:true,'youtube-premium':true}; /* 2026-10-24: DG/SR simple purchase panel — SAB tools par (owner hukum 22:18). CapCut ka device selector card mein rehta hai; Details mein CapCut ki access row nahi hoti. */
@@ -232,7 +229,6 @@ function buyNowCheckout(){
  if(!cart||!cart.currentProductSelection||!cart.add||!cart.openCheckout)return;
  var sel=cart.currentProductSelection(root);
  if(!sel)return;
- if(cart.openSaleCheckout&&cart.openSaleCheckout(sel))return;
  cart.add(sel);
  cart.openCheckout();
 }
@@ -242,19 +238,18 @@ function renderProductPage(){
  if(!p){root.innerHTML='<div class="container py-5"><div class="alert alert-danger">Product not found.</div></div>';return}
  const featuredPlan=p.plans[0]||{name:'',price:p.price,details:''};
  const simpleCard=SIMPLE_PURCHASE_CARD[slug]===true;
- const soldOut=p.plans.length>0&&p.plans.every(pl=>pl.outOfStock);
  root.innerHTML=`
  <section class="product-page">
   <div class="container">
    <div class="product-breadcrumb mb-4"><a href="index.html">Home</a><span>/</span><a href="tools.html">Tools</a><span>/</span><span>${escapeHtml(p.name)}</span></div>
    <div class="row g-4 g-lg-5 align-items-start">
     <div class="col-lg-5"><div class="glass-card product-main-visual text-center">
-      <div class="product-main-img"><img src="assets/images/${p.slug}.svg?v=20261218poster1" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" width="800" height="800" onerror="this.onerror=null;this.src=('${p.slug}'==='muse'?'${p.logo}':'assets/images/${p.slug}.png')"></div>
+      <div class="product-main-img"><img src="assets/images/${p.slug}.png" alt="${escapeHtml(p.name)}" loading="lazy"></div>
       <div class="small-label mt-3">${p.category}</div><h1 class="h2 fw-bold mt-2">${escapeHtml(p.name)}</h1><p class="text-silver mb-0">${escapeHtml(p.description)}</p>
     </div></div>
     <div class="col-lg-7"><div class="${simpleCard?'product-purchase-card simple':'product-purchase-card'}">
       <div class="small-label">Choose Your Plan</div><h2 class="h3 fw-bold mt-2 mb-3">${escapeHtml(p.name)}</h2>
-      ${simpleCard&&!soldOut?`<a class="product-stars" href="#productReviews" aria-label="Customer reviews"><span class="product-stars-num">4.5</span> ★★★★★</a><details class="product-payments"><summary><span>💳 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>`:''}
+      ${simpleCard?`<a class="product-stars" href="#productReviews" aria-label="Customer reviews"><span class="product-stars-num">4.5</span> ★★★★★</a><details class="product-payments"><summary><span>💳 Payment Methods</span></summary><div class="product-payments-body"><div class="pay-method"><div><strong>JazzCash / EasyPaisa</strong><span>Ali Haider — 03179172511</span></div><button type="button" class="pay-copy-btn" data-copy="03179172511">Copy</button></div><p class="pay-note">Payment ke baad screenshot WhatsApp par bhejen.</p></div></details>`:''}
       <div class="product-plan-selector">${p.plans.map((pl,i)=>pl.outOfStock?`<button type="button" class="product-plan-option" data-plan-index="${i}" disabled style="opacity:.55;cursor:not-allowed"><strong>${escapeHtml(pl.name)}</strong><span style="color:#ff6b6b;font-weight:700">Out of Stock</span></button>`:`<button type="button" class="product-plan-option ${i===0?'active':''}" data-plan-index="${i}"><strong>${escapeHtml(pl.name)}</strong></button>`).join('')}</div>
       ${simpleCard?'':`<div class="product-selected-detail mt-3"><span>${escapeHtml(featuredPlan.details||'Plan selected')}</span></div>`}
       ${p.slug==='capcut'?`
@@ -268,8 +263,8 @@ function renderProductPage(){
       <div id="capcutFixedDevice" class="product-device-access"><span class="device-access-label">Device Access</span><strong>2 Devices</strong></div>`:(simpleCard?'':`
       <div class="product-device-access"><span class="device-access-label">${escapeHtml(p.accessLabel||'Access Method')}</span><strong>${escapeHtml(p.accessDetails||'See plan details')}</strong></div>`)}
       ${simpleCard?'':productInfoRows(p)}
-      ${soldOut?`<p class="ar-qty-save" role="status">Out of Stock. All Gemini plans are temporarily unavailable.</p>`:simpleCard?`<div class="product-total-box mt-4"><span>TOTAL PRICE</span><div class="product-total-price-wrap"><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div></div>`:`<div class="product-total-box mt-4"><span>Total Amount</span><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div>`}
-      ${soldOut?'':simpleCard?`<div class="product-buy-row"><button id="productOrderBtn" type="button" class="btn product-buy-now">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></button></div>`:`<button id="productOrderBtn" type="button" class="btn btn-gradient w-100 py-3 mt-3">Order Now via WhatsApp <i class="fa-brands fa-whatsapp ms-2"></i></button>`}
+      ${simpleCard?`<div class="product-total-box mt-4"><span>TOTAL PRICE</span><div class="product-total-price-wrap"><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div></div>`:`<div class="product-total-box mt-4"><span>Total Amount</span><strong id="productTotalPrice">${escapeHtml(featuredPlan.price)}</strong></div>`}
+      ${simpleCard?`<div class="product-buy-row"><button id="productOrderBtn" type="button" class="btn product-buy-now">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></button></div>`:`<button id="productOrderBtn" type="button" class="btn btn-gradient w-100 py-3 mt-3">Order Now via WhatsApp <i class="fa-brands fa-whatsapp ms-2"></i></button>`}
     </div>${simpleCard?`<details class="product-details"><summary>Details</summary><div class="product-details-body">${p.slug==='capcut'?'':`<div class="product-device-access"><span class="device-access-label">${escapeHtml(p.accessLabel||'Access Method')}</span><strong>${escapeHtml(p.accessDetails||'See plan details')}</strong></div>`}${productInfoRows(p,true)}</div></details>`:``}<div class="product-trust-strip mt-3"><span>✓ Clear Pricing</span><span>✓ WhatsApp Support</span><span>✓ Simple Ordering</span></div></div>
    </div>
   </div>
@@ -318,7 +313,7 @@ function renderProductPage(){
  const stickyOrder=document.createElement('div');
  stickyOrder.className='product-sticky-order';
  stickyOrder.innerHTML='<div class="product-sticky-inner"><div class="product-sticky-info"><span class="product-sticky-name"></span><strong class="product-sticky-price"></strong></div><button type="button" class="product-sticky-btn">Buy Now <i class="fa-solid fa-arrow-right ms-2"></i></button></div>';
- if(!soldOut)document.body.appendChild(stickyOrder);
+ document.body.appendChild(stickyOrder);
  const stickyName=stickyOrder.querySelector('.product-sticky-name'),stickyPrice=stickyOrder.querySelector('.product-sticky-price'),stickyBtn=stickyOrder.querySelector('.product-sticky-btn');
  function updateStickyOrder(planText,price){
   if(stickyName)stickyName.textContent=p.name+(planText?' • '+planText:'');
@@ -333,7 +328,6 @@ function renderProductPage(){
  syncStickyVisibility();
 
  const floatingWa=root.querySelector('.floating-wa')||document.querySelector('.floating-wa');
- if(soldOut&&floatingWa)floatingWa.remove();
  function updateFloatingWhatsApp(planText){
   if(!floatingWa)return;
   const productText=p.name+(planText?' — '+planText:'');
@@ -372,9 +366,8 @@ function renderProductPage(){
    const isMonth=pl.name==='1 Month';
    if(capcutDevices)capcutDevices.style.display=isMonth?'block':'none';
    if(capcutFixed)capcutFixed.style.display=isMonth?'none':'flex';
-   const activeDevice=isMonth&&capcutDevices?capcutDevices.querySelector('.device-option.active'):null;
-   selectedDevices=isMonth?(Number(activeDevice?.dataset.devices)||1):2;
-   selectedCapcutPrice=isMonth?(activeDevice?.dataset.price||'Rs. 399'):pl.price;
+   selectedDevices=isMonth?1:2;
+   selectedCapcutPrice=isMonth?'Rs. 399':pl.price;
    if(total)total.textContent=selectedCapcutPrice;
    if(order)order.onclick=()=>buyNowCheckout();
    updateFloatingWhatsApp(`${pl.name} - ${selectedDevices} Device${selectedDevices>1?'s':''} - ${selectedCapcutPrice}`);
@@ -402,20 +395,19 @@ function renderProductPage(){
    });
   });
  }
- planButtons.forEach((btn,i)=>btn.addEventListener('click',()=>selectPlan(i)));if(soldOut)renderUniqueSections(null);else selectPlan(Math.max(0,p.plans.findIndex(pl=>!pl.outOfStock)));
+ planButtons.forEach((btn,i)=>btn.addEventListener('click',()=>selectPlan(i)));selectPlan(Math.max(0,p.plans.findIndex(pl=>!pl.outOfStock)));
  root.addEventListener('click',function(e){const b=e.target.closest?e.target.closest('[data-copy]'):null;if(!b)return;const t=b.getAttribute('data-copy')||'';const done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}else{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(err){}document.body.removeChild(ta);}});
  const rr=document.getElementById('relatedProducts');if(rr)rr.innerHTML=PRODUCTS.filter(x=>x.slug!==p.slug).slice(0,3).map(x=>`<div class="col-md-4"><div class="glass-card product-related-card"><div class="product-icon-wrap"><div class="product-icon" style="${logoStyle(x)}"><img src="${x.logo}" alt="${x.name} logo" loading="lazy"></div></div><h3 class="h6 fw-bold">${escapeHtml(x.name)}</h3><p class="text-silver small">${escapeHtml(x.description)}</p><a class="btn btn-outline-glass w-100" href="product-${x.slug}.html">View Product</a></div></div>`).join('');
  const pr=document.getElementById('productReviews');if(pr&&typeof renderCustomerReviews==='function')renderCustomerReviews('productReviews',3);
 }
-/* 2026-10-24: Announcement bar (owner hukum) — header se upar; 4 asli announcements, hero slideshow ki tarah har 3 second baad auto-change (hover par rukti hai). SAVE10 copy chip HATA diya gaya (owner, 2026-10-24 23:36 — coupon zyada tar hide rakhna hai, taake margin na ghate). Sirf text + band karne ka button. Sirf asli offers/facts, koi fake deal nahi. */
+/* 2026-10-24: Announcement bar (owner hukum) — header se upar; 4 asli announcements, hero slideshow ki tarah har 3 second baad auto-change (hover par rukti hai). EXPIRED-COUPON copy chip HATA diya gaya (owner, 2026-10-24 23:36 — coupon zyada tar hide rakhna hai, taake margin na ghate). Sirf text + band karne ka button. Sirf asli offers/facts, koi fake deal nahi. */
 function renderAnnouncementBar(){
  if(document.querySelector('.ar-announce'))return;
- /* 2026-11-13: 11.11 khatam — SAVE10 + prices wale messages wapas (owner hukum, pending item 20). */
+ /* 2026-11-13: 11.11 khatam — EXPIRED-COUPON + prices wale messages wapas (owner hukum, pending item 20). */
  var MESSAGES=[
-  '🎉 <strong>SAVE10</strong> — 10% OFF + Build Your Own Bundle 10% OFF',
   '💰 2 accounts = 5% OFF • 3 accounts = 10% OFF • 4+ accounts = 15% OFF',
   '⚡ Fast delivery in 10–15 minutes after payment • WhatsApp support, Mon–Sat 9am–9pm',
-  '🔥 CapCut Pro from Rs 399 • Canva Edu from Rs 149'
+  '🔥 CapCut Pro from Rs 399 • Gemini from Rs 250 • Canva Edu from Rs 149'
  ];
  var bar=document.createElement('div');
  bar.className='ar-announce';
@@ -443,7 +435,7 @@ function initHeroLive(){
  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const rot=document.getElementById('heroRotator');
  if(rot){
-  const words=['Possibilities.','Creativity.','Savings.','Growth.'];
+  const words=['Creators.','Students.','Freelancers.'];
   let wi=0,ci=words[0].length,deleting=true;
   const typeMs=75,delMs=35,holdMs=1900;
   function tick(){
@@ -611,7 +603,7 @@ function initReviewCarousel(container){
   if(new Date()>new Date(2026,10,12,23,59,59)){banner.style.display='none';return;}
   var btn=banner.querySelector('.ar-sale-banner-copy');
   if(btn){btn.addEventListener('click',function(){
-    var code=btn.getAttribute('data-code')||'SALE11';
+    var code=btn.getAttribute('data-code')||'EXPIRED-COUPON';
     function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy Code';},2000);}
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,function(){done();});}
     else{var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
