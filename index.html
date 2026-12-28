@@ -163,7 +163,112 @@ document.addEventListener('click', function (e) {
 #ar-how .cta:focus-visible{outline:2px solid #355ac0;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="assets/ar-brand.css?v=20261201arbrand1"><link rel="stylesheet" href="assets/nx-home.css?v=20261203footer1"><link rel="stylesheet" href="assets/s12-campaign.css">
-<script src="assets/s12-campaign.js?v=20261203sale2" defer></script><link rel="stylesheet" href="assets/ar-motion.css?v=20261204v1"></head><body>
+<script src="assets/s12-campaign.js?v=20261203sale2" defer></script><link rel="stylesheet" href="assets/ar-motion.css?v=20261204v1">
+<style id="ar-saas-upgrade">
+/* AR SERVICES — SaaS-style homepage refinement
+   Scope: homepage only. Existing content, product data, cart and WhatsApp flow remain intact. */
+:root{
+  --ar-blue:#075fe4;--ar-blue-dark:#0647b8;--ar-navy:#102b50;
+  --ar-ink:#14233d;--ar-muted:#60718c;--ar-line:#e2eaf5;
+  --ar-surface:#f6f9fe;--ar-radius:24px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{color:var(--ar-ink);background:#fff;font-family:Inter,"Poppins",system-ui,-apple-system,sans-serif}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+.glass-header{
+ position:sticky;top:0;z-index:1000;background:rgba(12,34,68,.94)!important;
+ border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 28px rgba(13,35,71,.10);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+.glass-header .container-fluid{max-width:1280px;padding:10px clamp(16px,3vw,36px)}
+.ar-header-logo img{max-height:44px;width:auto;object-fit:contain}
+.glass-header .nav-link{font-size:13px;font-weight:600;color:#e8efff!important;padding:10px 11px!important}
+.glass-header .nav-link:hover,.glass-header .nav-link.active{color:#fff!important}
+.glass-header .btn{font-size:12px;font-weight:700;border-radius:999px;padding:10px 16px!important}
+.hero.hero-v2.hero-review{
+ min-height:0;padding:clamp(86px,10vw,126px) 0 66px!important;
+ background:
+ radial-gradient(ellipse at 82% 0%,rgba(87,147,255,.19),transparent 38%),
+ radial-gradient(ellipse at 10% 8%,rgba(105,198,255,.18),transparent 36%),
+ linear-gradient(180deg,#f1f6ff 0%,#f8fbff 66%,#fff 100%)!important
+}
+.hero-review .hero-content{max-width:1180px}
+.hero-review .hero-v2-badge{border:1px solid #dce8fb!important;background:#fff!important;color:#24518e!important}
+.hero.hero-v2.hero-review h1{color:#102b50;font-size:clamp(46px,7vw,88px);letter-spacing:-.075em}
+.hero.hero-v2.hero-review h1 .text-gradient{background-image:linear-gradient(100deg,#075fe4,#4288f5)!important}
+.hero.hero-v2.hero-review .lead{max-width:590px;color:#536781!important;font-size:clamp(15px,1.5vw,18px);line-height:1.65}
+.hero-review .hero-v2-actions a{min-height:48px;padding:13px 21px!important;font-weight:700}
+.hero-review .hero-v2-actions .btn-gradient{box-shadow:0 9px 22px rgba(7,95,228,.20)}
+.hero-review .hero-v2-actions .btn-outline-glass{background:#fff!important;border:1px solid #d8e4f4!important;color:#164d9b!important}
+.hero-review .hero-stage{margin-top:30px;height:clamp(280px,31vw,365px);max-width:820px}
+.hero-review .tile{border:1px solid #e5edf8;box-shadow:0 18px 50px rgba(26,58,111,.13)}
+.hero-review .tile.capcut{outline:1px solid #dce8fb}
+.hero-review .tile-info b{color:var(--ar-blue)}
+.hero-review .stage-caption{font-weight:700;letter-spacing:.16em;color:#7586a0}
+.hero-review .hero-fineprint{max-width:650px;color:#6a7b94;font-size:12px}
+#order-guide{padding:72px 20px 28px!important;background:#fff!important}
+#order-guide .section-title{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.055em;color:var(--ar-navy);font-weight:750}
+#order-guide> .container>p{color:var(--ar-muted)!important;line-height:1.65}
+#arOrderGuide{border:1px solid #dfe8f5;box-shadow:0 22px 55px rgba(18,43,80,.12)!important}
+.nx-section{padding-top:clamp(66px,8vw,104px)!important;padding-bottom:clamp(66px,8vw,104px)!important}
+.nx-wrap{width:min(1160px,calc(100% - 40px))!important}
+.nx-editorial h2,.nx-section h2{color:var(--ar-navy);letter-spacing:-.065em}
+.nx-editorial>p:not(.nx-kicker){color:var(--ar-muted);line-height:1.65}
+.nx-kicker,.nx-section .eyebrow{color:var(--ar-blue);font-weight:800;letter-spacing:.14em}
+.nx-directory,.nx-bundle,.nx-process,.nx-proof,.nx-faq{
+ background:linear-gradient(180deg,#f7faff 0%,#fff 100%)!important
+}
+#ar-categories-new .nx-wrap,#ar-categories-new .nx-directory-grid{max-width:1160px}
+#ar-categories-new .nx-card,#ar-categories-new .nx-category-card,
+.nx-section .nx-card,.nx-proof-card,.nx-step-card{
+ border:1px solid var(--ar-line);border-radius:22px;background:#fff;
+ box-shadow:0 12px 34px rgba(24,54,99,.055);
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease
+}
+#ar-categories-new a:hover .nx-card,#ar-categories-new a:hover .nx-category-card,
+.nx-section .nx-card:hover,.nx-proof-card:hover,.nx-step-card:hover{
+ transform:translateY(-4px);border-color:#c5d8f6;box-shadow:0 18px 40px rgba(24,70,145,.10)
+}
+.nx-button,.nx-contact .nx-button{
+ min-height:46px;border-radius:999px!important;background:var(--ar-blue)!important;
+ box-shadow:0 8px 20px rgba(7,95,228,.16);font-weight:750
+}
+.nx-button:hover,.nx-contact .nx-button:hover{background:var(--ar-blue-dark)!important;transform:translateY(-2px)}
+.nx-textlink{color:var(--ar-blue)!important;font-weight:750}
+.nx-bundle{padding-top:54px!important;padding-bottom:28px!important}
+#bundle{padding:28px 20px 72px!important;background:#fff!important}
+#bundle .byob-card{border:1px solid #dce6f4;border-radius:18px;background:#fff;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#bundle .byob-card:hover{transform:translateY(-3px);border-color:#9ebcf0;box-shadow:0 12px 25px rgba(26,60,120,.08)}
+#bundle .byob-card.byob-on{border-color:var(--ar-blue);box-shadow:0 0 0 2px rgba(7,95,228,.10)}
+#bundle .byob-order,#bundle #byobOrder{border-radius:999px}
+.nx-proof .nx-review-banner{border:1px solid #dce7f6;border-radius:22px;background:#fff;box-shadow:0 12px 32px rgba(24,54,99,.06)}
+.nx-faq-list .nx-question{border:1px solid var(--ar-line);border-radius:15px;background:#fff;margin:0 0 10px;padding:17px 19px}
+.nx-faq-list .nx-question[open]{border-color:#c3d7f7;box-shadow:0 8px 24px rgba(25,67,135,.06)}
+.nx-faq-list summary{font-weight:700;color:var(--ar-navy)}
+.nx-contact .nx-contact-panel{border:1px solid #d6e5fa;border-radius:28px;background:radial-gradient(ellipse at 90% 10%,#dceaff,transparent 52%),linear-gradient(125deg,#f4f8ff,#fff);padding:clamp(26px,5vw,54px);box-shadow:0 18px 48px rgba(27,65,126,.07)}
+.nx-foot{background:#102b50!important;color:#e7efff}
+.nx-foot a,.nx-foot p,.nx-foot-base{color:#c2d1e8}
+.nx-foot a:hover{color:#fff}
+.floating-wa{box-shadow:0 8px 24px rgba(10,150,95,.24)}
+:focus-visible{outline:3px solid rgba(7,95,228,.55);outline-offset:3px}
+@media(max-width:767px){
+ .glass-header .container-fluid{padding:8px 15px}
+ .ar-header-logo img{max-height:37px}
+ .hero.hero-v2.hero-review{padding:88px 0 42px!important}
+ .hero-review .hero-stage{margin-top:18px}
+ #order-guide{padding:48px 15px 15px!important}
+ .nx-wrap{width:calc(100% - 30px)!important}
+ .nx-section{padding-top:54px!important;padding-bottom:54px!important}
+ #bundle{padding:16px 12px 52px!important}
+ .nx-contact .nx-contact-panel{border-radius:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head><body>
 <aside hidden class="s12-bar" aria-label="12.12 sale announcement">
   <div class="s12-bar-inner">
     <span class="s12-bar-mark" aria-hidden="true">12.12</span>
@@ -191,10 +296,10 @@ document.addEventListener('click', function (e) {
  <h1>Software Plans.<br><span class="text-gradient">Made Clear.</span></h1>
  <p class="lead text-silver mx-auto mb-4">Compare software subscriptions in Pakistan for editing, design, AI and more. See the plan and price before you order.</p>
  <div class="d-flex justify-content-center gap-3 flex-wrap hero-v2-actions">
-  <a class="btn btn-gradient px-4 py-3" href="tools.html">Explore Premium Tools</a>
+  <a class="btn btn-gradient px-4 py-3" href="tools.html">Explore Software</a>
   <a class="btn btn-outline-glass px-4 py-3" href="reviews.html"><i class="fa-regular fa-star me-2"></i>Customer Reviews</a>
  </div>
-<div class="hero-stage" aria-label="Popular tools"><span class="orb" aria-hidden="true"></span><span class="orb second" aria-hidden="true"></span><span class="spark" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✦</span><span class="spark c" aria-hidden="true">✧</span><article class="tile canva"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Canva Edu</strong><small>Design & Creative</small></div><b>Rs. 149</b></div></article><article class="tile gemini"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Gemini</strong><small>AI Tools</small></div><b>Rs. 250</b></div></article><article class="tile capcut"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>CapCut Pro</strong><small>Video & Editing</small></div><b>Rs. 399</b></div></article></div><p class="stage-caption">Popular Tools</p><p class="hero-fineprint">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Delivery 10-15 minutes after payment verification, up to 1 hour if busy. No card or on-site payment.</p></div></section>
+<div class="hero-stage" aria-label="Popular tools"><span class="orb" aria-hidden="true"></span><span class="orb second" aria-hidden="true"></span><span class="spark" aria-hidden="true">✦</span><span class="spark b" aria-hidden="true">✦</span><span class="spark c" aria-hidden="true">✧</span><article class="tile canva"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1yH-jlpzpY-kZ5VYAniI6M8g5ZwvhBP6i&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Canva Edu</strong><small>Design & Creative</small></div><b>Rs. 149</b></div></article><article class="tile gemini"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=1j8URbAKCTgYC0r-qzhXqIK_ZnNSZuG0X&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>Gemini</strong><small>AI Tools</small></div><b>Rs. 250</b></div></article><article class="tile capcut"><div class="tile-art"><img src="https://drive.google.com/thumbnail?id=12rd2-F3smW44wjp3FUL0ggqP9esaF7FV&sz=w1000" width="1254" height="1254" alt=""></div><div class="tile-info"><div><strong>CapCut Pro</strong><small>Video & Editing</small></div><b>Rs. 399</b></div></article></div><p class="stage-caption">Popular Tools</p><p class="hero-fineprint">Order on WhatsApp. Pay by JazzCash / EasyPaisa, send payment screenshot on WhatsApp. Estimated delivery: usually 20–25 minutes after payment verification; it may take longer during busy periods. No card or on-site payment.</p></div></section>
 
 
 <!-- Order guide video (18 Dec 2026): compressed 480p video website ke andar hi hai (assets/video/order-guide-1..4.txt), Google Drive nahi. Click par load hoti hai, autoplay nahi, poster pehle dikhta hai taake slow internet par black screen na aaye. -->
@@ -348,26 +453,4 @@ document.addEventListener('click', function (e) {
 <div class="nx-foot-base"><span>© 2026 AR SERVICES</span><div><a href="https://www.facebook.com/share/16Mk5LP3dQV/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/arservices_official/" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/923179172511" target="_blank" rel="noopener">WhatsApp</a></div></div>
 </div></footer>
 <a href="https://wa.me/923179172511" target="_blank" rel="noopener" class="floating-wa" title="WhatsApp Support"><i class="fa-brands fa-whatsapp"></i></a>
-<script src="assets/app.js?v=20261218poster1" defer></script><script src="assets/new-products-data.js?v=20261215muse1" defer></script><script src="assets/cart.js?v=20261225noid1" defer></script><script src="assets/bundle-builder.js?v=20261203stock1" defer></script><script src="assets/s12-manual.js?v=20261203sale5" defer></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script><script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script><dialog id="s12-offer" aria-labelledby="s12-title" aria-describedby="s12-rules">
-  <div class="s12-panel">
-    <button type="button" class="s12-close" aria-label="Close sale offer">×</button>
-    <div class="s12-poster" aria-hidden="true">
-      <span class="s12-poster-brand">AR SERVICES <i></i> 12.12 SALE</span>
-      <div class="s12-date">12<span>.</span>12</div>
-      <div class="s12-poster-caption"><span></span> THE BIG SOFTWARE SALE <span></span></div>
-      <div class="s12-poster-foot"><span class="s12-lines"></span><span>ENDS DEC 12 · PKT</span></div>
-    </div>
-    <div class="s12-info">
-      <p class="s12-kicker"><span></span> AVAILABLE NOW · ENDS 12 DEC (PKT)</p>
-      <h2 id="s12-title">12% <em>OFF</em></h2>
-      <p class="s12-lead">On selected software plans</p>
-      <div class="s12-coupon"><span>COUPON CODE</span><code>SALE1212</code></div>
-      <button class="s12-copy" type="button">Copy code</button>
-      <p class="s12-status" role="status"></p>
-      <p id="s12-rules">Eligible single-software orders only. Bundle orders excluded. Discounts do not stack.</p>
-      <details class="s12-plans"><summary>See all 21 eligible plans</summary><p><a href="product-capcut.html?offer=SALE1212">CapCut 1 month (2 devices)</a> · <a href="product-adobe-express.html">Adobe Express 12 months</a> · <a href="product-ilovepdf.html">iLovePDF 12 months</a> · <a href="product-office365.html">Office 365 12 months</a> · <a href="product-nordvpn.html">NordVPN 3 months</a> · <a href="product-lovable.html">Lovable Pro Lite 12 months</a> · <a href="product-framer.html">Framer Basic 12 months</a> · <a href="product-quillbot.html">QuillBot 1 month</a> · <a href="product-canva.html">Canva 1 month</a> · <a href="product-canva.html">Canva 3 months</a> · <a href="product-surfshark.html">Surfshark 1 month</a> · <a href="product-surfshark.html">Surfshark 2 months</a> · <a href="product-netflix.html">Netflix 1 month</a> · <a href="product-youtube-premium.html">YouTube Premium 3 months</a> · <a href="product-linkedin.html">LinkedIn Career 3 months</a> · <a href="product-duolingo.html">Super Duolingo 12 months</a> · <a href="product-apple-music.html">Apple Music 5 months</a> · <a href="product-figma.html">Figma Pro Education 2 years</a> · <a href="product-notion.html">Notion Edu Plus 12 months</a> · <a href="product-coursera.html">Coursera Org+ 12 months</a> · <a href="product-udemy.html">Udemy Personal 1 month</a></p></details>
-    </div>
-  </div>
-</dialog>
-
-<script src="assets/ar-motion.js?v=20261204v1" defer></script></body></html>
+<script src="assets/app.js?v=20261218poster1" defer></script><script src="assets/new-products-data.js?v=20261215muse1" defer></script><script src="assets/cart.js?v=20261225noid1" defer></script><script src="assets/bundle-builder.js?v=20261203stock1" defer></script><script src="assets/ar-motion.js?v=20261204v1" defer></script></body></html>
