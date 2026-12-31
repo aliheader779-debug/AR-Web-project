@@ -118,3 +118,19 @@
   }
 })();
 
+/* Soft-fade header: transition smoothly to crisp white once scrolled */
+(function () {
+  var nav = document.querySelector('body.ar-saas-home nav.navbar.glass-header');
+  if (!nav) return;
+  function sync() {
+    if (window.scrollY > 40) {
+      nav.classList.add('is-scrolled');
+    } else {
+      nav.classList.remove('is-scrolled');
+    }
+  }
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+})();
+
+

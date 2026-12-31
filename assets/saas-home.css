@@ -2031,7 +2031,19 @@ body.ar-saas-home .ar-rt-dots {
   mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0) 100%);
   pointer-events: none;
   z-index: 1;
-  opacity: 0.65;
+  opacity: 0.58;
+}
+
+/* Subtle top mist so Option A header dissolves cleanly into the hero gradient */
+body.ar-saas-home .ar-rt-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 82px;
+  background: linear-gradient(180deg, rgba(226, 240, 255, 0.78) 0%, rgba(226, 240, 255, 0.25) 55%, rgba(226, 240, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 body.ar-saas-home .ar-rt-stage {
