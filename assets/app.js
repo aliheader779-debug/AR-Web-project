@@ -489,7 +489,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  run('Home products',()=>{if(document.getElementById('homeProducts'))renderProductGrid('homeProducts',6,productCardSR)});
  run('Store products',()=>{if(document.getElementById('storeGrid')){renderProductGrid('storeGrid',99,productCardSR);initStoreFilters()}});
  run('SR cards',initSrCards);
- run('Home reviews',()=>{if(document.getElementById('homeReviews'))renderCustomerReviews('homeReviews',6)});
+ run('Home reviews',()=>{if(document.getElementById('homeReviews'))renderCustomerReviews('homeReviews',CUSTOMER_REVIEWS.length)});
  run('Homepage FAQ',()=>{const toggle=document.getElementById('homeFaqToggle');if(!toggle)return;const extras=[...document.querySelectorAll('.home-faq-extra')];let expanded=false;toggle.addEventListener('click',()=>{expanded=!expanded;extras.forEach(el=>el.style.display=expanded?'block':'none');toggle.textContent=expanded?'Show Fewer Questions':'View More Questions';if(!expanded){extras.forEach(el=>el.querySelector('.accordion-collapse')?.classList.remove('show'));extras.forEach(el=>el.querySelector('.accordion-button')?.classList.add('collapsed'));}})});
  run('Reviews page',()=>{if(document.getElementById('reviewsGrid'))renderCustomerReviews('reviewsGrid',CUSTOMER_REVIEWS.length)});
  run('Navigation',()=>document.querySelectorAll('.nav-link').forEach(link=>link.addEventListener('click',()=>{const n=document.getElementById('navbarNav');if(n?.classList.contains('show')&&window.bootstrap)bootstrap.Collapse.getOrCreateInstance(n).hide()})));
@@ -506,17 +506,60 @@ const CUSTOMER_REVIEWS = [
  "https://lh3.googleusercontent.com/d/1QVFqPhaedPPicVMzELgOB0AQ-sZBM0mq"
 ];
 
-function reviewCard(url,i){
- return `<div class="review-slide"><div class="review-image-card glass-card p-2"><img src="${url}" alt="Customer Review ${i+1}" loading="lazy" decoding="async"></div></div>`;
+function openReviewLightbox(url,label){
+ let modal=document.getElementById('arRevLightbox');
+ if(!modal){
+  modal=document.createElement('div');
+  modal.id='arRevLightbox';
+  modal.className='ar-rev-lightbox';
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  modal.setAttribute('aria-label','Customer review preview');
+  modal.innerHTML=`<div class="ar-rev-lb-inner"><button type="button" class="ar-rev-lb-close" aria-label="Close preview">&times;</button><img src="" alt=""></div>`;
+  document.body.appendChild(modal);
+  const close=()=>{modal.classList.remove('is-open');};
+  modal.addEventListener('click',e=>{if(e.target===modal)close();});
+  modal.querySelector('.ar-rev-lb-close').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+ }
+ const img=modal.querySelector('img');
+ img.src=url;
+ img.alt=label||'Customer Review';
+ modal.classList.add('is-open');
+ modal.querySelector('.ar-rev-lb-close').focus();
 }
 
-function renderCustomerReviews(targetId,limit=6){
+function reviewCard(url,i,ariaHidden){
+ const hiddenAttr=ariaHidden?' aria-hidden="true" tabindex="-1"':'';
+ return `<button type="button" class="ar-rm-card" data-rev-url="${url}" data-rev-alt="Customer Review ${i+1}" aria-label="View customer review ${i+1}"${hiddenAttr}><img src="${url}" alt="${ariaHidden?'':'Customer Review '+(i+1)}" loading="lazy" decoding="async"></button>`;
+}
+
+function renderCustomerReviews(targetId,limit=CUSTOMER_REVIEWS.length){
  const el=document.getElementById(targetId); if(!el)return;
- const reviews=CUSTOMER_REVIEWS.slice(0,limit);
+ const reviews=CUSTOMER_REVIEWS.slice(0,Math.max(limit||CUSTOMER_REVIEWS.length,CUSTOMER_REVIEWS.length));
  if(!reviews.length){el.innerHTML='';return;}
- el.classList.add('reviews-carousel');
- el.innerHTML=`<div class="reviews-track">${reviews.map(reviewCard).join('')}${reviews.map((url,i)=>reviewCard(url,i+reviews.length)).join('')}</div>`;
- initReviewCarousel(el);
+ const row1=reviews.slice(0,4);
+ const row2=reviews.length>4?reviews.slice(4).concat(reviews.slice(0,Math.max(0,8-reviews.length))):row1.slice();
+ el.classList.remove('reviews-carousel');
+ el.classList.add('ar-rev-mq-host');
+ el.innerHTML=`
+  <div class="ar-rev-mq" aria-label="Customer reviews gallery">
+   <div class="ar-rm-viewport">
+    <div class="ar-rm-track r1">${row1.map((u,i)=>reviewCard(u,i,false)).join('')}${row1.map((u,i)=>reviewCard(u,i,true)).join('')}</div>
+   </div>
+   <div class="ar-rm-viewport">
+    <div class="ar-rm-track r2">${row2.map((u,i)=>reviewCard(u,i+4,false)).join('')}${row2.map((u,i)=>reviewCard(u,i+4,true)).join('')}</div>
+   </div>
+   <p class="ar-rm-hint">Hover or tap to pause · Click any screenshot to zoom</p>
+  </div>`;
+ if(!el.dataset.arRevBound){
+  el.dataset.arRevBound='1';
+  el.addEventListener('click',e=>{
+   const card=e.target.closest('.ar-rm-card');
+   if(!card)return;
+   openReviewLightbox(card.getAttribute('data-rev-url'),card.getAttribute('data-rev-alt'));
+  });
+ }
 }
 
 function initReviewCarousel(container){

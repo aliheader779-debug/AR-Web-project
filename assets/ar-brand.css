@@ -285,3 +285,203 @@ html body:not(.ar-saas-home) .product-page {
   padding-top: clamp(32px, 4vw, 56px) !important;
 }
 
+/* ============================================================
+   Dual-Row Opposite-Direction Customer Reviews Marquee + Zoom
+   Shared across Homepage, Product Pages, and Reviews Page.
+   ============================================================ */
+html body .ar-rev-mq {
+  position: relative;
+  width: 100%;
+  margin: 26px 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+html body #reviewsGrid.ar-rev-mq-host,
+html body #productReviews.ar-rev-mq-host,
+html body #homeReviews.ar-rev-mq-host {
+  display: block !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body .ar-rm-viewport {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  padding: 4px 0;
+}
+
+html body .ar-rm-track {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: max-content;
+  will-change: transform;
+}
+
+html body .ar-rm-card {
+  flex: 0 0 auto;
+  width: 265px;
+  height: 315px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #d7e7fc;
+  box-shadow: 0 10px 26px rgba(0, 12, 80, 0.06);
+  cursor: zoom-in;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+html body .ar-rm-card:hover,
+html body .ar-rm-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #005be0;
+  box-shadow: 0 16px 34px rgba(0, 91, 224, 0.14);
+  outline: none;
+}
+
+html body .ar-rm-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 10px;
+  display: block;
+}
+
+html body .ar-rm-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #506180;
+  margin: 2px 0 0 !important;
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arRevMarqueeLeft {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes arRevMarqueeRight {
+    from { transform: translate3d(-50%, 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+  }
+  html body .ar-rm-track.r1 {
+    animation: arRevMarqueeLeft 32s linear infinite;
+  }
+  html body .ar-rm-track.r2 {
+    animation: arRevMarqueeRight 36s linear infinite;
+  }
+  html body .ar-rev-mq:hover .ar-rm-track,
+  html body .ar-rev-mq:active .ar-rm-track,
+  html body .ar-rev-mq:focus-within .ar-rm-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .ar-rm-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  html body .ar-rev-mq {
+    gap: 12px;
+    margin: 20px 0 18px;
+  }
+  html body .ar-rm-track {
+    gap: 12px;
+  }
+  html body .ar-rm-card {
+    width: 195px;
+    height: 240px;
+    padding: 6px;
+    border-radius: 14px;
+  }
+  html body .ar-rm-viewport {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+}
+
+/* Click-to-zoom lightbox modal */
+.ar-rev-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2050;
+  background: rgba(0, 12, 50, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.ar-rev-lightbox.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ar-rev-lb-inner {
+  position: relative;
+  max-width: min(92vw, 560px);
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.ar-rev-lb-inner img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(90vh - 20px);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+}
+
+.ar-rev-lb-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #000c50;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.ar-rev-lb-close:hover {
+  background: #005be0;
+  transform: scale(1.06);
+}
+
+
