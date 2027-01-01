@@ -413,7 +413,7 @@ function renderAnnouncementBar(){
  /* 2026-11-13: 11.11 khatam — SAVE10 + prices wale messages wapas (owner hukum, pending item 20). */
  var MESSAGES=[
   '🎉 <strong>SAVE10</strong> — 10% OFF + Build Your Own Bundle 10% OFF',
-  '💰 2 accounts = 5% OFF • 3 accounts = 10% OFF • 4+ accounts = 15% OFF',
+  '💰 Pick any 2 or more tools and save <strong>10% OFF</strong> — Build Your Own Bundle',
   '⚡ Fast delivery in 10–15 minutes after payment • WhatsApp support, Mon–Sat 9am–9pm',
   '🔥 CapCut Pro from Rs 399 • Canva Edu from Rs 149'
  ];
