@@ -91,3 +91,197 @@ footer a:hover {color:#a8d5ff}
 .byob-price,.byob-toggle {color:var(--ar-action)}
 .byob-toggle {border-color:var(--ar-line);box-shadow:0 6px 16px rgba(0,91,224,.10)}
 .byob-toggle:hover {background-color:var(--ar-tint);border-color:var(--ar-action)}
+
+/* ============================================================
+   Global Announcement Bar & Sticky Soft-Fade SaaS Header
+   Matches homepage design across every page of AR SERVICES.
+   ============================================================ */
+html body .ar-announce {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1020;
+  background: #000c50 !important;
+  color: #edf5ff !important;
+  font-family: "Inter", "Poppins", system-ui, -apple-system, sans-serif;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  line-height: 1.45 !important;
+  padding: 9px 16px !important;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html body .ar-announce strong {
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+html body .ar-announce .ar-announce-text {
+  color: #edf5ff !important;
+  opacity: 1;
+}
+
+html body nav.navbar.glass-header {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 240, 255, 0.72) 100%) !important;
+  backdrop-filter: saturate(150%) blur(14px) !important;
+  -webkit-backdrop-filter: saturate(150%) blur(14px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+  z-index: 1010 !important;
+}
+
+html body nav.navbar.glass-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-bottom-color: #d7e7fc !important;
+  box-shadow: 0 1px 0 rgba(0, 12, 80, 0.02), 0 6px 20px rgba(0, 12, 80, 0.05) !important;
+}
+
+html body nav.navbar.glass-header .container-fluid {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  gap: 12px;
+}
+
+html body .glass-header .navbar-brand.ar-header-logo {
+  --ar-logo-width: 152px;
+  min-height: 38px;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+html body .glass-header .navbar-nav {
+  gap: 2px;
+}
+
+html body .glass-header .nav-link {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: #374b72 !important;
+  padding: 7px 11px !important;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+html body .glass-header .nav-link:hover {
+  color: #005be0 !important;
+  background-color: #edf5ff;
+}
+
+html body .glass-header .nav-link.active {
+  color: #005be0 !important;
+  background-color: #edf5ff;
+  font-weight: 600 !important;
+}
+
+html body .glass-header .btn-outline-glass {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: #000c50 !important;
+  background: #ffffff !important;
+  border: 1px solid #b4c8e3 !important;
+  border-radius: 9px !important;
+  padding: 8px 14px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: 0 1px 2px rgba(0, 12, 80, 0.04) !important;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+html body .glass-header .btn-outline-glass:hover {
+  background: #f4f8ff !important;
+  border-color: #005be0 !important;
+  color: #005be0 !important;
+  box-shadow: none !important;
+}
+
+html body .glass-header .btn-gradient {
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  font-size: 0.84rem !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  background: #005be0 !important;
+  background-image: none !important;
+  border: 1px solid #005be0 !important;
+  border-radius: 9px !important;
+  padding: 8px 15px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: 0 2px 6px rgba(0, 91, 224, 0.22) !important;
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+html body .glass-header .btn-gradient:hover {
+  background: #0047b8 !important;
+  border-color: #0047b8 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 91, 224, 0.26) !important;
+}
+
+html body .glass-header .navbar-toggler {
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #d7e7fc !important;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+html body .glass-header .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(0, 91, 224, 0.16);
+}
+
+@media (max-width: 991.98px) {
+  html body nav.navbar.glass-header .container-fluid {
+    padding: 10px 16px;
+  }
+  html body .glass-header .navbar-collapse {
+    padding: 12px 0 8px;
+    border-top: 1px solid #d7e7fc;
+    margin-top: 10px;
+  }
+  html body .glass-header .nav-link {
+    padding: 9px 12px !important;
+    margin: 2px 0 !important;
+  }
+  html body .glass-header .navbar-nav .btn-outline-glass,
+  html body .glass-header .navbar-nav .btn-gradient {
+    width: 100%;
+    text-align: center;
+    padding: 10px 16px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  html body .glass-header .navbar-brand.ar-header-logo {
+    --ar-logo-width: 132px;
+    min-height: 32px;
+  }
+}
+
+/* Remove excess old fixed-header top spacing on inner pages since navbar is now sticky */
+html body:not(.ar-saas-home) .page-hero {
+  padding-top: clamp(48px, 6vw, 76px) !important;
+}
+html body:not(.ar-saas-home) .product-page {
+  padding-top: clamp(32px, 4vw, 56px) !important;
+}
+

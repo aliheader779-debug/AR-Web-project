@@ -617,3 +617,17 @@ function initReviewCarousel(container){
     else{var t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}
   });}
 })();
+
+/* Global sticky soft-fade header scroll state (all pages) */
+(function(){
+  var nav=document.querySelector('nav.navbar.glass-header');
+  if(!nav||nav.dataset.arScrollBound)return;
+  nav.dataset.arScrollBound='1';
+  function syncHeader(){
+    if(window.scrollY>40)nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  }
+  syncHeader();
+  window.addEventListener('scroll',syncHeader,{passive:true});
+})();
+
